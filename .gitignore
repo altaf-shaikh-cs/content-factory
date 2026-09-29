@@ -4,3 +4,10 @@
 # video-gen
 node_modules/
 .frames/
+
+# secrets: plaintext env files never enter git; op:// reference files do
+.env
+.env.*
+development.env
+!.env*.op
+!.env.example
