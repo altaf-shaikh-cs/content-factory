@@ -11,3 +11,7 @@ node_modules/
 development.env
 !.env*.op
 !.env.example
+
+# hyperframes build output
+snapshots/
+.hyperframes/
