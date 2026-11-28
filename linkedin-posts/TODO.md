@@ -9,6 +9,7 @@ _Empty. The two remaining PDFs in `../raw-ideas/` are reference captures of idea
 **Note on a drained queue:** when every source idea is consumed, the next move is a DERIVED idea, a pattern that runs across several ideas but is not written in any single one. Read the whole library at once, find the recurring structure, and register it as a new `raw-ideas/<NNN>-*.md` so other channels can consume it too. `007-five-rung-ai-automation-ladder.md` is the first of these.
 
 ## In Progress
+- [ ] 011-claude-must-learnings-2026.md — started 2026-11-27, round 1 done, waiting on Altaf ([refine-loop](./posts/claude-must-learnings-2026-20261127/refine-loop.md))
 
 ## Ready to ship (generated, never published)
 
