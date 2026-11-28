@@ -11,6 +11,8 @@ Generates on-brand SVG images for any channel. Draws from a curated inspiration 
 **Inspiration library:** `./agents/image-gen/inspiration/`
 **Style index:** `./agents/image-gen/inspiration/MANIFEST.md`
 
+**Carousels are not single images.** When the brief is a carousel (a LinkedIn document or an Instagram multi-image post), skip the style selection below and follow [`linkedin-posts/formats/carousel-playbook.md`](../../../linkedin-posts/formats/carousel-playbook.md): the TeachMeBro visual system (§7), platform specs (§8), the round-1 checklist (§10), and the `deck-r6.py` template (§11). Read it on every carousel, before the first slide.
+
 ---
 
 ## Project layout (reference)
