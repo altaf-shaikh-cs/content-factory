@@ -73,6 +73,8 @@ Default N=2. User can override to 3 or 4. When N=3, Strategist picks Angle C ada
 
 ### Carousels
 
+**Every carousel starts from the [carousel playbook](./formats/carousel-playbook.md)**: slide structures by post type, the cover, LEARN and TRY IT patterns, the TeachMeBro visual system, platform specs, and the round-1 checklist to run before Altaf sees anything. The Strategist reads it before the format call, and the Image Designer before the first slide. The rules below are the short form.
+
 **A collection or "save this" post is a carousel**: a designed cover, then one item per slide. A single text-heavy image of a listicle is a reject, and Altaf's format call is not overridden by the tracker's thin carousel sample. Visual work starts from an inspiration board of carousels that perform (`<post>/inspiration/`). Source: Altaf on claude-must-learnings-2026 round 1, 2026-11-27; full rule in the skill's Format Selection.
 
 **A save-worthy carousel teaches on every slide**, not a teaser line: what it is, why it matters, 3 to 5 concrete uses, a try-it the reader can copy (a command or prompt checked against public docs), and a tip or gotcha. No 2-to-3-bullet cap; when one slide cannot hold it legibly at phone size, split the item into a learn slide and a try slide. Source: Altaf on claude-must-learnings-2026 round 3, 2026-11-28 ("content detailing on each slide is not enough").
