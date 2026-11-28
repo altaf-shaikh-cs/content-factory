@@ -1,0 +1,331 @@
+# Refine loop — claude-must-learnings-2026
+
+One section per round, newest at the bottom. A round ends with scores against the bar below and the
+questions Altaf answers before the next round. The post ships only on a round that clears the bar.
+
+## The pass bar
+
+Scored on the Editor's 5 dimensions (1 to 10), same rubric as `03-editor-verdict.json`.
+
+| Gate | Threshold |
+|---|---|
+| Every dimension | 8 or above |
+| Average | 8.5 or above (the level of the three reference posts, below) |
+| Facts | 0 open flags in the caption or image: every line in [04-fact-check.md](./04-fact-check.md) is confirmed, reworded, or accepted by Altaf |
+| Placeholders | 0 `[[ALTAF: ...]]` left |
+| Image | design-lead critique on the PNG is `pass` for the chosen look |
+| Rules | No emoji, no em dash, no invented stat, no company or internal tool name, CTA is Save |
+
+### Reference calibration
+
+The three reference posts, scored retroactively on the same rubric so the bar has an anchor.
+Engagement rates are the tracker's.
+
+| Reference | Format | Eng. rate | Hook | Auth. | Read. | Compl. | CTA | Avg | What carries it |
+|---|---|---|---|---|---|---|---|---|---|
+| gen-ai-roadmap-20260614 | text + image | 7.69% | 7 | 10 | 8 | 9 | 8 | 8.4 | A real moment ("I kept opening new tabs"), a map small on purpose |
+| claude-vs-codex-20260607 | text + image | 5.09% | 9 | 9 | 7 | 9 | 8 | 8.4 | A concrete observed result in line 1, then the experiment |
+| claude-four-building-blocks-20260805 (v2) | text + image | 5.15% | 9 | 9 | 8 | 9 | 8 | 8.6 | Both sides of the comparison in line 1; "re-onboarding the same hire every morning" |
+
+Common thread: each wins on one specific, first-person moment. None of them is a bare list.
+
+---
+
+## Round 1 — 2026-11-27
+
+**Inputs:** Altaf's idea ([raw-ideas/011](../../../raw-ideas/011-claude-must-learnings-2026.md)) · fact check against public Anthropic docs · [01-post-plan.md](./01-post-plan.md) (5 hooks, format call).
+**Hook:** H1 "If Claude is a chat box for you, you are using the smallest part of it."
+**Format:** text + one portrait image (cheat sheet), not a carousel. Reason in the plan.
+**Caption:** [final-post.md](./final-post.md)
+
+### Scores
+
+| Hook | Authenticity | Readability | Compliance | CTA | Avg | Bar |
+|---|---|---|---|---|---|---|
+| 8 | **6** | 8 | 9 | 8 | **7.8** | **fail**: authenticity under 8, average under 8.5, 1 placeholder, 2 facts waiting on Altaf |
+
+Against the references: hook and structure match them; authenticity is the gap. This draft has one
+first-person line, and every reference wins on a real moment.
+
+### Facts flagged (detail in 04-fact-check.md)
+
+- "One screen shows context, connectors and background jobs": not one screen, separate panes in the same app. Caption says "the same app".
+- "No separate coding tool needed in 2026": oversells; Anthropic ships Claude Code for VS Code and JetBrains too. Caption uses "For most of my day, I stopped switching between editor, terminal and browser", which Altaf must confirm.
+- "Routines" is now publicly "scheduled tasks (formerly routines)", research preview.
+- "Nested sessions" is not Anthropic's term: background subagents (also background sessions, `/fork`). "No worktrees" holds by default for subagents only.
+- Artifacts: "React" not confirmed by name, so not used.
+
+### Round 1 visuals (design-lead, 6 critique rounds on the PNG, verdict `pass` for both)
+
+| File | Look | Size | Verdict |
+|---|---|---|---|
+| [exports/impact-1.png](./exports/impact-1.png) | Checklist sheet you tick: white sheet, empty checkboxes, bonus on a green dotted branch | 1080x1350 | pass |
+| [exports/impact-2.png](./exports/impact-2.png) | Printed contents page, ink green: Charter serif, brass numerals hanging in the margin | 1080x1350 | pass |
+
+Built by [make-impact.py](./make-impact.py) from one item list; bonus 2 is one line to uncomment.
+Critique log: dexters-lab `bench/active/2026-11-27-draft-the-must-know-claude-features-of-2026-linkedin-post-ro/visual-check.md`.
+
+### Round 2 actions
+
+1. Add one real moment from Altaf (answer Q1) as the hook (H5) or as line 3 under H1.
+2. Resolve bonus 2 and the Claude Code line (Q2), then remove the placeholder.
+3. Image text (design-lead, one data-list edit): scheduled tasks says what runs and that the laptop can be closed; connectors "Your tools, wired into Claude"; subagents "Hand off a long task, it reports back".
+4. Trim items 2 and 4 to one line each.
+
+### Questions for Altaf
+
+1. What one moment from your year shows this best? For example, the first day you did not open a separate terminal, or something a scheduled task finished while your laptop was closed. This closes the authenticity gap.
+2. Bonus 2: keep Skills, swap to Hooks, or drop it? And is "For most of my day, I stopped switching between editor, terminal and browser" true for you, or do you want your original claim with its risk noted?
+3. Which look: the checklist sheet (impact-1) or the ink-green contents page (impact-2)? And should this ship before or after the year-end format drafts from 2026-11-23? The ship gate count is 4.
+
+### Round 1 verdict (Altaf, 2026-11-27): rejected outright
+
+- **Format:** it must be a carousel of at least 7 slides. Slide 1 a cover, designed so the post
+  reads as a collection worth saving, with a title that pulls people in. Then one feature per
+  slide: Claude Code, Artifacts, Scheduled tasks, Connectors, Plugins. The last slide is the bonus
+  (background subagents). "Just putting it in text, no one does like that."
+- **Look:** theme, build, UI/UX and text did not match each other, and none of it was good.
+  Neither image (impact-1, impact-2) is kept.
+- **Process:** find inspiration (strong developer carousels) before anything is built, so the
+  structure and look are grounded in carousels that work.
+- Q1 (the real moment) and Q2 (bonus 2, the Claude Code line) are still open. Q3 is answered:
+  neither look.
+
+### Lessons (promoted into `linkedin-posts/CLAUDE.md` and the growth-agent skill's Format Selection)
+
+1. A collection or "save this" post is a carousel: a designed cover, then one item per slide.
+2. The tracker's carousel engagement numbers do not override Altaf's format call. Round 1 chose
+   text + image because the tracker holds one carousel; that is a thin sample, not a rule.
+3. A single text-heavy image for a listicle is a reject.
+4. Visual work starts from an inspiration board of carousels that perform, not from a blank brief.
+
+---
+
+## Round 2 — 2026-11-27 (visual directions)
+
+Three looks, cover and Claude Code slide each, from the inspiration board ([deck-r2.py](./deck-r2.py),
+`exports/round-2/`): a-workbench (cream editorial), b-poster (yellow, condensed caps), c-editor
+(markdown file in an editor). **Altaf picked B poster**, palette to change: first dark navy with
+orange, then final **purple and white, the TeachMeBro theme**.
+
+## Round 3 — 2026-11-27 (the full carousel)
+
+**Built:** [deck-r3.py](./deck-r3.py), 7 slides at 1080x1350 plus the PDF, in `exports/round-3/`:
+cover, Claude Code, Artifacts, Scheduled tasks, Connectors, Plugins, Bonus: background subagents.
+PDF: `exports/round-3/claude-is-not-a-chat-box.pdf` (7 pages, 4:5).
+**Theme:** [teachmebro-theme.md](./teachmebro-theme.md), the `TEACHMEBRO` dict in the script; one
+dict swap re-renders every slide.
+
+**System:** B's layout kept: a progress bar of 7 segments (this slide lit white), a white FEATURE nn
+tag (BONUS in deep purple), the name in Futura Condensed caps at 136 px in the same place on every
+slide, one line with its key words on a white marker box, one deep-purple UI frame that shows the
+feature working, 2 or 3 bullets, and the same footer (name, handle, n / 7, a swipe arrow; SAVE IT on 7).
+
+**Copy changes against 02-carousel-copy.md** (all from 04-fact-check.md):
+- Claude Code one line is the softened coding-tool line: "One session reads the code, runs it and
+  checks the page." Bullet 3 says "in the same app", not "one screen".
+- Scheduled tasks: the trigger list moved into the frame (Schedule / API call / GitHub event chips);
+  bullets keep "close the laptop" and "Formerly routines, now a research preview".
+- Plugins: the four bundled parts moved into the frame; bullets are /plugin and sharing.
+- Bonus: "A helper session inside yours. Hand it a long task, it reports back." is the nested-session
+  idea in plain words; the public name "background subagents" is the title.
+- Cover list ends "+1 Background subagents" so 5 + 1 = the subtitle's 6. Bonus 2 stays out.
+
+**Critique (design-lead, 6 render rounds on the PNG, 360 px phone sheet each round):** fixed frames
+that were taller than their content (empty bands), duplicate initials in the connectors list, a
+plugin icon that read as a stop button, a status that repeated the slide's one line, marker boxes
+touching neighbouring words, a progress cue whose read and current segments were the same colour.
+Floor: slop-scan 0 findings on all 7 SVGs and the script; contrast 0 failing (lowest 4.74, lavender
+handle on purple). Verdict: **pass** for this round's brief.
+
+### Open for Altaf
+
+1. Q1 (the real moment for the caption) and Q2 (bonus 2; and whether "For most of my day, I stopped
+   switching between editor, terminal and browser" is true for him) are still open from round 1.
+2. A close slide (a save/follow card) is not built: the coordinator set 7 slides. Three boards in
+   inspiration/ end on one (01, 03, 06); it is one function to add if he wants 8.
+3. The purple is inferred from past posts, not a written brand file: confirm `#7C3AED` or give the hex.
+
+### Round 3 verdict (Altaf, 2026-11-28)
+
+"It's good but content detailing on each slide is not enough." The look (B poster, TeachMeBro purple
+and white) and the cover stay. The slides were a teaser line and 2 or 3 bullets; a "save this"
+reference has to teach enough to be worth coming back to. The round-3 limit of 2 to 3 bullets is dropped.
+
+## Round 4 — 2026-11-28 (the teaching carousel)
+
+**Copy:** [02-carousel-copy-r4.md](./02-carousel-copy-r4.md). Every feature slide carries **what it
+is, why you care, 4 or 5 uses, a try-it, and a tip or gotcha**. Try-it lines are copied from the docs:
+the native install line, `/init`, `/schedule daily PR review at 9am`, `claude mcp add --transport http`,
+`/plugin install commit-commands@claude-plugins-official`, a subagent file with `background: true`.
+**Facts:** 30 new rows R4-01 to R4-30 in [04-fact-check.md](./04-fact-check.md), from two read-only doc
+checks. Three candidate claims were not found and left out (R4-24 teammates prompted to install a
+plugin, R4-29 subagents cannot ask questions, R4-30 artifact versions); "Mermaid" and "React" stay out;
+the `--scope` flag is described in words because its spelling was not shown. Open flags in the image: 0.
+
+**Built:** [deck-r4.py](./deck-r4.py), **13 slides** at 1080x1350 plus a 13-page PDF in `exports/round-4/`.
+Each feature is split into two slides: **LEARN** (name, one line, what, why, numbered uses) and **TRY IT**
+(a terminal with the command, then the tip in a white card). About 200 words per feature only fit on
+one slide below the phone floor; every feature is split so the name sits in the same place on every
+slide. The script picks the largest body size that fits all slides (33 px, about 11 px on a 360 px
+phone) and stops the build on any overflow.
+
+**Critique (design-lead):** 4 render rounds, plus the blind three-critic pass owed from round 3
+(image-only). The blind read: "an educational dev-tool carousel in learn-then-try pairs, for
+developers, bold". Six design findings fixed; the rest waived with reasons. Slop scan and contrast 0
+findings, lowest contrast 4.71. Verdict **pass**. Log: dexters-lab card `visual-check.md`, Round 4 card.
+
+**Copy fixes after the critics (content-lead, re-rendered, overflow check passed):** four "X, not Y"
+why lines cut to the positive half; What it is no longer repeats the one line on Claude Code,
+Scheduled tasks and the bonus; the PR-review use says "every day at 9" to match the `daily` command.
+
+### Open for Altaf
+
+1. **Body type is 11 px on a phone**, the floor, not comfortable reading. The blind user critic called
+   it "at the edge" but readable. Cutting each feature to 4 uses would buy about 2 px. Keep the density
+   or trade one use per feature for size?
+2. **The cover** (kept as asked): its "04" is a feature number, so a reader swipes to the wrong slide in
+   a 13-slide deck, and "6 features" against "05 + 1" makes readers count. Renumber the cover to slide
+   numbers, or keep it?
+3. **13 slides.** LinkedIn takes it; if he prefers fewer, the two shortest pairs (Plugins, Scheduled
+   tasks) could go back to one slide each at a smaller body size.
+4. Still open from round 1: Q1 (the real moment for the caption) and Q2 (bonus 2; the coding-tool line).
+   The caption in final-post.md is round 1's and has not been rewritten for the carousel.
+5. Smaller critic notes, not fixed: "MCP" is never spelled out; Connectors has no claude.ai way to try
+   it; no worked example for `<name> <url>`.
+
+### Lesson (promoted into `linkedin-posts/CLAUDE.md`, Carousels)
+
+A save-worthy carousel teaches on every slide: what it is, why it matters, concrete uses, a try-it the
+reader can copy, and a tip. A teaser line plus 2 or 3 bullets is a reject for a "save this" post.
+
+### Round 4 verdict (Altaf, 2026-11-28)
+
+Value first: read every slide as a developer whose day looks like his; information alone does not get
+saved. Claude Code LEARN must say it boldly, as his own experience (it replaced his editor). The Claude
+Code TRY IT was wrong: the install line, `cd && claude` and `/init` have no worth there, and showing
+commands makes the reader think they must run them when Claude does the work in the same window.
+
+## Round 5 — 2026-11-28 (value first: one screen, asks instead of commands)
+
+**Copy:** [02-carousel-copy-r5.md](./02-carousel-copy-r5.md). **Facts:** 17 rows R5-01 to R5-17 in
+[04-fact-check.md](./04-fact-check.md), from one read-only doc check of the desktop app and the UI
+paths. R5-01 records "It replaced my editor. I moved my day into it." as Altaf's first-person claim,
+his call over row 1c. R5-10 settles row 1b: the Code tab's panes sit side by side in one window.
+Not used: "/agents > Generate with Claude" and "run this in the background" (not found).
+
+**Built:** [deck-r5.py](./deck-r5.py), 13 slides plus a 13-page PDF in `exports/round-5/`, body 33 px as in r4.
+
+| Slide | Round 4 | Round 5 |
+|---|---|---|
+| 2 Claude Code LEARN | "Reads the code, runs it and checks the page."; 5 uses | "It replaced my editor. I moved my day into it."; Chrome use dropped; why = one window |
+| 3 Claude Code | terminal: install line, `cd && claude`, a prompt; `/init` tip | redrawn one-window desktop mockup, 8 icon-led parts (terminal, browser, diff, context, model, background tasks, connectors, past sessions), a UI start step, neutral sample content |
+| 5 Artifacts | prompt in a "claude.ai" frame | same words as a "Just ask Claude" chat message |
+| 7 Scheduled tasks | `/schedule ...` in a terminal frame | the same ask as a Claude Code chat message, plus "claude.ai/code/routines > New task" |
+| 9 Connectors | `claude mcp add --transport http <name> <url>`, `/mcp` | Customize > Connectors click path, custom connector by URL, then an ask on a ticket |
+| 11 Plugins | `/plugin install commit-commands@...` | Customize > Plugins > Discover; the Code tab's + > Add plugins |
+| 13 Bonus | a 7-line subagent YAML file | the docs' own ask: "Use a subagent to run the test suite and report only the failing tests..." |
+
+**Critique (design-lead):** 4 render rounds plus the three blind critics; slop scan and contrast 0
+findings. Verdict **pass**. Log: dexters-lab card `visual-check.md`, Round 5. Content-lead then fixed
+three of the critics' copy flags and re-rendered (overflow check passed): "Just ask Claude Code" on 7
+and 13 (`/schedule` and subagents need a Claude Code session), "click the Code tab" on 3, and a named
+ticket instead of "ticket 142" on 9.
+
+### Open for Altaf
+
+1. **Slide 3 is the densest slide**: the legend is 9 px on a phone, the window text 6 to 8 px (a picture;
+   the legend carries the words). Accept, or split the legend onto its own slide (14 slides)?
+2. Slide 11 names no plugin to try; "Arrange the panes side by side" says no how; MCP, hooks and LSP
+   are never defined (open since round 4). The connectors list on slide 9 was dropped for room.
+3. Still open: Q1 (the real moment for the caption), bonus 2, the cover's numbering, the bigger-text
+   question. The caption in final-post.md is still round 1's.
+
+### Lessons (promoted into `linkedin-posts/CLAUDE.md`, Carousels)
+
+1. Every slide gives practical value the reader can connect to their own work; information alone is a reject.
+2. A TRY IT slide never shows a setup or shell command when the tool does the work for the reader: show
+   the outcome or the ask.
+
+## Round 6 — 2026-11-28 (glanceable LEARN slides, payoff over setup, logo palette, a close)
+
+**Altaf on round 5**, in five notes folded into this round:
+1. **Artifacts:** 04 LEARN has far too much text; the examples are good because they can be glanced at.
+   05 TRY IT should be a dashboard prompt plus the dashboard it makes.
+2. **Scheduled tasks:** "formerly routines, now research preview" does not make sense; the 07 gotcha is
+   not good. Show the value: the workflow running every morning.
+3. **Connectors:** the slides give no value. Show connectors as superpowers (an Infinity Stones nod in
+   text, original art), the payoff per tool, and the pain it removes.
+4. **Plugins:** same principle. A plugin is a ready-made skill set; show one real plugin and what it unlocks.
+5. **Bonus:** the agent file and the worktree gotcha are of no use. The real use is protecting focus:
+   hand the interruption to the background and keep building. Plus his logo and a closing slide.
+
+**Copy:** [02-carousel-copy-r6.md](./02-carousel-copy-r6.md). **Word budget:** a LEARN slide carries at most
+50 words of prose (one line, what, why, use details); labels, chips and tiles do not count.
+
+| LEARN | r5 prose | r6 prose | How |
+|---|---|---|---|
+| 02 Claude Code | 90 | 50 | use details cut to their verbs |
+| 04 Artifacts | 100 | 23 | uses become 7 icon tiles |
+| 06 Scheduled tasks | 63 | 31 | "formerly routines" line gone; a Preview chip |
+| 08 Connectors | 88 | 31 | a power-up meter of 7 connector chips with payoffs |
+| 10 Plugins | 70 | 29 | a loadout of 5 abilities with payoffs |
+| 12 Bonus | 66 | 30 | 7 interruption chips handed to a background lane |
+
+**TRY IT:** 05 a CSV-to-dashboard ask plus a redrawn dashboard (sample data, labelled). 07 keeps
+`/schedule daily PR review at 9am`; the gotcha becomes a one-morning timeline (09:00 runs with the laptop
+closed, the review waits at standup; no number). 09 "Fix the login-timeout ticket." then reads ticket >
+changes code > opens PR > moves ticket to In Review, with a before/after line. 11 pr-review-toolkit
+(official marketplace): "Review my changes before I open the PR." and what its agents now check. 13 two
+lanes: the feature keeps going while a subagent fixes "CI went red: auth token expired" and reports back.
+No command, install path, agent file or worktree on any slide.
+
+**Facts:** rows R6-01 to R6-17. Connectors named only where the directory lists them (Jira as Atlassian
+MCP, Descript as the video editor); Canva out (actions not checked). GitHub "PRs and commits" is true in
+Claude Code via git and `gh`; the claude.ai GitHub integration is read-only (R6-09). Jira create, edit and
+transition are Atlassian's documented tools. Interruption chips are sourced as common except "Token
+expired" (Altaf's own). No interruption-cost figure is used: the popular "23 minutes" could not be traced
+to a primary source.
+
+**Brand:** logo copied to `content-factory/brand/teachmebro/` (wordmark webp + png, transparent mark).
+Sampled `#2900B5` / `#3119CC` / `#AD5CD5`; the old `#7C3AED` did not match, so the palette is re-based on
+the logo (page `#2900B5`, violet `#AD5CD5`; full table in [teachmebro-theme.md](./teachmebro-theme.md)).
+This answers round 3's open purple question.
+
+**Built:** [deck-r6.py](./deck-r6.py), **14 slides** plus a 14-page PDF in `exports/round-6/`. LEARN body
+41 px (13.7 px on a phone, was 11). Slide 14 is a logo close (Save, Share, Follow); SAVE IT moved there.
+
+**Critique (design-lead):** two passes, 3 and 4 render rounds, blind critics each pass; slop scan and
+contrast 0 findings (lowest 4.63). Verdict **pass**. Content-lead then fixed three critic flags and
+re-rendered: 11 "A kit of review agents, one install." (was "Six", above five lines), 14 "Share with a dev
+on your team." (the old line read as a dig at the reader), 09 tool tag "Claude Code" (was "your repo").
+
+### Open for Altaf
+
+1. **"Infinity Stone"** is a franchise term in the 08 headline, as he asked; critics read it as a joke
+   the slide never develops, and it forces 08's line to 46 px. Keep, or say "superpower"?
+2. Every TRY IT says "Just ask Claude Code"; chat-window readers were unsure whether it works there.
+3. 13 "renews it" made a critic ask about approval; "Connectors are MCP servers" and "own context" are jargon.
+4. Footnotes are about 9 px on a phone. Still open: Q1 (the real moment), the caption (round 1's), the cover numbering.
+
+### Lessons (promoted into `linkedin-posts/CLAUDE.md`, Carousels)
+
+1. A LEARN slide is glanceable: at most 50 words of explanation prose; the examples carry the slide.
+2. Frame a capability by the payoff and the pain it removes, not by its setup.
+
+## Locked — 2026-11-28
+
+**Altaf locked round 6 as is** (14 slides, logo palette `#2900B5` / `#AD5CD5`). The round-6 open questions
+(Infinity Stone line, "Just ask Claude Code", jargon, footnotes, cover numbering) are closed as built.
+
+**Posting packs** in [ready/](./ready/), for Altaf to post by hand on 2026-11-29:
+- `ready/linkedin/`: the PDF as "Claude is not a chat box - 6 features to learn before 2026 ends.pdf", caption.md.
+- `ready/instagram/`: the same 14 slides in the classic `#7C3AED` palette (`DECK_THEME=classic` in
+  [deck-r6.py](./deck-r6.py); the default `logo` theme renders LinkedIn byte-identical), 1080x1350 PNG,
+  caption.md. Size: 4:5, because carousels take the first image's ratio and 3:4 inside a carousel is not
+  confirmed by an official source (Buffer, March 2026: carousels show portrait at 4:5); critical content
+  sits inside the centre 1012 px for the 3:4 grid preview. design-lead critique: pass.
+- `ready/POSTING.md`: times, slide-1 alt text, manual steps, the ship-gate verdict.
+
+Captions rewritten for the carousel (round 1's caption is superseded); each works without Altaf's real
+moment and offers one optional line, marked `[[OPTIONAL, ALTAF: ...]]`.
