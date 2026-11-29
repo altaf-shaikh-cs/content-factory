@@ -1,7 +1,7 @@
 {
  "voice": "am_michael",
  "fps": 30,
- "total": 95.859,
+ "total": 95.225,
  "beats": [
   {
    "id": "h1",
@@ -48,1226 +48,1206 @@
    "id": "h3",
    "start": 2.477,
    "vo_start": 2.557,
-   "vo_end": 8.722,
-   "end": 9.422,
+   "vo_end": 8.082,
+   "end": 8.682,
    "label": false,
-   "text": "Here are five features, plus one bonus, to learn before 2026 ends.",
+   "text": "Five features, plus one bonus, to learn before 2026 ends.",
    "words": [
     {
-     "w": "Here",
-     "start": 2.737,
-     "end": 2.877
-    },
-    {
-     "w": "are",
-     "start": 2.877,
-     "end": 2.997
-    },
-    {
-     "w": "five",
-     "start": 3.157,
-     "end": 3.417
+     "w": "Five",
+     "start": 2.687,
+     "end": 2.937
     },
     {
      "w": "features,",
-     "start": 3.447,
-     "end": 4.097
+     "start": 3.087,
+     "end": 3.877
     },
     {
      "w": "plus",
-     "start": 4.407,
-     "end": 4.717
+     "start": 3.917,
+     "end": 4.327
     },
     {
      "w": "one",
-     "start": 4.717,
-     "end": 5.077
+     "start": 4.327,
+     "end": 4.647
     },
     {
      "w": "bonus,",
-     "start": 5.077,
-     "end": 5.857
+     "start": 4.657,
+     "end": 4.827
     },
     {
      "w": "to",
-     "start": 5.867,
-     "end": 6.037
+     "start": 5.287,
+     "end": 5.397
     },
     {
      "w": "learn",
-     "start": 6.037,
-     "end": 6.427
+     "start": 5.397,
+     "end": 5.797
     },
     {
      "w": "before",
-     "start": 6.537,
-     "end": 6.947
+     "start": 5.797,
+     "end": 6.097
     },
     {
      "w": "2026",
-     "start": 7.047,
-     "end": 8.147
+     "start": 6.177,
+     "end": 7.037
     },
     {
      "w": "ends.",
-     "start": 8.147,
-     "end": 8.557
+     "start": 7.037,
+     "end": 7.557
     }
    ]
   },
   {
    "id": "1a",
-   "start": 9.422,
-   "vo_start": 9.502,
-   "vo_end": 14.366,
-   "end": 14.816,
+   "start": 8.682,
+   "vo_start": 8.762,
+   "vo_end": 13.626,
+   "end": 14.076,
    "label": true,
    "text": "One: Claude Code puts your editor, terminal and browser in one window.",
    "words": [
     {
      "w": "One:",
-     "start": 9.602,
-     "end": 9.782
+     "start": 8.862,
+     "end": 9.042
     },
     {
      "w": "Claude",
-     "start": 9.782,
-     "end": 10.342
+     "start": 9.042,
+     "end": 9.602
     },
     {
      "w": "Code",
+     "start": 9.602,
+     "end": 9.972
+    },
+    {
+     "w": "puts",
+     "start": 9.972,
+     "end": 10.342
+    },
+    {
+     "w": "your",
      "start": 10.342,
      "end": 10.712
     },
     {
-     "w": "puts",
-     "start": 10.712,
-     "end": 11.082
-    },
-    {
-     "w": "your",
-     "start": 11.082,
-     "end": 11.452
-    },
-    {
      "w": "editor,",
-     "start": 11.452,
-     "end": 12.082
+     "start": 10.712,
+     "end": 11.342
     },
     {
      "w": "terminal",
-     "start": 12.132,
-     "end": 12.762
+     "start": 11.392,
+     "end": 12.022
     },
     {
      "w": "and",
-     "start": 12.772,
-     "end": 12.942
+     "start": 12.032,
+     "end": 12.202
     },
     {
      "w": "browser",
-     "start": 12.942,
-     "end": 13.332
+     "start": 12.202,
+     "end": 12.592
     },
     {
      "w": "in",
-     "start": 13.352,
-     "end": 13.532
+     "start": 12.612,
+     "end": 12.792
     },
     {
      "w": "one",
-     "start": 13.532,
-     "end": 13.822
+     "start": 12.792,
+     "end": 13.082
     },
     {
      "w": "window.",
-     "start": 13.822,
-     "end": 14.302
+     "start": 13.082,
+     "end": 13.562
     }
    ]
   },
   {
    "id": "1b",
-   "start": 14.816,
-   "vo_start": 14.896,
-   "vo_end": 21.189,
-   "end": 21.889,
+   "start": 14.076,
+   "vo_start": 14.156,
+   "vo_end": 20.449,
+   "end": 21.049,
    "label": false,
    "text": "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again.",
    "words": [
     {
      "w": "Ask",
-     "start": 15.026,
-     "end": 15.206
+     "start": 14.286,
+     "end": 14.466
     },
     {
      "w": "it",
-     "start": 15.206,
-     "end": 15.406
+     "start": 14.466,
+     "end": 14.666
     },
     {
      "w": "to",
-     "start": 15.406,
-     "end": 15.566
+     "start": 14.666,
+     "end": 14.826
     },
     {
      "w": "fix",
-     "start": 15.676,
-     "end": 15.916
+     "start": 14.936,
+     "end": 15.176
     },
     {
      "w": "a",
-     "start": 15.916,
-     "end": 16.126
+     "start": 15.176,
+     "end": 15.386
     },
     {
      "w": "failing",
-     "start": 16.126,
-     "end": 16.746
+     "start": 15.386,
+     "end": 16.006
     },
     {
      "w": "test,",
-     "start": 16.746,
-     "end": 16.946
+     "start": 16.006,
+     "end": 16.206
     },
     {
      "w": "and",
-     "start": 17.386,
-     "end": 17.506
+     "start": 16.646,
+     "end": 16.766
     },
     {
      "w": "it",
-     "start": 17.506,
-     "end": 17.716
+     "start": 16.766,
+     "end": 16.976
     },
     {
      "w": "runs",
-     "start": 17.716,
-     "end": 18.116
+     "start": 16.976,
+     "end": 17.376
     },
     {
      "w": "the",
-     "start": 18.146,
-     "end": 18.446
+     "start": 17.406,
+     "end": 17.706
     },
     {
      "w": "test,",
-     "start": 18.446,
-     "end": 19.016
+     "start": 17.706,
+     "end": 18.276
     },
     {
      "w": "edits",
-     "start": 19.016,
-     "end": 19.296
+     "start": 18.276,
+     "end": 18.556
     },
     {
      "w": "the",
-     "start": 19.376,
-     "end": 19.506
+     "start": 18.636,
+     "end": 18.766
     },
     {
      "w": "code,",
-     "start": 19.506,
-     "end": 19.896
+     "start": 18.766,
+     "end": 19.156
     },
     {
      "w": "and",
-     "start": 19.896,
-     "end": 20.106
+     "start": 19.156,
+     "end": 19.366
     },
     {
      "w": "runs",
-     "start": 20.106,
-     "end": 20.386
+     "start": 19.366,
+     "end": 19.646
     },
     {
      "w": "it",
-     "start": 20.386,
-     "end": 20.526
+     "start": 19.646,
+     "end": 19.786
     },
     {
      "w": "again.",
-     "start": 20.526,
-     "end": 21.186
+     "start": 19.786,
+     "end": 20.446
     }
    ]
   },
   {
    "id": "2a",
-   "start": 21.889,
-   "vo_start": 21.969,
-   "vo_end": 25.532,
-   "end": 25.982,
+   "start": 21.049,
+   "vo_start": 21.129,
+   "vo_end": 24.692,
+   "end": 25.142,
    "label": true,
    "text": "Two: Artifacts. Ask for a thing, not an answer.",
    "words": [
     {
      "w": "Two:",
-     "start": 21.969,
-     "end": 22.239
+     "start": 21.129,
+     "end": 21.399
     },
     {
      "w": "Artifacts.",
-     "start": 22.239,
-     "end": 23.629
+     "start": 21.399,
+     "end": 22.789
     },
     {
      "w": "Ask",
-     "start": 23.629,
-     "end": 23.879
+     "start": 22.789,
+     "end": 23.039
     },
     {
      "w": "for",
-     "start": 23.879,
-     "end": 24.039
+     "start": 23.039,
+     "end": 23.199
     },
     {
      "w": "a",
-     "start": 24.039,
-     "end": 24.149
+     "start": 23.199,
+     "end": 23.309
     },
     {
      "w": "thing,",
-     "start": 24.149,
-     "end": 24.469
+     "start": 23.309,
+     "end": 23.629
     },
     {
      "w": "not",
-     "start": 24.469,
-     "end": 24.649
+     "start": 23.629,
+     "end": 23.809
     },
     {
      "w": "an",
-     "start": 24.699,
-     "end": 24.819
+     "start": 23.859,
+     "end": 23.979
     },
     {
      "w": "answer.",
-     "start": 24.819,
-     "end": 25.279
+     "start": 23.979,
+     "end": 24.439
     }
    ]
   },
   {
    "id": "2b",
-   "start": 25.982,
-   "vo_start": 26.062,
-   "vo_end": 32.889,
-   "end": 33.589,
+   "start": 25.142,
+   "vo_start": 25.222,
+   "vo_end": 31.281,
+   "end": 31.881,
    "label": false,
-   "text": "Paste a CSV of your CI builds, ask for a dashboard, and get one you can use and share.",
+   "text": "Paste a CSV of your CI builds, ask for a dashboard, and get one you can share.",
    "words": [
     {
      "w": "Paste",
-     "start": 26.102,
-     "end": 26.642
+     "start": 25.262,
+     "end": 25.802
     },
     {
      "w": "a",
-     "start": 26.662,
-     "end": 26.782
+     "start": 25.822,
+     "end": 25.932
     },
     {
      "w": "CSV",
-     "start": 26.782,
-     "end": 27.142
+     "start": 25.932,
+     "end": 26.292
     },
     {
      "w": "of",
-     "start": 27.142,
-     "end": 27.382
+     "start": 26.292,
+     "end": 26.532
     },
     {
      "w": "your",
-     "start": 27.382,
-     "end": 27.862
+     "start": 26.532,
+     "end": 27.002
     },
     {
      "w": "CI",
-     "start": 27.862,
-     "end": 28.102
+     "start": 27.002,
+     "end": 27.242
     },
     {
      "w": "builds,",
-     "start": 28.102,
-     "end": 29.082
+     "start": 27.242,
+     "end": 28.222
     },
     {
      "w": "ask",
-     "start": 29.102,
-     "end": 29.332
+     "start": 28.232,
+     "end": 28.472
     },
     {
      "w": "for",
-     "start": 29.482,
-     "end": 29.642
+     "start": 28.612,
+     "end": 28.802
     },
     {
      "w": "a",
-     "start": 29.642,
-     "end": 29.732
+     "start": 28.832,
+     "end": 28.922
     },
     {
      "w": "dashboard,",
-     "start": 29.732,
-     "end": 30.762
+     "start": 28.922,
+     "end": 29.922
     },
     {
      "w": "and",
-     "start": 30.802,
-     "end": 30.992
+     "start": 29.922,
+     "end": 30.022
     },
     {
      "w": "get",
-     "start": 30.992,
-     "end": 31.222
+     "start": 30.022,
+     "end": 30.182
     },
     {
      "w": "one",
-     "start": 31.222,
-     "end": 31.452
+     "start": 30.182,
+     "end": 30.402
     },
     {
      "w": "you",
-     "start": 31.452,
-     "end": 31.682
+     "start": 30.402,
+     "end": 30.622
     },
     {
      "w": "can",
-     "start": 31.682,
-     "end": 31.902
-    },
-    {
-     "w": "use",
-     "start": 31.912,
-     "end": 32.142
-    },
-    {
-     "w": "and",
-     "start": 32.142,
-     "end": 32.372
+     "start": 30.622,
+     "end": 30.822
     },
     {
      "w": "share.",
-     "start": 32.372,
-     "end": 33.022
+     "start": 30.842,
+     "end": 31.222
     }
    ]
   },
   {
    "id": "3a",
-   "start": 33.589,
-   "vo_start": 33.669,
-   "vo_end": 38.533,
-   "end": 38.983,
+   "start": 31.881,
+   "vo_start": 31.961,
+   "vo_end": 36.825,
+   "end": 37.275,
    "label": true,
    "text": "Three: Scheduled tasks. A prompt plus a trigger, running in the cloud.",
    "words": [
     {
      "w": "Three:",
-     "start": 33.819,
-     "end": 34.229
+     "start": 32.111,
+     "end": 32.521
     },
     {
      "w": "Scheduled",
-     "start": 34.229,
-     "end": 35.239
+     "start": 32.521,
+     "end": 33.531
     },
     {
      "w": "tasks.",
-     "start": 35.239,
-     "end": 35.939
+     "start": 33.531,
+     "end": 34.231
     },
     {
      "w": "A",
-     "start": 35.939,
-     "end": 35.999
+     "start": 34.231,
+     "end": 34.291
     },
     {
      "w": "prompt",
-     "start": 35.999,
-     "end": 36.199
+     "start": 34.291,
+     "end": 34.491
     },
     {
      "w": "plus",
-     "start": 36.349,
-     "end": 36.549
+     "start": 34.641,
+     "end": 34.841
     },
     {
      "w": "a",
-     "start": 36.549,
-     "end": 36.639
+     "start": 34.841,
+     "end": 34.931
     },
     {
      "w": "trigger,",
-     "start": 36.639,
-     "end": 37.069
+     "start": 34.931,
+     "end": 35.361
     },
     {
      "w": "running",
-     "start": 37.189,
-     "end": 37.589
+     "start": 35.481,
+     "end": 35.881
     },
     {
      "w": "in",
-     "start": 37.589,
-     "end": 37.669
+     "start": 35.881,
+     "end": 35.961
     },
     {
      "w": "the",
-     "start": 37.669,
-     "end": 37.839
+     "start": 35.961,
+     "end": 36.131
     },
     {
      "w": "cloud.",
-     "start": 37.839,
-     "end": 38.469
+     "start": 36.131,
+     "end": 36.761
     }
    ]
   },
   {
    "id": "3b",
-   "start": 38.983,
-   "vo_start": 39.063,
-   "vo_end": 46.807,
-   "end": 47.507,
+   "start": 37.275,
+   "vo_start": 37.355,
+   "vo_end": 45.099,
+   "end": 45.699,
    "label": false,
    "text": "Schedule a PR review every morning at 9, and it's waiting at standup, even with the laptop closed.",
    "words": [
     {
      "w": "Schedule",
-     "start": 39.113,
-     "end": 39.883
+     "start": 37.405,
+     "end": 38.175
     },
     {
      "w": "a",
-     "start": 39.903,
-     "end": 40.013
+     "start": 38.195,
+     "end": 38.305
     },
     {
      "w": "PR",
-     "start": 40.013,
-     "end": 40.223
+     "start": 38.305,
+     "end": 38.515
     },
     {
      "w": "review",
-     "start": 40.223,
-     "end": 40.863
+     "start": 38.515,
+     "end": 39.155
     },
     {
      "w": "every",
-     "start": 40.863,
-     "end": 41.393
+     "start": 39.155,
+     "end": 39.685
     },
     {
      "w": "morning",
-     "start": 41.393,
-     "end": 42.133
+     "start": 39.685,
+     "end": 40.425
     },
     {
      "w": "at",
-     "start": 42.133,
-     "end": 42.213
+     "start": 40.425,
+     "end": 40.505
     },
     {
      "w": "9,",
-     "start": 42.213,
-     "end": 42.883
+     "start": 40.505,
+     "end": 41.175
     },
     {
      "w": "and",
-     "start": 42.883,
-     "end": 43.073
+     "start": 41.175,
+     "end": 41.365
     },
     {
      "w": "it's",
-     "start": 43.073,
-     "end": 43.393
+     "start": 41.365,
+     "end": 41.685
     },
     {
      "w": "waiting",
-     "start": 43.393,
-     "end": 43.973
+     "start": 41.685,
+     "end": 42.265
     },
     {
      "w": "at",
-     "start": 43.973,
-     "end": 44.133
+     "start": 42.265,
+     "end": 42.425
     },
     {
      "w": "standup,",
-     "start": 44.133,
-     "end": 44.973
+     "start": 42.425,
+     "end": 43.265
     },
     {
      "w": "even",
-     "start": 44.973,
-     "end": 45.273
+     "start": 43.265,
+     "end": 43.565
     },
     {
      "w": "with",
-     "start": 45.273,
-     "end": 45.573
+     "start": 43.565,
+     "end": 43.865
     },
     {
      "w": "the",
-     "start": 45.573,
-     "end": 45.793
+     "start": 43.865,
+     "end": 44.085
     },
     {
      "w": "laptop",
-     "start": 45.793,
-     "end": 45.953
+     "start": 44.085,
+     "end": 44.245
     },
     {
      "w": "closed.",
-     "start": 46.613,
-     "end": 46.943
+     "start": 44.905,
+     "end": 45.235
     }
    ]
   },
   {
    "id": "4a",
-   "start": 47.507,
-   "vo_start": 47.587,
-   "vo_end": 51.661,
-   "end": 52.111,
+   "start": 45.699,
+   "vo_start": 45.779,
+   "vo_end": 49.853,
+   "end": 50.303,
    "label": true,
    "text": "Four: Connectors plug Claude into the tools you already use.",
    "words": [
     {
      "w": "Four:",
-     "start": 47.747,
-     "end": 47.997
+     "start": 45.939,
+     "end": 46.189
     },
     {
      "w": "Connectors",
-     "start": 48.257,
-     "end": 48.807
+     "start": 46.449,
+     "end": 46.999
     },
     {
      "w": "plug",
-     "start": 48.897,
-     "end": 49.237
+     "start": 47.089,
+     "end": 47.429
     },
     {
      "w": "Claude",
-     "start": 49.237,
-     "end": 49.587
+     "start": 47.429,
+     "end": 47.779
     },
     {
      "w": "into",
-     "start": 49.587,
-     "end": 49.837
+     "start": 47.779,
+     "end": 48.029
     },
     {
      "w": "the",
-     "start": 49.907,
-     "end": 50.047
+     "start": 48.099,
+     "end": 48.239
     },
     {
      "w": "tools",
-     "start": 50.047,
-     "end": 50.367
+     "start": 48.239,
+     "end": 48.559
     },
     {
      "w": "you",
-     "start": 50.427,
-     "end": 50.657
+     "start": 48.619,
+     "end": 48.849
     },
     {
      "w": "already",
-     "start": 50.657,
-     "end": 51.277
+     "start": 48.849,
+     "end": 49.469
     },
     {
      "w": "use.",
-     "start": 51.287,
-     "end": 51.657
+     "start": 49.479,
+     "end": 49.849
     }
    ]
   },
   {
    "id": "4b",
-   "start": 52.111,
-   "vo_start": 52.191,
-   "vo_end": 58.229,
-   "end": 58.929,
+   "start": 50.303,
+   "vo_start": 50.383,
+   "vo_end": 56.421,
+   "end": 57.021,
    "label": false,
    "text": "It reads the ticket, makes the change, opens the PR, and moves the ticket to review.",
    "words": [
     {
      "w": "It",
-     "start": 52.331,
-     "end": 52.341
+     "start": 50.523,
+     "end": 50.533
     },
     {
      "w": "reads",
-     "start": 52.341,
-     "end": 52.721
+     "start": 50.533,
+     "end": 50.913
     },
     {
      "w": "the",
-     "start": 52.721,
-     "end": 52.941
+     "start": 50.913,
+     "end": 51.133
     },
     {
      "w": "ticket,",
-     "start": 52.941,
-     "end": 53.591
+     "start": 51.133,
+     "end": 51.783
     },
     {
      "w": "makes",
-     "start": 53.661,
-     "end": 54.011
+     "start": 51.853,
+     "end": 52.203
     },
     {
      "w": "the",
-     "start": 54.071,
-     "end": 54.281
+     "start": 52.263,
+     "end": 52.473
     },
     {
      "w": "change,",
-     "start": 54.281,
-     "end": 54.981
+     "start": 52.473,
+     "end": 53.173
     },
     {
      "w": "opens",
-     "start": 55.101,
-     "end": 55.581
+     "start": 53.293,
+     "end": 53.773
     },
     {
      "w": "the",
-     "start": 55.581,
-     "end": 55.941
+     "start": 53.773,
+     "end": 54.133
     },
     {
      "w": "PR,",
-     "start": 55.941,
-     "end": 56.331
+     "start": 54.133,
+     "end": 54.523
     },
     {
      "w": "and",
-     "start": 56.331,
-     "end": 56.551
+     "start": 54.523,
+     "end": 54.743
     },
     {
      "w": "moves",
-     "start": 56.551,
-     "end": 56.891
+     "start": 54.743,
+     "end": 55.083
     },
     {
      "w": "the",
-     "start": 56.951,
-     "end": 57.141
+     "start": 55.143,
+     "end": 55.333
     },
     {
      "w": "ticket",
-     "start": 57.141,
-     "end": 57.581
+     "start": 55.333,
+     "end": 55.773
     },
     {
      "w": "to",
-     "start": 57.581,
-     "end": 57.721
+     "start": 55.773,
+     "end": 55.913
     },
     {
      "w": "review.",
-     "start": 57.721,
-     "end": 58.221
+     "start": 55.913,
+     "end": 56.413
     }
    ]
   },
   {
    "id": "5a",
-   "start": 58.929,
-   "vo_start": 59.009,
-   "vo_end": 64.406,
-   "end": 64.856,
+   "start": 57.021,
+   "vo_start": 57.101,
+   "vo_end": 62.498,
+   "end": 62.948,
    "label": true,
    "text": "Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set.",
    "words": [
     {
      "w": "Five:",
-     "start": 59.159,
-     "end": 59.499
+     "start": 57.251,
+     "end": 57.591
     },
     {
      "w": "Plugins.",
-     "start": 59.639,
-     "end": 60.689
+     "start": 57.731,
+     "end": 58.781
     },
     {
      "w": "A",
-     "start": 60.709,
-     "end": 60.739
+     "start": 58.801,
+     "end": 58.831
     },
     {
      "w": "connector",
-     "start": 60.739,
-     "end": 61.269
+     "start": 58.831,
+     "end": 59.361
     },
     {
      "w": "gives",
-     "start": 61.269,
-     "end": 61.549
+     "start": 59.361,
+     "end": 59.641
     },
     {
      "w": "Claude",
-     "start": 61.619,
-     "end": 61.929
+     "start": 59.711,
+     "end": 60.021
     },
     {
      "w": "a",
-     "start": 61.929,
-     "end": 62.049
+     "start": 60.021,
+     "end": 60.141
     },
     {
      "w": "tool;",
-     "start": 62.049,
-     "end": 62.689
+     "start": 60.141,
+     "end": 60.781
     },
     {
      "w": "a",
-     "start": 62.749,
-     "end": 62.829
+     "start": 60.841,
+     "end": 60.921
     },
     {
      "w": "plugin",
-     "start": 62.829,
-     "end": 63.069
+     "start": 60.921,
+     "end": 61.161
     },
     {
      "w": "gives",
-     "start": 63.069,
-     "end": 63.329
+     "start": 61.161,
+     "end": 61.421
     },
     {
      "w": "it",
-     "start": 63.329,
-     "end": 63.489
+     "start": 61.421,
+     "end": 61.581
     },
     {
      "w": "a",
-     "start": 63.489,
-     "end": 63.569
+     "start": 61.581,
+     "end": 61.661
     },
     {
      "w": "skill",
-     "start": 63.569,
-     "end": 63.959
+     "start": 61.661,
+     "end": 62.051
     },
     {
      "w": "set.",
-     "start": 63.959,
-     "end": 64.289
+     "start": 62.051,
+     "end": 62.381
     }
    ]
   },
   {
    "id": "5b",
-   "start": 64.856,
-   "vo_start": 64.936,
-   "vo_end": 68.691,
-   "end": 69.391,
+   "start": 62.948,
+   "vo_start": 63.028,
+   "vo_end": 66.783,
+   "end": 67.383,
    "label": false,
    "text": "One install, and your whole team runs the same setup.",
    "words": [
     {
      "w": "One",
-     "start": 65.076,
-     "end": 65.296
+     "start": 63.168,
+     "end": 63.388
     },
     {
      "w": "install,",
-     "start": 65.296,
-     "end": 66.276
+     "start": 63.388,
+     "end": 64.368
     },
     {
      "w": "and",
-     "start": 66.286,
-     "end": 66.456
+     "start": 64.378,
+     "end": 64.548
     },
     {
      "w": "your",
-     "start": 66.456,
-     "end": 66.696
+     "start": 64.548,
+     "end": 64.788
     },
     {
      "w": "whole",
-     "start": 66.696,
-     "end": 66.996
+     "start": 64.788,
+     "end": 65.088
     },
     {
      "w": "team",
-     "start": 66.996,
-     "end": 67.256
+     "start": 65.088,
+     "end": 65.348
     },
     {
      "w": "runs",
-     "start": 67.256,
-     "end": 67.606
+     "start": 65.348,
+     "end": 65.698
     },
     {
      "w": "the",
-     "start": 67.686,
-     "end": 67.886
+     "start": 65.778,
+     "end": 65.978
     },
     {
      "w": "same",
-     "start": 67.886,
-     "end": 68.246
+     "start": 65.978,
+     "end": 66.338
     },
     {
      "w": "setup.",
-     "start": 68.246,
-     "end": 68.686
+     "start": 66.338,
+     "end": 66.778
     }
    ]
   },
   {
    "id": "6a",
-   "start": 69.391,
-   "vo_start": 69.471,
-   "vo_end": 72.18,
-   "end": 72.63,
+   "start": 67.383,
+   "vo_start": 67.463,
+   "vo_end": 70.172,
+   "end": 70.622,
    "label": true,
    "text": "And the bonus: background subagents.",
    "words": [
     {
      "w": "And",
-     "start": 69.601,
-     "end": 69.721
+     "start": 67.593,
+     "end": 67.713
     },
     {
      "w": "the",
-     "start": 69.721,
-     "end": 69.971
+     "start": 67.713,
+     "end": 67.963
     },
     {
      "w": "bonus:",
-     "start": 69.971,
-     "end": 70.351
+     "start": 67.963,
+     "end": 68.343
     },
     {
      "w": "background",
-     "start": 70.661,
-     "end": 71.241
+     "start": 68.653,
+     "end": 69.233
     },
     {
      "w": "subagents.",
-     "start": 71.241,
-     "end": 72.171
+     "start": 69.233,
+     "end": 70.163
     }
    ]
   },
   {
    "id": "6b",
-   "start": 72.63,
-   "vo_start": 72.71,
-   "vo_end": 77.382,
-   "end": 77.832,
+   "start": 70.622,
+   "vo_start": 70.702,
+   "vo_end": 75.374,
+   "end": 75.824,
    "label": false,
    "text": "Something breaks mid-feature? Hand it off to a subagent, and keep building.",
    "words": [
     {
      "w": "Something",
-     "start": 72.77,
-     "end": 73.41
+     "start": 70.762,
+     "end": 71.402
     },
     {
      "w": "breaks",
-     "start": 73.41,
-     "end": 73.9
+     "start": 71.402,
+     "end": 71.892
     },
     {
      "w": "mid-feature?",
-     "start": 73.9,
-     "end": 74.79
+     "start": 71.892,
+     "end": 72.782
     },
     {
      "w": "Hand",
-     "start": 74.86,
-     "end": 75.06
+     "start": 72.852,
+     "end": 73.052
     },
     {
      "w": "it",
-     "start": 75.14,
-     "end": 75.22
+     "start": 73.132,
+     "end": 73.212
     },
     {
      "w": "off",
-     "start": 75.22,
-     "end": 75.44
+     "start": 73.212,
+     "end": 73.432
     },
     {
      "w": "to",
-     "start": 75.44,
-     "end": 75.58
+     "start": 73.432,
+     "end": 73.572
     },
     {
      "w": "a",
-     "start": 75.58,
-     "end": 75.66
+     "start": 73.572,
+     "end": 73.652
     },
     {
      "w": "subagent,",
-     "start": 75.66,
-     "end": 76.32
+     "start": 73.652,
+     "end": 74.312
     },
     {
      "w": "and",
-     "start": 76.32,
-     "end": 76.57
+     "start": 74.312,
+     "end": 74.562
     },
     {
      "w": "keep",
-     "start": 76.63,
-     "end": 76.77
+     "start": 74.622,
+     "end": 74.762
     },
     {
      "w": "building.",
-     "start": 76.94,
-     "end": 77.37
+     "start": 74.932,
+     "end": 75.362
     }
    ]
   },
   {
    "id": "6c",
-   "start": 77.832,
-   "vo_start": 77.912,
-   "vo_end": 83.651,
-   "end": 84.351,
+   "start": 75.824,
+   "vo_start": 75.904,
+   "vo_end": 81.643,
+   "end": 82.243,
    "label": false,
    "text": "It reads the CI log, finds what broke, reruns the tests, and reports back.",
    "words": [
     {
      "w": "It",
-     "start": 78.032,
-     "end": 78.152
+     "start": 76.024,
+     "end": 76.144
     },
     {
      "w": "reads",
-     "start": 78.152,
-     "end": 78.702
+     "start": 76.144,
+     "end": 76.694
     },
     {
      "w": "the",
-     "start": 78.702,
-     "end": 79.042
+     "start": 76.694,
+     "end": 77.034
     },
     {
      "w": "CI",
-     "start": 79.042,
-     "end": 79.262
+     "start": 77.034,
+     "end": 77.254
     },
     {
      "w": "log,",
-     "start": 79.262,
-     "end": 79.602
+     "start": 77.254,
+     "end": 77.594
     },
     {
      "w": "finds",
-     "start": 80.012,
-     "end": 80.282
+     "start": 78.004,
+     "end": 78.274
     },
     {
      "w": "what",
-     "start": 80.282,
-     "end": 80.542
+     "start": 78.274,
+     "end": 78.534
     },
     {
      "w": "broke,",
-     "start": 80.642,
-     "end": 81.072
+     "start": 78.634,
+     "end": 79.064
     },
     {
      "w": "reruns",
-     "start": 81.302,
-     "end": 81.772
+     "start": 79.294,
+     "end": 79.764
     },
     {
      "w": "the",
-     "start": 81.772,
-     "end": 82.012
+     "start": 79.764,
+     "end": 80.004
     },
     {
      "w": "tests,",
-     "start": 82.052,
-     "end": 82.572
+     "start": 80.044,
+     "end": 80.564
     },
     {
      "w": "and",
-     "start": 82.572,
-     "end": 82.672
+     "start": 80.564,
+     "end": 80.664
     },
     {
      "w": "reports",
-     "start": 82.672,
-     "end": 83.252
+     "start": 80.664,
+     "end": 81.244
     },
     {
      "w": "back.",
-     "start": 83.252,
-     "end": 83.592
+     "start": 81.244,
+     "end": 81.584
     }
    ]
   },
   {
    "id": "o1",
-   "start": 84.351,
-   "vo_start": 84.431,
-   "vo_end": 86.82,
-   "end": 87.27,
+   "start": 82.243,
+   "vo_start": 82.323,
+   "vo_end": 84.712,
+   "end": 85.162,
    "label": true,
    "text": "Save this for your next Claude session.",
    "words": [
     {
      "w": "Save",
-     "start": 84.531,
-     "end": 84.701
+     "start": 82.423,
+     "end": 82.593
     },
     {
      "w": "this",
-     "start": 84.701,
-     "end": 84.971
+     "start": 82.593,
+     "end": 82.863
     },
     {
      "w": "for",
-     "start": 84.971,
-     "end": 85.091
+     "start": 82.863,
+     "end": 82.983
     },
     {
      "w": "your",
-     "start": 85.191,
-     "end": 85.441
+     "start": 83.083,
+     "end": 83.333
     },
     {
      "w": "next",
-     "start": 85.441,
-     "end": 85.711
+     "start": 83.333,
+     "end": 83.603
     },
     {
      "w": "Claude",
-     "start": 85.711,
-     "end": 86.101
+     "start": 83.603,
+     "end": 83.993
     },
     {
      "w": "session.",
-     "start": 86.111,
-     "end": 86.691
+     "start": 84.003,
+     "end": 84.583
     }
    ]
   },
   {
    "id": "o2",
-   "start": 87.27,
-   "vo_start": 87.35,
-   "vo_end": 91.339,
-   "end": 91.789,
+   "start": 85.162,
+   "vo_start": 85.242,
+   "vo_end": 89.359,
+   "end": 89.809,
    "label": false,
-   "text": "Send it to a dev who still uses Claude like a chat box.",
+   "text": "Send it to the friend who still pastes stack traces into chat.",
    "words": [
     {
      "w": "Send",
-     "start": 87.44,
-     "end": 87.71
+     "start": 85.332,
+     "end": 85.572
     },
     {
      "w": "it",
-     "start": 87.71,
-     "end": 87.89
+     "start": 85.572,
+     "end": 85.732
     },
     {
      "w": "to",
-     "start": 87.89,
-     "end": 88.05
+     "start": 85.732,
+     "end": 85.972
     },
     {
-     "w": "a",
-     "start": 88.1,
-     "end": 88.16
+     "w": "the",
+     "start": 85.972,
+     "end": 86.142
     },
     {
-     "w": "dev",
-     "start": 88.16,
-     "end": 88.36
+     "w": "friend",
+     "start": 86.142,
+     "end": 86.352
     },
     {
      "w": "who",
-     "start": 88.36,
-     "end": 88.74
+     "start": 86.772,
+     "end": 86.872
     },
     {
      "w": "still",
-     "start": 88.74,
-     "end": 89.15
+     "start": 86.872,
+     "end": 87.192
     },
     {
-     "w": "uses",
-     "start": 89.15,
-     "end": 89.51
+     "w": "pastes",
+     "start": 87.192,
+     "end": 87.602
     },
     {
-     "w": "Claude",
-     "start": 89.51,
-     "end": 90.02
+     "w": "stack",
+     "start": 87.602,
+     "end": 87.882
     },
     {
-     "w": "like",
-     "start": 90.06,
-     "end": 90.46
+     "w": "traces",
+     "start": 88.002,
+     "end": 88.482
     },
     {
-     "w": "a",
-     "start": 90.46,
-     "end": 90.56
+     "w": "into",
+     "start": 88.482,
+     "end": 88.782
     },
     {
-     "w": "chat",
-     "start": 90.56,
-     "end": 90.94
-    },
-    {
-     "w": "box.",
-     "start": 90.94,
-     "end": 91.33
+     "w": "chat.",
+     "start": 88.782,
+     "end": 89.112
     }
    ]
   },
   {
    "id": "o3",
-   "start": 91.789,
-   "vo_start": 91.869,
-   "vo_end": 94.259,
-   "end": 95.859,
+   "start": 89.809,
+   "vo_start": 89.889,
+   "vo_end": 93.025,
+   "end": 95.225,
    "label": false,
-   "text": "And follow @teachmebro for more.",
+   "text": "Follow @teachmebro for more AI content.",
    "words": [
     {
-     "w": "And",
-     "start": 92.029,
-     "end": 92.109
-    },
-    {
-     "w": "follow",
-     "start": 92.109,
-     "end": 92.599
+     "w": "Follow",
+     "start": 90.109,
+     "end": 90.369
     },
     {
      "w": "@teachmebro",
-     "start": 92.599,
-     "end": 93.409
+     "start": 90.369,
+     "end": 91.369
     },
     {
      "w": "for",
-     "start": 93.409,
-     "end": 93.649
+     "start": 91.369,
+     "end": 91.649
     },
     {
-     "w": "more.",
-     "start": 93.649,
-     "end": 94.019
+     "w": "more",
+     "start": 91.649,
+     "end": 92.019
+    },
+    {
+     "w": "AI",
+     "start": 92.019,
+     "end": 92.199
+    },
+    {
+     "w": "content.",
+     "start": 92.199,
+     "end": 92.949
     }
    ]
   }

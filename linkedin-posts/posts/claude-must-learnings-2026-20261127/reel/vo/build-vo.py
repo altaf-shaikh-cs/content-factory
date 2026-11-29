@@ -34,7 +34,7 @@ OUT = os.path.join(HERE, "timeline.json")
 
 LEAD = 0.08          # silence before a line starts, inside its beat
 BREATH = 0.45        # after a line, before the next beat
-LABEL_BREATH = 0.70  # before a beat that opens a new feature
+LABEL_BREATH = 0.60  # before a beat that opens a new feature (v3: the header is born in place, no big-label dock)
 FIRST_LEAD = 0.0     # the hook speaks on frame 0
 
 HF = os.environ.get("HF") or os.path.expanduser(
