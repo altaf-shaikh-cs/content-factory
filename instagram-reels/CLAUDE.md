@@ -47,6 +47,7 @@ Because one idea can fuel many reels and a reel can use many ideas, **ideas are 
 15. **No emojis** unless the user explicitly asks. (Hashtags are allowed; emojis are not.)
 16. **Respect `channels:` frontmatter.** If a raw idea declares `channels: [...]` without `instagram` (or `reels`), skip it silently.
 17. **A rendered Reel follows `../linkedin-posts/formats/carousel-playbook.md` §12.** The TeachMeBro logo at y 292-356 on every beat; nothing at y 0-260, below y 1530 or past x 940; captions in a box at y 1424-1512; no progress line unless the brief asks for one; no credit line ("Made with ...") in the Reel, cover or caption. Altaf approves a beat-by-beat storyboard before the full render.
+18. **A Reel made from an existing carousel starts with a slide-by-slide coverage table.** Every detail of every slide is carried into the Reel unless a written reason on its row says otherwise (playbook §12, Coverage first).
 
 ---
 
