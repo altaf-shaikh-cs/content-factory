@@ -8,7 +8,7 @@
   },
   {
    "id": "h3",
-   "spoken": "Here are five features, plus one bonus, to learn before 2026 ends."
+   "spoken": "Five features, plus one bonus, to learn before 2026 ends."
   },
   {
    "id": "1a",
@@ -26,7 +26,7 @@
   },
   {
    "id": "2b",
-   "spoken": "Paste a CSV of your CI builds, ask for a dashboard, and get one you can use and share."
+   "spoken": "Paste a CSV of your CI builds, ask for a dashboard, and get one you can share."
   },
   {
    "id": "3a",
@@ -75,16 +75,16 @@
   },
   {
    "id": "o2",
-   "spoken": "Send it to a dev who still uses Claude like a chat box."
+   "spoken": "Send it to the friend who still pastes stack traces into chat."
   },
   {
    "id": "o3",
-   "spoken": "And follow teach me bro for more.",
-   "caption": "And follow @teachmebro for more.",
+   "spoken": "Follow teach me bro for more AI content.",
+   "caption": "Follow @teachmebro for more AI content.",
    "merge": {
     "@teachmebro": 3
    },
-   "tail": 1.6
+   "tail": 2.2
   }
  ]
 }
