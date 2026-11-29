@@ -7,7 +7,7 @@
 <!-- The Reel cover: a still for the profile grid and the Reels tab. Every word and shape sits inside the
      reel's own safe box (x 72-940, y 292-1512), which is also inside the 3:4 grid crop (y 240-1680), so
      neither crop nor Instagram's overlay loses anything. Same palette, fonts, logo lockup and chips as
-     index.html v3: the logo at the top, the hook, the cracked bubble, and the six chips with a preview
+     index.html v3: the logo at the top with the 2026 EDITION kicker, the hook, the cracked bubble, and the six chips with a preview
      of each payoff (P3), the sixth tagged BONUS, never 6. No credit line. -->
 <style>
   @font-face { font-family: "TFut"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"); }
@@ -28,6 +28,9 @@
   #logo .tile { position: relative; width: 64px; height: 64px; border-radius: 14px; background: #fff; overflow: hidden; }
   #logo .tile img { position: absolute; left: 10px; top: 4px; height: 56px; width: auto; }
   #logo .nm { font-family: "TAvB"; font-size: 40px; line-height: 64px; white-space: nowrap; }
+  /* the carousel cover's kicker, at the right end of the logo row: inside the 3:4 crop (y 240-1680) and the safe box */
+  #ed { position: absolute; left: 636px; top: 304px; height: 56px; line-height: 60px; padding: 0 18px; border-radius: 12px; background: #fff; color: #7C3AED;
+        font-family: "TFut"; font-size: 40px; letter-spacing: 0.04em; white-space: nowrap; }
   .ht { position: absolute; left: 72px; font-family: "TFut"; font-size: 168px; line-height: 150px; height: 150px; text-transform: uppercase; white-space: nowrap; }
   #sub { left: 72px; top: 888px; width: 868px; font-family: "TAvD"; font-size: 48px; line-height: 58px; }
   .chip { position: absolute; left: 72px; width: 868px; height: 64px; border-radius: 32px; background: #2E1065; font-family: "TAvB"; font-size: 40px; white-space: nowrap; }
@@ -42,6 +45,7 @@
 <body>
 <div id="root">
   <div id="logo"><div class="tile"><img src="assets/teachmebro-mark.png" alt="" /></div><div class="nm">TeachMeBro</div></div>
+  <div id="ed">2026 EDITION</div>
 
   <div class="ht" style="top:404px">Claude is</div>
   <div class="ht" style="top:554px">not a</div>
