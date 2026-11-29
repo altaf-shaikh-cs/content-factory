@@ -1,5 +1,10 @@
 # Posting notes: claude-must-learnings-2026 (for 2026-11-29, Sunday)
 
+**Update 2026-11-29:** LinkedIn posted by Altaf. Instagram takes a Reel instead of the 14 images:
+[../reel/exports/reel-v1.mp4](../reel/exports/reel-v1.mp4) (9:16, 38 s, silent, add trending audio in the app on the
+storyboard's 120 BPM beat map), cover [../reel/exports/cover-v1.png](../reel/exports/cover-v1.png), caption
+[instagram/caption.md](./instagram/caption.md) (Altaf's, with four open flags). The image steps below stay for reference.
+
 Altaf posts both by hand. Nothing here is scheduled or published.
 
 | | LinkedIn | Instagram |
