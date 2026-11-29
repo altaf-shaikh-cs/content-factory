@@ -57,8 +57,7 @@ set the exact frame, and `audio/mix.py` places them in phase 2.
 | o1, o2 | `pop`, quiet | the Save, then the Send icon appears over the dimmed payoff |
 | o3 | `click-soft` | the Follow button is pressed and flips to "Following ✓" |
 
-No sound on the progress-line markers, the clock or the recap: they move with the voice and would
-crowd it. No sparkle on the logo; the finishing touch is silent.
+No sound on the clock: it moves with the voice and would crowd it. No sparkle on the logo; the finishing touch is silent.
 
 ## What changed from v1, and why
 
