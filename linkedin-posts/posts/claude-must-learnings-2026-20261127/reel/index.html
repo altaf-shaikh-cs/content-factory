@@ -3,16 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<title>Claude is not a chat box - reel v2</title>
+<title>Claude is not a chat box - reel v3</title>
 <!--
-  Reel iteration 2: voice-led. One spoken sentence = one visual beat (vo-script.md). Every key hit is
-  keyed to a word's start in vo/timeline.json (loaded as assets/timeline.js, which render.sh writes), so
-  a re-voiced take re-times the reel with no edit here. HyperFrames composition on the WAAPI adapter:
-  every motion is element.animate() with a finite duration, an absolute delay and paused. No CDN, no
-  clock, no random. Palette: the CLASSIC dict in ../deck-r6.py. Fonts: macOS system faces.
-  Layout: header y 300-520 on a label beat, docked to one row (y 300-360) on the next; every scene ends
-  above y 1270; captions own y 1300-1460 (components/word-captions.js); the progress line rides the
-  left gutter (components/progress-line.js).
+  Reel iteration 3. One spoken sentence = one visual beat (vo-script.md); every key hit is keyed to a word's
+  start in vo/timeline.json (assets/timeline.js, written by prep.sh), so a re-voiced take re-times the reel
+  with no edit here. HyperFrames composition on the WAAPI adapter: every motion is element.animate() with a
+  finite duration, an absolute delay, paused. No CDN, no clock, no random. Fonts: macOS system faces.
+
+  The frame (inspiration-r3.md, "The frame layout spec"), one fixed layout on every beat:
+    logo     y 292-356  the mark on its white tile + "TeachMeBro", never scales, never moves
+    header   y 380-444  the item's header, born at its final size; the running-day clock at its right end
+    visual   y 470-1384 the beat's visual: the only layer that punches in (1.00 -> 1.06 on the key hit)
+    line     y 1384-1416 the progress line (components/progress-line.js), 5 + bonus markers
+    caption  y 1424-1512 the caption box (components/word-captions.js), phrase karaoke
+  Nothing sits at y 0-260 or below 1530 (Instagram's UI) or right of x 940 (the rail).
+  Every element is owned by its beat (data-own) and is gone one frame after that beat ends (probe.mjs checks).
+  window.REEL_CUES lists every key hit and SFX time; storyboard-review.mjs and the audio mix read it.
 -->
 <link rel="stylesheet" href="components/progress-line.css" />
 <style>
@@ -25,7 +31,7 @@
   :root {
     --bg: #7C3AED; --grid: #8445EF; --frame: #2E1065; --hair: #4A2390; --raise: #3D1A7A;
     --mute: #C4B5FD; --track: #6527D6; --past: #A27CF3; --term: #1E0846; --soft: #EDE7FF;
-    --ink: #2E1065; --cmute: #6D5BA8;
+    --ink: #2E1065; --cmute: #6D5BA8; --cap: #1E1E1E;
   }
   html, body { margin: 0; padding: 0; background: var(--bg); }
   #root {
@@ -38,33 +44,40 @@
   }
   .abs { position: absolute; }
   svg { display: block; }
+  .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
   .grp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
-  .lay { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
 
-  /* header: big on a label beat, docked to one row on the next beat */
-  .hbig { position: absolute; left: 72px; top: 300px; width: 868px; }
-  .hrow { display: flex; align-items: center; gap: 18px; height: 72px; }
-  .pill { height: 72px; line-height: 76px; padding: 0 22px; border-radius: 14px; background: #fff;
-          color: var(--bg); font-family: "TFut"; font-size: 60px; letter-spacing: 0.02em; transform-origin: 0 50%; }
-  .prev { height: 52px; line-height: 54px; padding: 0 18px; border-radius: 26px; background: var(--frame);
-          color: var(--mute); font-family: "TAvD"; font-size: 36px; }
-  .name { margin-top: 22px; font-family: "TFut"; font-size: 136px; line-height: 125px; text-transform: uppercase; }
-  .dock { position: absolute; left: 72px; top: 300px; width: 868px; height: 60px; display: flex; align-items: center; gap: 18px; opacity: 0; }
-  .dock .pill { height: 60px; line-height: 64px; font-size: 48px; padding: 0 16px; border-radius: 12px; }
-  .dock .dn { font-family: "TFut"; font-size: 64px; line-height: 60px; text-transform: uppercase; white-space: nowrap; }
-  .dock .prev { height: 48px; line-height: 50px; }
+  /* logo: the mark on its white tile + set type; fixed on every beat */
+  #logo { position: absolute; left: 72px; top: 292px; height: 64px; display: flex; align-items: center; gap: 16px; z-index: 70; }
+  #logo .tile { position: relative; width: 64px; height: 64px; border-radius: 14px; background: #fff; overflow: hidden; }
+  #logo .tile img { position: absolute; left: 10px; top: 4px; height: 56px; width: auto; }
+  #logo .nm { font-family: "TAvB"; font-size: 40px; line-height: 64px; white-space: nowrap; }
+
+  /* header: born at its final size, one row */
+  .hd { position: absolute; left: 72px; top: 380px; height: 64px; display: flex; align-items: center; gap: 16px; opacity: 0; }
+  .hd .pill { height: 60px; line-height: 64px; padding: 0 16px; border-radius: 12px; background: #fff; color: var(--bg);
+              font-family: "TFut"; font-size: 48px; letter-spacing: 0.02em; transform-origin: 0 50%; }
+  .hd .nm { font-family: "TFut"; font-size: 54px; line-height: 60px; text-transform: uppercase; white-space: nowrap; }
+  #hx3 .nm { font-size: 50px; }   /* clears the clock chip at x 800 */
+  #hx6 .nm { font-size: 45px; }   /* the longest name: clears the clock chip at x 800 */
+  .hd .prev { height: 48px; line-height: 50px; padding: 0 18px; border-radius: 24px; background: var(--frame); color: var(--mute); font-family: "TAvD"; font-size: 36px; }
+  #clk { position: absolute; left: 800px; top: 386px; width: 140px; height: 52px; border-radius: 26px; background: var(--frame); opacity: 0; }
+  #clk .t { position: absolute; left: 10px; top: 0; height: 52px; font-family: "TMonoB"; font-size: 40px; line-height: 52px; white-space: nowrap; color: #fff; }
 
   /* hook */
   .ht { position: absolute; left: 0; font-family: "TFut"; font-size: 176px; line-height: 158px; height: 158px;
         text-transform: uppercase; white-space: nowrap; transform-origin: 0 50%; }
-  .chip { position: absolute; left: 72px; height: 72px; display: flex; align-items: center; gap: 18px; padding: 0 30px 0 8px;
-          border-radius: 36px; background: var(--frame); color: #fff; font-family: "TAvB"; font-size: 44px; white-space: nowrap; transform-origin: 0 50%; }
-  .chip .n { width: 56px; height: 56px; border-radius: 28px; background: #fff; color: var(--bg); text-align: center;
+  .chip { position: absolute; left: 98px; width: 816px; height: 72px; border-radius: 36px; background: var(--frame); color: #fff;
+          font-family: "TAvB"; font-size: 44px; white-space: nowrap; transform-origin: 0 50%; }
+  .chip .n { position: absolute; left: 8px; top: 8px; width: 56px; height: 56px; border-radius: 28px; background: #fff; color: var(--bg); text-align: center;
              font-family: "TAvB"; font-size: 36px; line-height: 58px; }
   .chip .n.bonus { width: auto; padding: 0 16px; font-family: "TFut"; font-size: 40px; letter-spacing: 0.04em; line-height: 60px; }
+  .chip .t { position: absolute; left: 84px; top: 0; line-height: 74px; }
+  .chip .n.bonus + .t { left: 178px; }
+  .chip .pv { position: absolute; right: 8px; top: 8px; width: 128px; height: 56px; border-radius: 14px; background: #fff; color: var(--bg); }
+  .chip .pv span { display: block; text-align: center; font-family: "TMonoB"; font-size: 36px; line-height: 58px; }
   .chip .lit { position: absolute; inset: 0; border-radius: 36px; background: #fff; opacity: 0; }
-  .chip .n, .chip .t { position: relative; }
-  .slot6 { position: absolute; left: 72px; height: 72px; width: 600px; border-radius: 36px; box-sizing: border-box; border: 4px dashed var(--mute); }
+  .slot6 { position: absolute; left: 98px; width: 816px; height: 72px; border-radius: 36px; box-sizing: border-box; border: 4px dashed var(--mute); }
   .dot { position: absolute; width: 30px; height: 30px; border-radius: 15px; background: var(--bg); }
 
   /* shared pieces */
@@ -72,42 +85,51 @@
   .mono { font-family: "TMono"; font-size: 36px; line-height: 48px; white-space: pre; }
   .monob { font-family: "TMonoB"; font-size: 36px; line-height: 48px; white-space: pre; }
   .type { display: inline-block; white-space: pre; }
-  .prompt { position: absolute; left: 72px; width: 868px; height: 100px; border-radius: 24px; background: var(--frame); }
-  .prompt .mono { position: absolute; left: 32px; top: 26px; font-size: 38px; }
+  .ask { position: absolute; left: 98px; width: 816px; height: 100px; border-radius: 24px; background: var(--frame); }
+  .ask .mono { position: absolute; left: 32px; top: 26px; font-size: 38px; }
   .send { position: absolute; right: 22px; top: 22px; width: 56px; height: 56px; border-radius: 28px; background: #fff; }
   .send svg { margin: 12px; }
+  .ring { position: absolute; inset: -10px; border-radius: 50%; box-sizing: border-box; border: 5px solid #fff; opacity: 0; }
   .tag { position: absolute; height: 50px; line-height: 52px; padding: 0 18px; border-radius: 25px;
          background: var(--frame); color: var(--mute); font-family: "TAvD"; font-size: 36px; transform-origin: 100% 50%; white-space: nowrap; }
-  .mk { position: absolute; left: 72px; font-family: "TAvB"; font-size: 76px; line-height: 100px; white-space: nowrap; }
+  .mk { position: absolute; left: 98px; font-family: "TAvB"; font-size: 76px; line-height: 100px; white-space: nowrap; }
   .mk span { background: #fff; color: var(--bg); padding: 2px 18px; border-radius: 6px; }
+
+  /* the real Claude Code screen (capture/claude-code-1b.ansi), framed by a camera */
+  #cap { position: absolute; left: 98px; top: 506px; width: 816px; height: 840px; border-radius: 24px; background: var(--cap); overflow: hidden; }
+  #cap-bar { position: absolute; left: 0; top: 0; width: 816px; height: 72px; background: var(--frame); }
+  #cap-vp { position: absolute; left: 0; top: 72px; width: 816px; height: 768px; overflow: hidden; }
+  #cap-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #cap-cam pre { margin: 0; padding: 28px 32px; font: 20px/29px "TMono", Menlo, monospace; color: #e5e5e5; white-space: pre; }
+  #cap-mask { position: absolute; left: 0; top: 0; width: 2400px; height: 3000px; background: var(--cap); }
+  #cap-hl { position: absolute; border: 3px solid #fff; border-radius: 8px; opacity: 0; }
+  #cap-key { position: absolute; width: 60px; height: 60px; border-radius: 14px; background: #fff; }
+  #cap-key svg { margin: 12px; }
 
   /* odometer digits */
   .dg { display: inline-block; overflow: hidden; vertical-align: top; }
   .dg .col { display: block; }
   .dg .col div { text-align: center; }
 
-  .kpi { position: absolute; top: 88px; width: 256px; height: 130px; border-radius: 16px; background: var(--soft); transform-origin: 50% 50%; }
+  .kpi { position: absolute; top: 88px; width: 240px; height: 130px; border-radius: 16px; background: var(--soft); transform-origin: 50% 50%; }
   .kpi .lab { position: absolute; left: 20px; top: 12px; font-family: "TAvD"; font-size: 36px; line-height: 44px; color: var(--cmute); }
   .kpi .val { position: absolute; left: 20px; top: 58px; height: 64px; font-family: "TAvB"; font-size: 60px; line-height: 64px; color: var(--ink); white-space: nowrap; }
   .kpi .val .unit { font-size: 36px; }
-  .brow { position: absolute; left: 24px; width: 820px; height: 44px; }
+  .brow { position: absolute; left: 24px; width: 768px; height: 44px; }
   .brow .bl { position: absolute; left: 0; top: 0; font-family: "TMonoB"; font-size: 36px; line-height: 44px; color: var(--ink); }
   .brow .bar { position: absolute; left: 330px; top: 9px; height: 26px; border-radius: 13px; background: var(--mute); transform-origin: 0 50%; }
 
-  .slot { position: absolute; left: 28px; width: 812px; height: 76px; border-radius: 16px; box-sizing: border-box; border: 3px dashed var(--hair); }
-  .conn { position: absolute; left: 28px; width: 812px; height: 76px; border-radius: 16px; background: var(--raise); transform-origin: 100% 50%; }
+  .slot { position: absolute; left: 28px; width: 760px; height: 76px; border-radius: 16px; box-sizing: border-box; border: 3px dashed var(--hair); }
+  .conn { position: absolute; left: 28px; width: 760px; height: 76px; border-radius: 16px; background: var(--raise); transform-origin: 100% 50%; }
   .conn svg { position: absolute; left: 22px; top: 20px; }
   .conn b { position: absolute; left: 82px; top: 0; font-family: "TAvB"; font-weight: normal; font-size: 40px; line-height: 78px; }
-  .cell { position: absolute; left: 8px; width: 86px; height: 72px; border-radius: 10px; background: #fff; }
 
   .krow { position: absolute; left: 24px; width: 652px; height: 66px; border-radius: 14px; background: var(--soft); }
   .krow .ic { position: absolute; left: 14px; top: 13px; width: 40px; height: 40px; border-radius: 10px; background: var(--bg); }
   .krow b { position: absolute; left: 72px; top: 0; font-family: "TAvB"; font-weight: normal; font-size: 40px; line-height: 68px; color: var(--ink); }
   .krow .tk { position: absolute; right: 14px; top: 13px; transform-origin: 50% 50%; }
-  .notch { position: absolute; top: 26px; width: 44px; height: 44px; border-radius: 10px; box-sizing: border-box; border: 3px solid var(--mute); }
-  .notch i { position: absolute; inset: 5px; display: block; border-radius: 5px; background: #fff; }
 
-  .chain { position: absolute; left: 72px; width: 868px; height: 104px; }
+  .chain { position: absolute; left: 98px; width: 816px; height: 104px; }
   .chain .bd { position: absolute; left: 0; top: 20px; width: 64px; height: 64px; border-radius: 32px; box-sizing: border-box; border: 4px solid var(--mute);
                background: var(--bg); color: var(--mute); text-align: center; font-family: "TAvB"; font-size: 36px; line-height: 58px; }
   .chain .bd i { position: absolute; inset: -4px; border-radius: 32px; background: #fff; color: var(--bg); font-style: normal; line-height: 64px; opacity: 0; }
@@ -125,29 +147,45 @@
   .step span { position: absolute; left: 60px; top: 0; font-family: "TAvD"; font-size: 40px; line-height: 56px; white-space: nowrap; }
   .step span.done { font-family: "TAvB"; background: #fff; color: var(--bg); padding: 0 16px; border-radius: 12px; }
 
-  .otile { position: absolute; left: 72px; width: 220px; height: 220px; border-radius: 48px; background: #fff; transform-origin: 50% 50%; }
-  .oword { position: absolute; left: 330px; font-family: "TFut"; font-size: 210px; line-height: 190px; text-transform: uppercase; white-space: nowrap; transform-origin: 0 50%; }
+  /* close */
+  .otile { position: absolute; width: 220px; height: 220px; border-radius: 48px; background: #fff; transform-origin: 50% 50%; }
+  #e-tile { position: absolute; left: 420px; top: 560px; width: 240px; height: 240px; border-radius: 52px; background: #fff; overflow: hidden; transform-origin: 50% 50%; }
+  #e-tile img { position: absolute; left: 31px; top: 12px; height: 216px; width: auto; }
+  #e-halo { position: absolute; left: 420px; top: 560px; width: 240px; height: 240px; border-radius: 52px; box-sizing: border-box; border: 6px solid #fff; opacity: 0; transform-origin: 50% 50%; }
+  .e-line { position: absolute; left: 72px; width: 868px; text-align: center; font-family: "TAvB"; font-size: 60px; line-height: 72px; white-space: nowrap; }
+  #e-btn { position: absolute; left: 330px; top: 1046px; width: 420px; height: 104px; border-radius: 52px; transform-origin: 50% 50%; }
+  #e-btn .f, #e-btn .g { position: absolute; inset: 0; border-radius: 52px; text-align: center; font-family: "TAvB"; font-size: 52px; line-height: 106px; white-space: nowrap; }
+  #e-btn .f { background: #fff; color: var(--bg); }
+  #e-btn .g { background: var(--frame); color: #fff; box-sizing: border-box; border: 4px solid var(--mute); line-height: 98px; opacity: 0; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920" data-duration="95.859" data-fps="30">
+<div id="root" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920" data-duration="95.225" data-fps="30">
+
+  <!-- the scene layer: every beat's visual, the only layer that punches in -->
+  <div id="scene" class="layer" data-band="visual" style="z-index:10">
 
   <!-- ============ hook: h1 + h2 ============ -->
-  <div class="grp" id="hook" style="opacity:1">
-    <div id="h-out" class="lay" style="opacity:1">
-      <div id="h-title" class="abs" style="left:72px;top:300px;width:900px;height:474px;transform-origin:0 0">
+  <div class="grp" id="hook" style="opacity:1" data-own="h1-h3">
+    <div id="h-out" class="layer">
+      <div id="h-title" class="abs" style="left:72px;top:500px;width:868px;height:474px;transform-origin:0 0">
         <div class="ht" id="ht1" style="top:0">Claude is</div>
         <div class="ht" id="ht2" style="top:158px">not a</div>
         <div class="ht" id="ht3" style="top:316px">chat box.</div>
       </div>
-      <div class="slot6" id="h-slot6" style="top:1050px"></div>
-      <div class="chip" id="hc2" style="top:714px"><i class="lit"></i><span class="n">2</span><span class="t">Artifacts</span></div>
-      <div class="chip" id="hc3" style="top:798px"><i class="lit"></i><span class="n">3</span><span class="t">Scheduled tasks</span></div>
-      <div class="chip" id="hc4" style="top:882px"><i class="lit"></i><span class="n">4</span><span class="t">Connectors</span></div>
-      <div class="chip" id="hc5" style="top:966px"><i class="lit"></i><span class="n">5</span><span class="t">Plugins</span></div>
-      <div class="chip" id="hc6" style="top:1050px"><i class="lit"></i><span class="n bonus">BONUS</span><span class="t">Background subagents</span></div>
+      <div class="slot6" id="h-slot6" style="top:1212px"></div>
+      <div class="chip" id="hc2" style="top:892px"><i class="lit"></i><span class="n">2</span><span class="t">Artifacts</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><path d="M24 46 V30 M44 46 V20 M64 46 V34" stroke="#7C3AED" stroke-width="9" stroke-linecap="round"/><polyline points="80,42 92,30 102,35 114,14" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="chip" id="hc3" style="top:972px"><i class="lit"></i><span class="n">3</span><span class="t">Scheduled tasks</span>
+        <div class="pv"><span>09:00</span></div></div>
+      <div class="chip" id="hc4" style="top:1052px"><i class="lit"></i><span class="n">4</span><span class="t">Connectors</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><circle cx="22" cy="28" r="9" fill="#7C3AED"/><circle cx="54" cy="28" r="9" fill="#7C3AED"/><circle cx="86" cy="28" r="9" fill="#7C3AED"/><path d="M31 28 H45 M63 28 H77" stroke="#7C3AED" stroke-width="4"/><path d="M99 29 l6 6 13 -13" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="chip" id="hc5" style="top:1132px"><i class="lit"></i><span class="n">5</span><span class="t">Plugins</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><path d="M54 14 V10 a3 3 0 0 1 3-3 h14 a3 3 0 0 1 3 3 v4" fill="none" stroke="#7C3AED" stroke-width="4"/><rect x="34" y="14" width="60" height="36" rx="6" fill="#7C3AED"/><path d="M42 24 H86 M42 32 H86 M42 40 H72" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+      <div class="chip" id="hc6" style="top:1212px"><i class="lit"></i><span class="n bonus">BONUS</span><span class="t">Background subagents</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><rect x="14" y="12" width="100" height="10" rx="5" fill="#7C3AED"/><rect x="14" y="34" width="72" height="10" rx="5" fill="#C4B5FD"/><path d="M93 39 l5 5 11 -11" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div>
-    <div class="abs" style="left:320px;top:880px;width:440px;height:260px;transform:scale(1.15);transform-origin:50% 45%"><div id="h-bub" class="abs" style="left:0;top:0;width:440px;height:260px">
+    <div class="abs" style="left:320px;top:1010px;width:440px;height:260px;transform:scale(1.15);transform-origin:50% 45%"><div id="h-bub" class="abs" style="left:0;top:0;width:440px;height:260px">
       <svg aria-hidden="true" id="h-left" class="abs" style="left:0;top:0" width="440" height="260" viewBox="0 0 440 260">
         <clipPath id="clipL"><polygon points="0,0 222,0 204,52 236,96 198,140 226,176 210,214 210,260 0,260" /></clipPath>
         <g clip-path="url(#clipL)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" /><path d="M70 200 L70 258 L150 200 Z" fill="#fff" /></g>
@@ -166,287 +204,271 @@
         <path id="h-crack-p" d="M222 0 L204 52 L236 96 L198 140 L226 176 L210 214" pathLength="1" stroke-dasharray="1" fill="none" stroke="#7C3AED" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
       </svg>
     </div></div>
-    <div class="chip" id="hc1" style="top:630px"><i class="lit"></i><span class="n">1</span><span class="t">Claude Code</span></div>
+    <div class="chip" id="hc1" style="top:812px" data-band="transit"><i class="lit"></i><span class="n">1</span><span class="t">Claude Code</span>
+      <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><rect x="14" y="8" width="100" height="40" rx="7" fill="none" stroke="#7C3AED" stroke-width="4"/><path d="M14 19 H114 M52 19 V48 M52 33 H114" stroke="#7C3AED" stroke-width="4"/></svg></div></div>
   </div>
 
-  <!-- ============ 1. Claude Code: 1a + 1b ============ -->
-  <div class="grp" id="g1">
-    <div class="hbig" id="g1-big"><div class="hrow"><div class="pill">01</div></div><div class="name">Claude Code</div></div>
-    <div class="dock" id="g1-dock"><div class="pill">01</div><div class="dn">Claude Code</div></div>
-    <div class="prompt" id="a1" style="top:404px;opacity:0"><div class="mono"><span class="type" id="a1-t">Fix the failing test.</span></div>
-      <div class="send" id="a1-send"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-    <div id="w1" class="abs" style="left:72px;top:600px;width:868px;height:640px">
-      <div id="w1-shell" class="abs" style="left:0;top:0;width:868px;height:640px;border-radius:28px;background:var(--frame)">
-        <svg aria-hidden="true" class="abs" style="left:28px;top:26px" width="80" height="20" viewBox="0 0 80 20"><circle cx="10" cy="10" r="9" fill="#4A2390"/><circle cx="40" cy="10" r="9" fill="#4A2390"/><circle cx="70" cy="10" r="9" fill="#4A2390"/></svg>
-        <div class="abs" style="left:384px;top:12px;height:50px;line-height:52px;padding:0 24px;border-radius:25px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px">Code</div>
+  <!-- ============ 1a: three panels snap into one window ============ -->
+  <div class="grp" id="v1a" data-own="1a">
+    <div id="w1" class="abs" style="left:98px;top:600px;width:816px;height:640px">
+      <div id="w1-shell" class="abs" style="left:0;top:0;width:816px;height:640px;border-radius:28px;background:var(--frame)">
+        <div class="abs" style="left:350px;top:12px;height:50px;line-height:52px;padding:0 24px;border-radius:25px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px">Code</div>
       </div>
-      <div id="w1-ed" class="abs" style="left:20px;top:84px;width:470px;height:246px;border-radius:18px;background:var(--raise);overflow:hidden">
+      <div id="w1-ed" class="abs" style="left:20px;top:84px;width:446px;height:246px;border-radius:18px;background:var(--raise);overflow:hidden">
         <div class="ph">Editor</div>
-        <div id="w1-band" class="abs" style="left:0;top:163px;width:470px;height:34px;background:var(--track)"></div>
         <svg aria-hidden="true" class="abs" style="left:24px;top:76px" width="420" height="160" viewBox="0 0 420 160">
-          <g fill="#C4B5FD"><rect x="0" y="0" width="210" height="14" rx="7"/><rect x="36" y="24" width="290" height="14" rx="7"/><rect x="36" y="48" width="230" height="14" rx="7"/><rect x="72" y="72" width="250" height="14" rx="7"/></g>
-          <rect id="w1-old" x="72" y="96" width="300" height="14" rx="7" fill="#fff" style="transform-origin:72px 103px"/>
-          <rect id="w1-new" x="72" y="96" width="232" height="14" rx="7" fill="#fff" style="transform-origin:72px 103px;opacity:0"/>
-          <g fill="#C4B5FD"><rect x="36" y="120" width="160" height="14" rx="7"/><rect x="0" y="144" width="60" height="14" rx="7"/></g>
+          <g fill="#C4B5FD"><rect x="0" y="0" width="210" height="14" rx="7"/><rect x="36" y="24" width="290" height="14" rx="7"/><rect x="36" y="48" width="230" height="14" rx="7"/><rect x="72" y="72" width="250" height="14" rx="7"/><rect x="72" y="96" width="300" height="14" rx="7"/><rect x="36" y="120" width="160" height="14" rx="7"/><rect x="0" y="144" width="60" height="14" rx="7"/></g>
         </svg>
-        <div id="w1-plus" class="monob abs" style="left:8px;top:156px;color:#fff;opacity:0">+</div>
       </div>
-      <div id="w1-br" class="abs" style="left:506px;top:84px;width:342px;height:246px;border-radius:18px;background:var(--raise)">
+      <div id="w1-br" class="abs" style="left:482px;top:84px;width:314px;height:246px;border-radius:18px;background:var(--raise)">
         <div class="ph">Browser</div>
-        <div class="abs" style="left:20px;top:68px;width:302px;height:40px;border-radius:20px;background:var(--frame)"><svg aria-hidden="true" class="abs" style="left:14px;top:12px" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#C4B5FD"/></svg><div class="abs" style="left:42px;top:14px;width:180px;height:12px;border-radius:6px;background:var(--hair)"></div></div>
-        <div class="abs" style="left:20px;top:120px;width:302px;height:106px;border-radius:14px;background:#fff">
+        <div class="abs" style="left:20px;top:68px;width:274px;height:40px;border-radius:20px;background:var(--frame)"><svg aria-hidden="true" class="abs" style="left:14px;top:12px" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#C4B5FD"/></svg><div class="abs" style="left:42px;top:14px;width:180px;height:12px;border-radius:6px;background:var(--hair)"></div></div>
+        <div class="abs" style="left:20px;top:120px;width:274px;height:106px;border-radius:14px;background:#fff">
           <div class="abs" style="left:20px;top:18px;width:190px;height:22px;border-radius:6px;background:var(--bg)"></div>
-          <div class="abs" style="left:20px;top:52px;width:250px;height:12px;border-radius:6px;background:var(--mute)"></div>
+          <div class="abs" style="left:20px;top:52px;width:230px;height:12px;border-radius:6px;background:var(--mute)"></div>
           <div class="abs" style="left:20px;top:74px;width:210px;height:12px;border-radius:6px;background:var(--mute)"></div>
         </div>
       </div>
-      <div id="w1-te" class="abs" style="left:20px;top:346px;width:828px;height:274px;border-radius:18px;background:var(--term)">
+      <div id="w1-te" class="abs" style="left:20px;top:346px;width:776px;height:274px;border-radius:18px;background:var(--term)">
         <div class="ph">Terminal</div>
-        <div class="mono abs" style="left:24px;top:62px"><span style="color:var(--mute)">$ </span><span class="type" id="w1-c1">npm test</span></div>
-        <div id="w1-fail" class="abs" style="left:24px;top:110px;height:48px;transform-origin:0 50%;opacity:0">
-          <svg aria-hidden="true" class="abs" style="left:0;top:4px" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#C4B5FD"/><path d="M13 13 L27 27 M27 13 L13 27" stroke="#1E0846" stroke-width="4.5" stroke-linecap="round"/></svg>
-          <div class="monob abs" style="left:56px;top:0;color:var(--mute)">1 failing</div>
-        </div>
-        <div id="w1-r3" class="mono abs" style="left:24px;top:158px;opacity:0"><span style="color:var(--mute)">$ </span><span class="type" id="w1-c2">npm test</span></div>
-        <div id="w1-pass" class="abs" style="left:24px;top:206px;height:48px;transform-origin:0 50%;opacity:0">
-          <svg aria-hidden="true" class="abs" style="left:0;top:4px" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M11 20.5 L17.5 27 L29.5 14" fill="none" stroke="#1E0846" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="monob abs" style="left:56px;top:0">tests passed</div>
-        </div>
+        <div class="mono abs" style="left:24px;top:62px"><span style="color:var(--mute)">$ </span>npm test</div>
       </div>
     </div>
   </div>
 
-  <!-- ============ 2. Artifacts: 2a + 2b ============ -->
-  <div class="grp" id="g2">
-    <div class="hbig" id="g2-big"><div class="hrow"><div class="pill">02</div></div><div class="name">Artifacts</div></div>
-    <div class="dock" id="g2-dock"><div class="pill">02</div><div class="dn">Artifacts</div></div>
-    <div class="lay" id="g2a">
-      <div class="mk" id="mk1" style="top:584px"><span>Ask for a thing,</span></div>
-      <div class="mk" id="mk2" style="top:700px"><span>not an answer.</span></div>
-      <div id="thing" class="abs" style="left:72px;top:860px;width:420px;height:340px;border-radius:24px;background:#fff;transform-origin:50% 60%">
-        <div class="abs" style="left:24px;top:24px;width:116px;height:74px;border-radius:12px;background:var(--soft)"></div>
-        <div class="abs" style="left:152px;top:24px;width:116px;height:74px;border-radius:12px;background:var(--soft)"></div>
-        <div class="abs" style="left:280px;top:24px;width:116px;height:74px;border-radius:12px;background:var(--soft)"></div>
-        <svg aria-hidden="true" class="abs" style="left:24px;top:120px" width="372" height="110" viewBox="0 0 372 110"><polyline points="4,96 60,80 116,70 172,48 228,36 284,52 340,20 368,14" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="abs" style="left:24px;top:252px;width:250px;height:22px;border-radius:11px;background:var(--bg)"></div>
-        <div class="abs" style="left:24px;top:290px;width:170px;height:22px;border-radius:11px;background:var(--mute)"></div>
-      </div>
-      <div id="answer" class="abs" style="left:520px;top:860px;width:420px;height:340px;border-radius:24px;background:var(--frame)">
-        <div class="abs" style="left:28px;top:36px;width:360px;height:16px;border-radius:8px;background:var(--hair)"></div>
-        <div class="abs" style="left:28px;top:80px;width:330px;height:16px;border-radius:8px;background:var(--hair)"></div>
-        <div class="abs" style="left:28px;top:124px;width:364px;height:16px;border-radius:8px;background:var(--hair)"></div>
-        <div class="abs" style="left:28px;top:168px;width:300px;height:16px;border-radius:8px;background:var(--hair)"></div>
-        <div class="abs" style="left:28px;top:212px;width:350px;height:16px;border-radius:8px;background:var(--hair)"></div>
-        <div class="abs" style="left:28px;top:256px;width:220px;height:16px;border-radius:8px;background:var(--hair)"></div>
-        <svg aria-hidden="true" class="abs" style="left:0;top:0" width="420" height="340" viewBox="0 0 420 340"><path id="strike" d="M40 300 L380 40" pathLength="1" stroke-dasharray="1" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-linecap="round"/></svg>
+  <!-- ============ 1b: the real Claude Code screen ============ -->
+  <div class="grp" id="v1b" data-own="1b">
+    <div id="cap" data-probe="footage">
+      <div id="cap-bar"><div class="tag" style="left:20px;top:11px;background:var(--raise)">real session</div></div>
+      <div id="cap-vp">
+        <div id="cap-cam"><pre id="cap-pre"></pre><div id="cap-mask"></div><div id="cap-hl"></div></div>
+        <div id="cap-key"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 V12 a2 2 0 0 1 -2 2 H6 M10 10 L6 14 L10 18"/></svg><div class="ring" style="border-radius:20px"></div></div>
       </div>
     </div>
-    <div class="lay" id="g2b">
-      <div class="prompt" id="a2" style="top:404px"><div class="mono"><span class="type" id="a2-t">Make it a dashboard</span></div>
-        <div class="send" id="a2-send"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-      <div class="tag" id="a2-tag" style="right:140px;top:522px">sample data</div>
-      <div id="csv" class="abs" style="left:72px;top:590px;width:868px;height:306px;border-radius:20px;background:var(--term);transform-origin:50% 0">
+  </div>
+
+  <!-- ============ 2a: a thing, not an answer ============ -->
+  <div class="grp" id="v2a" data-own="2a">
+    <div class="mk" id="mk1" style="top:520px"><span>Ask for a thing,</span></div>
+    <div class="mk" id="mk2" style="top:636px"><span>not an answer.</span></div>
+    <div id="thing" class="abs" style="left:98px;top:810px;width:396px;height:340px;border-radius:24px;background:#fff;transform-origin:50% 60%">
+      <div class="abs" style="left:24px;top:24px;width:108px;height:74px;border-radius:12px;background:var(--soft)"></div>
+      <div class="abs" style="left:144px;top:24px;width:108px;height:74px;border-radius:12px;background:var(--soft)"></div>
+      <div class="abs" style="left:264px;top:24px;width:108px;height:74px;border-radius:12px;background:var(--soft)"></div>
+      <svg aria-hidden="true" class="abs" style="left:24px;top:120px" width="348" height="103" viewBox="0 0 372 110"><polyline points="4,96 60,80 116,70 172,48 228,36 284,52 340,20 368,14" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="abs" style="left:24px;top:252px;width:250px;height:22px;border-radius:11px;background:var(--bg)"></div>
+      <div class="abs" style="left:24px;top:290px;width:170px;height:22px;border-radius:11px;background:var(--mute)"></div>
+    </div>
+    <div id="answer" class="abs" style="left:518px;top:810px;width:396px;height:340px;border-radius:24px;background:var(--frame)">
+      <div class="abs" style="left:28px;top:36px;width:340px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:80px;width:310px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:124px;width:340px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:168px;width:280px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:212px;width:330px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:256px;width:210px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <svg aria-hidden="true" class="abs" style="left:0;top:0" width="396" height="340" viewBox="0 0 420 340" preserveAspectRatio="none"><path id="strike" d="M40 300 L380 40" pathLength="1" stroke-dasharray="1" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <!-- ============ 2b: a CSV in, a dashboard out ============ -->
+  <div class="grp" id="v2b" data-own="2b">
+    <div id="a2box" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+      <div class="ask" id="a2" style="top:506px"><div class="mono"><span class="type" id="a2-t">Make it a dashboard</span></div>
+        <div class="send" id="a2-send"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ring"></div></div></div>
+      <div id="csv" class="abs" style="left:98px;top:630px;width:816px;height:306px;border-radius:20px;background:var(--term);transform-origin:50% 0">
         <div class="mono abs" style="left:32px;top:28px;color:var(--mute)"><span class="type" id="cr0">date, branch, minutes, status</span></div>
         <div class="mono abs" style="left:32px;top:78px"><span class="type" id="cr1">11-24, main, 6.9, pass</span></div>
         <div class="mono abs" style="left:32px;top:128px"><span class="type" id="cr2">11-24, feature/search, 9.1, fail</span></div>
         <div class="mono abs" style="left:32px;top:178px"><span class="type" id="cr3">11-25, release/2.4, 8.2, pass</span></div>
         <div class="mono abs" style="left:32px;top:228px"><span class="type" id="cr4">11-25, fix/cache, 7.0, pass</span></div>
       </div>
-      <div id="dash" class="abs" style="left:72px;top:590px;width:868px;height:600px;border-radius:24px;background:#fff;transform-origin:50% 0">
-        <div class="abs" style="left:24px;top:22px;font-family:TAvB;font-size:40px;line-height:48px;color:var(--ink)">CI builds, last 90 days</div>
-        <div id="share" class="abs" style="right:20px;top:16px;height:60px;width:176px;border-radius:30px;box-sizing:border-box;border:4px solid var(--mute);transform-origin:50% 50%">
-          <svg aria-hidden="true" class="abs" style="left:18px;top:12px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6D5BA8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15 V3 M7 8 L12 3 L17 8 M5 13 V20 H19 V13"/></svg>
-          <div class="abs" style="left:56px;top:0;font-family:TAvB;font-size:36px;line-height:52px;color:var(--cmute)">Share</div>
-          <div id="share-on" class="abs" style="inset:-4px;border-radius:30px;background:var(--bg);opacity:0">
-            <svg aria-hidden="true" class="abs" style="left:22px;top:16px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15 V3 M7 8 L12 3 L17 8 M5 13 V20 H19 V13"/></svg>
-            <div class="abs" style="left:60px;top:4px;font-family:TAvB;font-size:36px;line-height:52px;color:#fff">Share</div>
-          </div>
-        </div>
-        <div class="kpi" id="k1" style="left:24px"><div class="lab">Builds</div><div class="val" data-odo="1,284"></div></div>
-        <div class="kpi" id="k2" style="left:296px"><div class="lab">Pass rate</div><div class="val" data-odo="92%"></div></div>
-        <div class="kpi" id="k3" style="left:568px"><div class="lab">Median</div><div class="val" data-odo="7.4" data-unit=" min"></div></div>
-        <svg aria-hidden="true" class="abs" style="left:24px;top:238px" width="820" height="120" viewBox="0 0 820 120">
-          <line x1="8" y1="114" x2="812" y2="114" stroke="#EDE7FF" stroke-width="4"/>
-          <polyline id="trend" pathLength="1" stroke-dasharray="1" points="8,93.7 75,87.5 142,81.4 209,72.3 276,66.1 343,53.9 410,44.7 477,32.4 544,23.3 611,17.2 678,41.7 745,66.1 812,78.3" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="brow" style="top:376px"><div class="bl">feature/search</div><div class="bar" id="bb1" style="width:470px;background:var(--bg)"></div></div>
-        <div class="brow" style="top:428px"><div class="bl">release/2.4</div><div class="bar" id="bb2" style="width:385px"></div></div>
-        <div class="brow" style="top:480px"><div class="bl">main</div><div class="bar" id="bb3" style="width:310px"></div></div>
-        <div class="brow" style="top:532px"><div class="bl">fix/cache</div><div class="bar" id="bb4" style="width:244px"></div></div>
-      </div>
+      <div class="tag" id="tag-csv" style="right:166px;top:960px">sample data</div>
     </div>
-  </div>
-
-  <!-- ============ 3. Scheduled tasks: 3a + 3b ============ -->
-  <div class="grp" id="g3">
-    <div class="hbig" id="g3-big"><div class="hrow"><div class="pill">03</div><div class="prev">Preview</div></div><div class="name">Scheduled tasks</div></div>
-    <div class="dock" id="g3-dock"><div class="pill">03</div><div class="dn">Scheduled tasks</div><div class="prev">Preview</div></div>
-    <div class="lay" id="g3a">
-      <svg aria-hidden="true" id="cloud" class="abs" style="left:150px;top:680px;transform-origin:50% 60%" width="712" height="330" viewBox="0 0 712 330">
-        <g fill="#3D1A7A"><circle cx="214" cy="196" r="112"/><circle cx="360" cy="138" r="136"/><circle cx="516" cy="188" r="116"/><rect x="96" y="190" width="540" height="134" rx="67"/></g>
+    <div id="dash" class="abs" style="left:98px;top:540px;width:816px;height:600px;border-radius:24px;background:#fff;transform-origin:50% 0">
+      <div class="abs" style="left:24px;top:22px;font-family:TAvB;font-size:40px;line-height:48px;color:var(--ink)">CI builds, last 90 days</div>
+      <div id="share" class="abs" style="right:20px;top:16px;height:60px;width:176px;border-radius:30px;box-sizing:border-box;border:4px solid var(--mute);transform-origin:50% 50%">
+        <svg aria-hidden="true" class="abs" style="left:18px;top:12px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6D5BA8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15 V3 M7 8 L12 3 L17 8 M5 13 V20 H19 V13"/></svg>
+        <div class="abs" style="left:56px;top:0;font-family:TAvB;font-size:36px;line-height:52px;color:var(--cmute)">Share</div>
+        <div id="share-on" class="abs" style="inset:-4px;border-radius:30px;background:var(--bg);opacity:0">
+          <svg aria-hidden="true" class="abs" style="left:22px;top:16px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15 V3 M7 8 L12 3 L17 8 M5 13 V20 H19 V13"/></svg>
+          <div class="abs" style="left:60px;top:4px;font-family:TAvB;font-size:36px;line-height:52px;color:#fff">Share</div>
+        </div>
+      </div>
+      <div class="kpi" id="k1" style="left:24px"><div class="lab">Builds</div><div class="val" data-odo="1,284"></div></div>
+      <div class="kpi" id="k2" style="left:280px"><div class="lab">Pass rate</div><div class="val" data-odo="92%"></div></div>
+      <div class="kpi" id="k3" style="left:536px"><div class="lab">Median</div><div class="val" data-odo="7.4" data-unit=" min"></div></div>
+      <svg aria-hidden="true" class="abs" style="left:24px;top:238px" width="768" height="120" viewBox="0 0 820 120" preserveAspectRatio="none">
+        <line x1="8" y1="114" x2="812" y2="114" stroke="#EDE7FF" stroke-width="4"/>
+        <polyline id="trend" pathLength="1" stroke-dasharray="1" points="8,93.7 75,87.5 142,81.4 209,72.3 276,66.1 343,53.9 410,44.7 477,32.4 544,23.3 611,17.2 678,41.7 745,66.1 812,78.3" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <div id="pc" class="abs" style="left:196px;top:1060px;width:620px;height:150px;border-radius:24px;background:#fff;color:var(--ink);transform-origin:50% 50%">
-        <div class="abs" style="left:28px;top:18px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--cmute)">Prompt</div>
-        <div class="mono abs" style="left:28px;top:76px;color:var(--ink)">Review the open PRs</div>
-        <div id="trig" class="abs" style="left:524px;top:-34px;width:104px;height:104px;border-radius:52px;background:var(--bg);border:6px solid #fff;box-sizing:border-box;transform-origin:50% 50%">
-          <svg aria-hidden="true" class="abs" style="left:20px;top:20px" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5 V12 L15.5 14"/></svg>
-        </div>
-      </div>
+      <div class="brow" style="top:376px"><div class="bl">feature/search</div><div class="bar" id="bb1" style="width:420px;background:var(--bg)"></div></div>
+      <div class="brow" style="top:428px"><div class="bl">release/2.4</div><div class="bar" id="bb2" style="width:344px"></div></div>
+      <div class="brow" style="top:480px"><div class="bl">main</div><div class="bar" id="bb3" style="width:277px"></div></div>
+      <div class="brow" style="top:532px"><div class="bl">fix/cache</div><div class="bar" id="bb4" style="width:218px"></div></div>
     </div>
-    <div class="lay" id="g3b">
-      <div class="prompt" id="a3" style="top:404px"><div class="mono"><span class="type" id="a3-t">/schedule daily PR review at 9am</span></div>
-        <div class="send" id="a3-send"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-      <div id="mc" class="abs" style="left:72px;top:540px;width:868px;height:620px;transform-origin:50% 50%;border-radius:24px;background:#fff;color:var(--ink)">
-        <div class="abs" style="left:28px;top:26px;font-family:TAvB;font-size:36px;line-height:44px;letter-spacing:0.12em;color:var(--cmute)">ONE MORNING</div>
-        <div class="abs" style="right:28px;top:26px;height:44px;display:flex;align-items:center;gap:12px;font-family:TAvD;font-size:36px;line-height:44px">
-          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2E1065" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 V9 a4 4 0 0 1 4-4 h12 M16 1 l4 4 -4 4 M20 13 v2 a4 4 0 0 1 -4 4 H4 M8 23 l-4-4 4-4"/></svg>every day</div>
-        <div id="clock" class="abs" style="left:209px;top:86px;height:170px;font-family:TMonoB;font-size:150px;line-height:170px;white-space:nowrap"></div>
-        <div class="abs" style="left:28px;top:290px;width:390px;height:300px;border-radius:18px;background:var(--soft)">
-          <svg aria-hidden="true" class="abs" style="left:24px;top:28px" width="150" height="100" viewBox="0 0 150 100">
-            <g style="transform-origin:75px 88px;transform:scaleY(.2)"><rect x="15" y="6" width="120" height="82" rx="8" fill="#2E1065"/><rect x="23" y="14" width="104" height="66" rx="4" fill="#7C3AED"/></g>
-            <rect x="0" y="88" width="150" height="12" rx="6" fill="#2E1065"/>
-          </svg>
-          <div id="closed" class="abs" style="left:10px;top:146px;height:56px;padding:0 14px;border-radius:12px;font-family:TAvB;font-size:40px;line-height:58px;transform-origin:0 50%">closed</div>
-          <div class="abs" style="left:24px;top:214px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--cmute)">your laptop</div>
-        </div>
-        <div id="cbox" class="abs" style="left:450px;top:290px;width:390px;height:300px;border-radius:18px;background:var(--bg);color:#fff;transform-origin:50% 50%">
-          <svg aria-hidden="true" class="abs" style="left:24px;top:28px" width="110" height="72" viewBox="0 0 110 72"><path d="M28 70 H86 a22 22 0 0 0 2-44 a30 30 0 0 0 -57-6 a24 24 0 0 0 -3 50 Z" fill="#fff"/></svg>
-          <div class="abs" style="left:24px;top:150px;font-family:TAvB;font-size:40px;line-height:48px;white-space:nowrap">PR review runs</div>
-          <div id="ready" class="abs" style="left:24px;top:214px;height:56px;padding:0 16px 0 10px;border-radius:12px;background:#fff;color:var(--bg);display:flex;align-items:center;gap:10px;font-family:TAvB;font-size:36px;white-space:nowrap;transform-origin:0 50%">
-            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7C3AED"/><path d="M11 20.5 L17.5 27 L29.5 14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>review waiting</div>
-        </div>
+    <div class="tag" id="tag-dash" style="right:166px;top:1166px">sample data</div>
+  </div>
+
+  <!-- ============ 3a: a prompt plus a trigger, in the cloud ============ -->
+  <div class="grp" id="v3a" data-own="3a">
+    <svg aria-hidden="true" id="cloud" class="abs" style="left:184px;top:560px;transform-origin:50% 60%" width="712" height="330" viewBox="0 0 712 330">
+      <g fill="#3D1A7A"><circle cx="214" cy="196" r="112"/><circle cx="360" cy="138" r="136"/><circle cx="516" cy="188" r="116"/><rect x="96" y="190" width="540" height="134" rx="67"/></g>
+    </svg>
+    <div id="pc" class="abs" style="left:230px;top:1010px;width:620px;height:150px;border-radius:24px;background:#fff;color:var(--ink);transform-origin:50% 50%">
+      <div class="abs" style="left:28px;top:18px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--cmute)">Prompt</div>
+      <div class="mono abs" style="left:28px;top:76px;color:var(--ink)">Review the open PRs</div>
+      <div id="trig" class="abs" style="left:504px;top:-34px;width:104px;height:104px;border-radius:52px;background:var(--bg);border:6px solid #fff;box-sizing:border-box;transform-origin:50% 50%">
+        <svg aria-hidden="true" class="abs" style="left:20px;top:20px" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5 V12 L15.5 14"/></svg>
       </div>
     </div>
   </div>
 
-  <!-- ============ 4. Connectors: 4a + 4b ============ -->
-  <div class="grp" id="g4">
-    <div class="hbig" id="g4-big"><div class="hrow"><div class="pill">04</div></div><div class="name">Connectors</div></div>
-    <div class="dock" id="g4-dock"><div class="pill">04</div><div class="dn">Connectors</div></div>
-    <div class="lay" id="g4a">
-      <div id="b4" class="abs" style="left:72px;top:600px;width:868px;height:640px">
-        <div id="b4-frame" class="abs" style="left:0;top:0;width:868px;height:640px;border-radius:28px;background:var(--frame)"></div>
-        <div id="b4-in" class="abs" style="left:0;top:0;width:868px;height:640px"></div>
-        <div class="abs" style="left:28px;top:20px;font-family:TAvB;font-size:40px;line-height:52px;color:var(--mute)">Claude</div>
+  <!-- ============ 3b: one morning ============ -->
+  <div class="grp" id="v3b" data-own="3b">
+    <div class="ask" id="a3" style="top:506px"><div class="mono"><span class="type" id="a3-t">/schedule daily PR review at 9am</span></div>
+      <div class="send" id="a3-send"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ring"></div></div></div>
+    <div id="mc" class="abs" style="left:98px;top:640px;width:816px;height:620px;transform-origin:50% 50%;border-radius:24px;background:#fff;color:var(--ink)">
+      <div class="abs" style="left:28px;top:26px;font-family:TAvB;font-size:36px;line-height:44px;letter-spacing:0.12em;color:var(--cmute)">ONE MORNING</div>
+      <div class="abs" style="right:28px;top:26px;height:44px;display:flex;align-items:center;gap:12px;font-family:TAvD;font-size:36px;line-height:44px">
+        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2E1065" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 V9 a4 4 0 0 1 4-4 h12 M16 1 l4 4 -4 4 M20 13 v2 a4 4 0 0 1 -4 4 H4 M8 23 l-4-4 4-4"/></svg>every day</div>
+      <div id="clock" class="abs" style="left:183px;top:86px;height:170px;font-family:TMonoB;font-size:150px;line-height:170px;white-space:nowrap"></div>
+      <div class="abs" style="left:28px;top:290px;width:366px;height:300px;border-radius:18px;background:var(--soft)">
+        <svg aria-hidden="true" class="abs" style="left:24px;top:28px" width="150" height="100" viewBox="0 0 150 100">
+          <g style="transform-origin:75px 88px;transform:scaleY(.2)"><rect x="15" y="6" width="120" height="82" rx="8" fill="#2E1065"/><rect x="23" y="14" width="104" height="66" rx="4" fill="#7C3AED"/></g>
+          <rect x="0" y="88" width="150" height="12" rx="6" fill="#2E1065"/>
+        </svg>
+        <div id="closed" class="abs" style="left:10px;top:146px;height:56px;padding:0 14px;border-radius:12px;font-family:TAvB;font-size:40px;line-height:58px;transform-origin:0 50%">closed</div>
+        <div class="abs" style="left:24px;top:214px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--cmute)">your laptop</div>
       </div>
-    </div>
-    <div class="lay" id="g4b">
-      <div id="a4" class="abs" style="left:72px;top:404px;width:868px;height:150px;border-radius:24px;background:var(--frame)">
-        <div class="abs" style="left:32px;top:20px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--mute)">Just ask Claude Code</div>
-        <div class="mono abs" style="left:32px;top:76px;font-size:38px">Fix the login-timeout ticket.</div>
+      <div id="cbox" class="abs" style="left:422px;top:290px;width:366px;height:300px;border-radius:18px;background:var(--bg);color:#fff;transform-origin:50% 50%">
+        <svg aria-hidden="true" class="abs" style="left:24px;top:28px" width="110" height="72" viewBox="0 0 110 72"><path d="M28 70 H86 a22 22 0 0 0 2-44 a30 30 0 0 0 -57-6 a24 24 0 0 0 -3 50 Z" fill="#fff"/></svg>
+        <div class="abs" style="left:24px;top:150px;font-family:TAvB;font-size:40px;line-height:48px;white-space:nowrap">PR review runs</div>
+        <div id="ready" class="abs" style="left:24px;top:214px;height:56px;padding:0 16px 0 10px;border-radius:12px;background:#fff;color:var(--bg);display:flex;align-items:center;gap:10px;font-family:TAvB;font-size:36px;white-space:nowrap;transform-origin:0 50%">
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7C3AED"/><path d="M11 20.5 L17.5 27 L29.5 14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>review waiting</div>
       </div>
-      <div id="rail" class="abs" style="left:102px;top:662px;width:4px;height:378px;background:var(--hair)"></div>
-      <div id="rail-on" class="abs" style="left:102px;top:662px;width:4px;height:378px;background:#fff;transform-origin:50% 0"></div>
     </div>
   </div>
 
-  <!-- ============ 5. Plugins: 5a + 5b ============ -->
-  <div class="grp" id="g5">
-    <div class="hbig" id="g5-big"><div class="hrow"><div class="pill">05</div></div><div class="name">Plugins</div></div>
-    <div class="dock" id="g5-dock"><div class="pill">05</div><div class="dn">Plugins</div></div>
-    <div class="lay" id="g5a">
-      <div id="kit" class="abs" style="left:156px;top:676px;width:700px;height:458px;transform-origin:50% 100%">
-        <div class="abs" style="left:270px;top:0;width:160px;height:60px;box-sizing:border-box;border:12px solid #fff;border-bottom:none;border-radius:28px 28px 0 0"></div>
-        <div id="kit-body" class="abs" style="left:0;top:40px;width:700px;height:418px;border-radius:24px;background:#fff"></div>
-      </div>
-      <div id="base" class="abs" style="left:72px;top:1150px;width:868px;height:96px;border-radius:24px;background:var(--frame)">
-        <div class="abs" style="left:32px;top:0;font-family:TAvB;font-size:44px;line-height:96px">Claude</div>
-        <div class="abs" style="left:220px;top:14px;width:270px;height:68px;border-radius:14px;box-sizing:border-box;border:3px dashed var(--hair)"></div>
-      </div>
-      <div id="cc" class="abs" style="left:292px;top:860px;width:270px;height:68px;border-radius:14px;background:var(--raise);transform-origin:50% 50%">
-        <svg aria-hidden="true" class="abs" style="left:18px;top:16px" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#C4B5FD" stroke-width="5"/><circle cx="18" cy="18" r="5" fill="#fff"/></svg>
-        <div class="abs" style="left:68px;top:0;font-family:TAvB;font-size:40px;line-height:68px">GitHub</div>
-      </div>
-    </div>
-    <div class="lay" id="g5b">
-      <div id="kit2" class="abs" style="left:296px;top:410px;width:420px;height:390px;transform-origin:50% 50%">
-        <div class="abs" style="left:150px;top:0;width:120px;height:50px;box-sizing:border-box;border:10px solid #fff;border-bottom:none;border-radius:24px 24px 0 0"></div>
-        <div id="kit2-body" class="abs" style="left:0;top:34px;width:420px;height:356px;border-radius:22px;background:#fff"></div>
-        <div id="kit2-ok" class="abs" style="left:366px;top:0;width:88px;height:88px;border-radius:44px;background:var(--frame);border:6px solid #fff;box-sizing:border-box;transform-origin:50% 50%">
-          <svg aria-hidden="true" class="abs" style="left:16px;top:16px" width="44" height="44" viewBox="0 0 40 40"><path d="M9 20.5 L17 28 L31 13" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-      <div id="seats" class="abs" style="left:0;top:900px;width:1080px;height:260px"></div>
+  <!-- ============ 4a: tools snap in ============ -->
+  <div class="grp" id="v4a" data-own="4a">
+    <div id="b4" class="abs" style="left:98px;top:590px;width:816px;height:640px">
+      <div id="b4-frame" class="abs" style="left:0;top:0;width:816px;height:640px;border-radius:28px;background:var(--frame)"></div>
+      <div id="b4-in" class="abs" style="left:0;top:0;width:816px;height:640px"></div>
+      <div class="abs" style="left:28px;top:20px;font-family:TAvB;font-size:40px;line-height:52px;color:var(--mute)">Claude</div>
     </div>
   </div>
 
-  <!-- ============ 6. Bonus: 6a + 6b + 6c ============ -->
-  <div class="grp" id="g6">
-    <div class="hbig" id="g6-big"><div class="hrow"><div class="pill" id="g6-pill">BONUS</div></div>
-      <div class="name" id="g6-n1" style="white-space:nowrap">Background</div><div class="name" id="g6-n2" style="margin-top:0;white-space:nowrap">subagents</div></div>
-    <div class="dock" id="g6-dock"><div class="pill">BONUS</div><div class="dn" style="font-size:56px">Background subagents</div></div>
-    <div id="lane1" class="abs" style="left:72px;top:420px;width:868px;height:160px;border-radius:24px;background:var(--frame)">
+  <!-- ============ 4b: ticket to PR ============ -->
+  <div class="grp" id="v4b" data-own="4b">
+    <div id="rail" class="abs" style="left:128px;top:640px;width:4px;height:420px;background:var(--hair)"></div>
+    <div id="rail-on" class="abs" style="left:128px;top:640px;width:4px;height:420px;background:#fff;transform-origin:50% 0"></div>
+  </div>
+
+  <!-- ============ 5a: a tool, then a kit ============ -->
+  <div class="grp" id="v5a" data-own="5a">
+    <div id="kit" class="abs" style="left:190px;top:560px;width:700px;height:458px;transform-origin:50% 100%">
+      <div class="abs" style="left:270px;top:0;width:160px;height:60px;box-sizing:border-box;border:12px solid #fff;border-bottom:none;border-radius:28px 28px 0 0"></div>
+      <div id="kit-body" class="abs" style="left:0;top:40px;width:700px;height:418px;border-radius:24px;background:#fff"></div>
+    </div>
+    <div id="base" class="abs" style="left:98px;top:1060px;width:816px;height:96px;border-radius:24px;background:var(--frame)">
+      <div class="abs" style="left:32px;top:0;font-family:TAvB;font-size:44px;line-height:96px">Claude</div>
+      <div class="abs" style="left:220px;top:14px;width:270px;height:68px;border-radius:14px;box-sizing:border-box;border:3px dashed var(--hair)"></div>
+    </div>
+    <div id="cc" class="abs" style="left:318px;top:770px;width:270px;height:68px;border-radius:14px;background:var(--raise);transform-origin:50% 50%">
+      <svg aria-hidden="true" class="abs" style="left:18px;top:16px" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#C4B5FD" stroke-width="5"/><circle cx="18" cy="18" r="5" fill="#fff"/></svg>
+      <div class="abs" style="left:68px;top:0;font-family:TAvB;font-size:40px;line-height:68px">GitHub</div>
+    </div>
+  </div>
+
+  <!-- ============ 5b: one install, the whole team ============ -->
+  <div class="grp" id="v5b" data-own="5b">
+    <div id="kit2" class="abs" style="left:296px;top:500px;width:420px;height:390px;transform-origin:50% 50%">
+      <div class="abs" style="left:150px;top:0;width:120px;height:50px;box-sizing:border-box;border:10px solid #fff;border-bottom:none;border-radius:24px 24px 0 0"></div>
+      <div id="kit2-body" class="abs" style="left:0;top:34px;width:420px;height:356px;border-radius:22px;background:#fff"></div>
+      <div id="kit2-ok" class="abs" style="left:366px;top:0;width:88px;height:88px;border-radius:44px;background:var(--frame);border:6px solid #fff;box-sizing:border-box;transform-origin:50% 50%">
+        <svg aria-hidden="true" class="abs" style="left:16px;top:16px" width="44" height="44" viewBox="0 0 40 40"><path d="M9 20.5 L17 28 L31 13" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div id="seats" class="abs" style="left:0;top:950px;width:1080px;height:260px"></div>
+  </div>
+
+  <!-- ============ 6a-6c: the bonus, two lanes; dimmed under Save and Send ============ -->
+  <div class="grp" id="v6" data-own="6a-o2">
+    <div id="lane1" class="abs" style="left:98px;top:500px;width:816px;height:160px;border-radius:24px;background:var(--frame)">
       <div id="you" class="abs" style="left:24px;top:22px;height:52px;line-height:54px;padding:0 18px;border-radius:12px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px;transform-origin:0 50%">YOU</div>
       <div class="abs" style="left:150px;top:22px;font-family:TAvD;font-size:38px;line-height:52px;white-space:nowrap">building the checkout feature</div>
-      <div class="abs" style="left:24px;top:108px;width:820px;height:18px;border-radius:9px;background:var(--hair)"></div>
-      <div id="run" class="abs" style="left:24px;top:108px;width:820px;height:18px;border-radius:9px;background:#fff;transform-origin:0 50%"></div>
+      <div class="abs" style="left:24px;top:108px;width:768px;height:18px;border-radius:9px;background:var(--hair)"></div>
+      <div id="run" class="abs" style="left:24px;top:108px;width:768px;height:18px;border-radius:9px;background:#fff;transform-origin:0 50%"></div>
     </div>
-    <div id="lane2" class="abs" style="left:72px;top:660px;width:868px;height:480px;border-radius:24px;background:var(--frame);overflow:hidden">
+    <div id="lane2" class="abs" style="left:98px;top:720px;width:816px;height:480px;border-radius:24px;background:var(--frame);overflow:hidden">
       <div class="abs" style="left:24px;top:30px;height:52px;line-height:54px;padding:0 18px;border-radius:12px;background:var(--mute);color:var(--frame);font-family:TAvB;font-size:36px">SUBAGENT</div>
-      <div id="l2steps" class="abs" style="left:0;top:0;width:868px;height:480px"></div>
+      <div id="l2steps" class="abs" style="left:0;top:0;width:816px;height:480px"></div>
     </div>
-    <div id="ci" class="abs" style="left:536px;top:542px;width:380px;height:80px;border-radius:18px;background:#fff;color:var(--ink);opacity:0">
+    <div id="ci" class="abs" style="left:540px;top:676px;width:360px;height:80px;border-radius:18px;background:#fff;color:var(--ink);opacity:0">
       <svg aria-hidden="true" class="abs" style="left:20px;top:20px" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7C3AED"/><path d="M20 10 V23" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="30" r="3" fill="#fff"/></svg>
       <div class="abs" style="left:76px;top:0;font-family:TAvB;font-size:40px;line-height:80px;white-space:nowrap">CI went red</div>
     </div>
   </div>
 
-  <!-- ============ outro: o1 Save, o2 Send, o3 follow card, then the loop bubble ============ -->
-  <div class="grp" id="go">
-    <div class="lay" id="rows" style="opacity:1">
-      <div id="rs" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-        <div class="otile" id="ts" style="top:620px">
-          <svg aria-hidden="true" class="abs" style="left:55px;top:45px" width="110" height="130" viewBox="0 0 24 28">
-            <path id="bm-o" d="M5 3 H19 V25 L12 19.5 L5 25 Z" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round"/>
-            <path id="bm-f" d="M5 3 H19 V25 L12 19.5 L5 25 Z" fill="#7C3AED" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" style="transform-origin:12px 14px"/>
-          </svg>
-        </div>
-        <div class="oword" id="ws" style="top:636px">Save</div>
-        <svg aria-hidden="true" id="as" class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <path id="as-p" d="M300 880 C 420 990, 760 920, 912 1070" pathLength="1" stroke-dasharray="1" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-          <path id="as-h" d="M868 1072 L916 1074 L906 1026" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div id="rd" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-        <div class="otile" id="td" style="top:940px">
-          <svg aria-hidden="true" id="plane" class="abs" style="left:48px;top:52px" width="120" height="120" viewBox="0 0 24 24">
-            <path d="M22 2.5 L2.5 10 L10.5 13.5 L14 21.5 Z" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M22 2.5 L10.5 13.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="oword" id="wd" style="top:956px">Send</div>
-        <svg aria-hidden="true" id="ad" class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <path id="ad-p" d="M760 1060 C 860 1070, 900 1140, 912 1230" pathLength="1" stroke-dasharray="1" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-          <path id="ad-h" d="M880 1200 L912 1236 L940 1196" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div id="sb" class="abs" style="left:340px;top:1146px;width:220px;height:130px;transform-origin:20% 100%">
-          <svg aria-hidden="true" width="220" height="130" viewBox="0 0 440 260">
-            <rect x="0" y="0" width="440" height="214" rx="56" fill="#fff"/><path d="M70 200 L70 258 L150 200 Z" fill="#fff"/>
-            <circle cx="154" cy="107" r="15" fill="#7C3AED"/><circle cx="220" cy="107" r="15" fill="#7C3AED"/><circle cx="286" cy="107" r="15" fill="#7C3AED"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-    <div class="lay" id="endc">
-      <div id="c-tile" class="abs" style="left:380px;top:470px;width:320px;height:320px;border-radius:56px;background:#fff;overflow:hidden;transform-origin:50% 50%">
-        <img src="assets/teachmebro-mark.png" alt="TeachMeBro" style="position:absolute;left:54px;top:20px;height:280px;width:auto" />
-      </div>
-      <div id="c-name" class="abs" style="left:72px;top:830px;width:868px;text-align:center;font-family:TAvB;font-size:68px;line-height:80px">Altaf Shaikh</div>
-      <div id="c-handle" class="abs" style="left:72px;top:920px;width:868px;text-align:center;font-family:TAvD;font-size:50px;line-height:64px">
-        <span id="c-h0" style="color:var(--mute)">@teachmebro</span>
-      </div>
-      <div id="c-follow" class="abs" style="left:356px;top:1046px;width:368px;height:104px;border-radius:52px;background:#fff;color:var(--bg);text-align:center;font-family:TAvB;font-size:52px;line-height:106px;transform-origin:50% 50%">Follow</div>
-    </div>
-    <div class="abs" style="left:320px;top:880px;width:440px;height:260px;transform:scale(1.15);transform-origin:50% 45%"><div id="lb" class="abs" style="left:0;top:0;width:440px;height:260px;opacity:0">
-      <svg aria-hidden="true" width="440" height="260" viewBox="0 0 440 260">
-        <rect x="0" y="0" width="440" height="214" rx="56" fill="#fff"/><path d="M70 200 L70 258 L150 200 Z" fill="#fff"/>
-        <circle cx="154" cy="107" r="15" fill="#7C3AED"/><circle cx="220" cy="107" r="15" fill="#7C3AED"/><circle cx="286" cy="107" r="15" fill="#7C3AED"/>
-      </svg>
-    </div></div>
+  <!-- ============ the close: o3's follow card ============ -->
+  <div class="grp" id="vend" data-own="o3">
+    <div id="e-halo"></div>
+    <div id="e-tile"><img src="assets/teachmebro-mark.png" alt="TeachMeBro" /></div>
+    <div class="e-line" id="e-l1" style="top:850px">Follow @teachmebro</div>
+    <div class="e-line" id="e-l2" style="top:922px">for more AI content</div>
+    <div id="e-btn"><div class="f">Follow</div><div class="g">Following &#10003;</div></div>
   </div>
+  <!-- the loop: in the last 0.45 s the hook bubble rises into its frame-0 pose -->
+  <div class="abs" style="left:320px;top:1010px;width:440px;height:260px;transform:scale(1.15);transform-origin:50% 45%"><div id="lb" class="abs" style="left:0;top:0;width:440px;height:260px;opacity:0" data-own="o3">
+    <svg aria-hidden="true" width="440" height="260" viewBox="0 0 440 260">
+      <rect x="0" y="0" width="440" height="214" rx="56" fill="#fff"/><path d="M70 200 L70 258 L150 200 Z" fill="#fff"/>
+      <circle cx="154" cy="107" r="15" fill="#7C3AED"/><circle cx="220" cy="107" r="15" fill="#7C3AED"/><circle cx="286" cy="107" r="15" fill="#7C3AED"/>
+    </svg>
+  </div></div>
+  </div><!-- /scene -->
+
+  <!-- Save and Send over the dimmed payoff: above the scene, never punched -->
+  <div id="over" class="layer" data-band="visual" style="z-index:20">
+    <div class="grp" id="vsave" data-own="o1-o2">
+      <div class="otile" id="ts" style="left:430px;top:820px">
+        <svg aria-hidden="true" class="abs" style="left:55px;top:45px" width="110" height="130" viewBox="0 0 24 28">
+          <path d="M5 3 H19 V25 L12 19.5 L5 25 Z" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round"/>
+          <path id="bm-f" d="M5 3 H19 V25 L12 19.5 L5 25 Z" fill="#7C3AED" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" style="transform-origin:12px 14px"/>
+        </svg>
+      </div>
+    </div>
+    <div class="grp" id="vsend" data-own="o2">
+      <div class="otile" id="td" style="left:570px;top:820px">
+        <svg aria-hidden="true" id="plane" class="abs" style="left:48px;top:52px" width="120" height="120" viewBox="0 0 24 24">
+          <path d="M22 2.5 L2.5 10 L10.5 13.5 L14 21.5 Z" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M22 2.5 L10.5 13.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- headers and the running-day clock: never punched -->
+  <div id="hdr" class="layer" data-band="header" style="z-index:30">
+    <div class="hd" id="hx1" data-own="1a-1b"><div class="pill">01</div><div class="nm">Claude Code</div></div>
+    <div class="hd" id="hx2" data-own="2a-2b"><div class="pill">02</div><div class="nm">Artifacts</div></div>
+    <div class="hd" id="hx3" data-own="3a-3b"><div class="pill">03</div><div class="nm">Scheduled tasks</div><div class="prev">Preview</div></div>
+    <div class="hd" id="hx4" data-own="4a-4b"><div class="pill">04</div><div class="nm">Connectors</div></div>
+    <div class="hd" id="hx5" data-own="5a-5b"><div class="pill">05</div><div class="nm">Plugins</div></div>
+    <div class="hd" id="hx6" data-own="6a-o2"><div class="pill">BONUS</div><div class="nm">Background subagents</div></div>
+    <div id="clk" data-own="3b-o2"><div class="t" id="clk-t"></div></div>
+  </div>
+  <!-- P2: the Subagents tile lifts out of the kit and becomes the bonus header -->
+  <div id="p2" class="abs" data-band="transit" data-own="6a" style="left:320px;top:684px;width:372px;height:50px;border-radius:12px;background:var(--soft);opacity:0;z-index:31;transform-origin:0 0">
+    <div class="abs" style="left:12px;top:11px;width:28px;height:28px;border-radius:8px;background:var(--bg)"></div>
+    <div class="abs" style="left:56px;top:0;font-family:TAvB;font-size:36px;line-height:50px;color:var(--ink)">Subagents</div>
+  </div>
+
+  <!-- the logo: on every beat, never scales -->
+  <div id="logo" data-band="logo"><div class="tile"><img src="assets/teachmebro-mark.png" alt="" /></div><div class="nm">TeachMeBro</div></div>
 </div>
 
 <script src="assets/timeline.js"></script>
+<script src="assets/capture-1b.js"></script>
 <script src="components/progress-line.js"></script>
 <script src="components/word-captions.js"></script>
 <script>
@@ -457,9 +479,14 @@
   var SNAP = "cubic-bezier(.3,1.45,.55,1)";
   var FLY = "cubic-bezier(.22,1.18,.5,1)";
   var MOVE = "cubic-bezier(.6,0,.25,1)";
+  var CUBIC = "cubic-bezier(.33,1,.68,1)"; // ease-out-cubic, the punch-in
+  var F = 1 / 30;
   var $ = function (s, r) { return typeof s === "string" ? (r || document).querySelector(s) : s; };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = $("#root");
+
+  // the pilot variants (exports/pilot-3b-v3.png); A won and is the default
+  var VARIANT = (function () { try { return new URLSearchParams(location.search).get("v"); } catch (e) { return null; } })() || window.REEL_VARIANT || "A";
 
   // ---- the voice clock: every time below is a beat edge or a word's start in vo/timeline.json
   var TL = window.REEL_TIMELINE, B = {};
@@ -471,6 +498,10 @@
     for (var i = 0; i < b.words.length; i++) if (norm(b.words[i].w) === norm(word) && --n === 0) return b.words[i].start;
     throw new Error("timeline: no '" + word + "' in beat " + id);
   }
+
+  // ---- cues: every key hit and SFX, read by storyboard-review.mjs, probe.mjs and the phase-2 mix
+  var CUES = [];
+  function cue(beat, t, kind, name, what) { CUES.push({ beat: beat, t: Math.round(t * 1000) / 1000, kind: kind, name: name, what: what }); }
 
   // A(el, keyframes, start s, duration s, easing). First animation of a property on an element fills
   // both ways; later ones fill forwards only, so they never back-fill over the earlier state.
@@ -487,16 +518,20 @@
     a.pause();
     return a;
   }
-  // vis: shown only inside [t0, t1] (fill none), fading in over fin and out over fout
+  // N: an animation that holds nothing outside its interval (fill none)
+  function N(el, kf, start, dur, ease) {
+    var a = $(el).animate(kf, { duration: Math.max(1, dur * 1000), delay: start * 1000, easing: ease || "linear", fill: "none", iterations: 1 });
+    a.pause(); return a;
+  }
+  // vis: shown only inside [t0, t1] (fill none), fading in over fin and out over fout; gone by t1
   function vis(el, t0, t1, fin, fout, dy) {
     el = $(el);
-    var d = t1 - t0, i = Math.min(0.45, (fin == null ? 0.2 : fin) / d), o = Math.min(0.45, (fout == null ? 0.18 : fout) / d);
-    var a = el.animate([
+    var d = t1 - t0, i = Math.min(0.45, (fin == null ? 0.2 : fin) / d), o = Math.min(0.45, (fout == null ? 0.15 : fout) / d);
+    N(el, [
       { opacity: 0, transform: "translateY(" + (dy || 0) + "px)", easing: OUT },
-      { opacity: 1, transform: "none", offset: i },
-      { opacity: 1, transform: "none", offset: 1 - o, easing: IN },
-      { opacity: 0, transform: "translateY(" + (dy ? -dy / 2 : 0) + "px)" }], { duration: d * 1000, delay: t0 * 1000, fill: "none", iterations: 1 });
-    a.pause();
+      { opacity: 1, transform: "translateY(0)", offset: i },
+      { opacity: 1, transform: "translateY(0)", offset: 1 - o, easing: IN },
+      { opacity: 0, transform: "translateY(0)" }], t0, d);
   }
   function show(el, t) { A(el, [{ opacity: 0 }, { opacity: 1 }], t, 0.001, "linear"); }
   function hide(el, t, d) { A(el, [{ opacity: 1 }, { opacity: 0 }], t, d || 0.001, IN); }
@@ -509,26 +544,40 @@
     A(el, [{ opacity: 0, transform: "scale(" + (from || 0.6) + ")" }, { opacity: 1, transform: "scale(1)" }], t, d || 0.28, SNAP);
   }
   function rise(el, t, d, dy) {
-    A(el, [{ opacity: 0, transform: "translateY(" + (dy || 24) + "px)" }, { opacity: 1, transform: "none" }], t, d || 0.28, OUT);
+    A(el, [{ opacity: 0, transform: "translateY(" + (dy || 24) + "px)" }, { opacity: 1, transform: "translateY(0)" }], t, d || 0.28, OUT);
   }
   function bump(el, t, s) {
     A(el, [{ transform: "scale(1)" }, { transform: "scale(" + (s || 1.06) + ")", offset: 0.35 }, { transform: "scale(1)" }], t, 0.32, OUT);
   }
-  function press(el, t) { // a pulse that does not claim the transform for later moves
-    el = $(el);
-    var a = el.animate([{ transform: "scale(1)" }, { transform: "scale(.88)", offset: 0.4 }, { transform: "scale(1)" }],
-      { duration: 280, delay: t * 1000, fill: "none", easing: OUT, iterations: 1 });
-    a.pause();
+  function press(el, t, s) { // a dip that does not claim the transform for later moves
+    N(el, [{ transform: "scale(1)" }, { transform: "scale(" + (s || 0.88) + ")", offset: 0.4 }, { transform: "scale(1)" }], t, 0.28, OUT);
   }
-  // header: big label on the label beat, docked to one row when the next beat starts
-  function header(g, a, b) {
-    A("#" + g + "-big .pill", [{ opacity: 0, transform: "scale(1.18)" }, { opacity: 1, transform: "scale(1)" }], a.start, 0.16, OUT);
-    $$("#" + g + "-big .name").forEach(function (n) {
-      A(n, [{ opacity: 0, transform: "translateY(36px)" }, { opacity: 1, transform: "none" }], a.start, 0.24, OUT);
-    });
-    if (!b) return;
-    A("#" + g + "-big", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px) scale(.94)" }], b.start - 0.02, 0.22, IN);
-    A("#" + g + "-dock", [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], b.start + 0.08, 0.26, OUT);
+  // P7: the press on the ask's send control, then a working pulse until the result lands
+  function sendPress(beat, btn, ring, t, until) {
+    press(btn, t);
+    var d = until - (t + 0.12);
+    N(ring, [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "scale(1)", offset: 0.2 }, { opacity: 0.25, transform: "scale(1.12)", offset: 0.55 },
+             { opacity: 1, transform: "scale(1)", offset: 0.75 }, { opacity: 0, transform: "scale(1.15)" }], t + 0.12, d, "ease-in-out");
+    cue(beat, t, "sfx", "key-press", "the press on the send control (P7); working pulse to " + until.toFixed(2) + " s");
+  }
+  // the punch-in: the scene layer only, 1.00 -> 1.06 over 6 frames on the key hit, released over the
+  // last 6 frames of the beat. Logo, header, line and captions sit outside it and never scale.
+  function key(beat, t, ox, oy, what, noPunch, still) {
+    var b = B[beat], end = b.end;
+    cue(beat, t, "key", "key hit", what);
+    if (still != null) CUES[CUES.length - 1].still = Math.round(still * 1000) / 1000; // the storyboard's still, when key + 0.25 s is mid-move
+    if (noPunch || VARIANT === "nopunch") return;
+    var d = end - t, r = 6 * F, o = "" + ox + "px " + oy + "px";
+    if (d < 2 * r + 0.05) return;
+    N("#scene", [{ transform: "scale(1)", transformOrigin: o, easing: CUBIC }, { transform: "scale(1.06)", transformOrigin: o, offset: r / d },
+                 { transform: "scale(1.06)", transformOrigin: o, offset: 1 - r / d, easing: IN }, { transform: "scale(1)", transformOrigin: o }], t, d);
+  }
+  // header: born at its final size when the item's first beat starts; the whoosh lands here
+  function header(id, a, until, born) {
+    var t = born == null ? a.start + 0.04 : born;
+    vis("#" + id, t, until, 0.18, 0.15);
+    A("#" + id + " .pill", [{ transform: "scale(1.18)" }, { transform: "scale(1)" }], t, 0.2, OUT);
+    cue(a.id, t, "sfx", "whoosh-short", "the header is born");
   }
 
   // odometer
@@ -559,56 +608,54 @@
 
   // ============ hook: h1 "Claude is not a chat box." ============
   var h1 = B.h1, h2 = B.h2;
-  hide("#hook", h2.end + 0.02, 0.04); // on screen from frame 0: the loop lands here
+  hide("#hook", h2.end - 0.001, 0.001); // on screen from frame 0: the loop lands here
   A("#ht1", [{ transform: "scale(1.16)" }, { transform: "scale(1)" }], 0, 0.22, OUT);
   A("#ht2", [{ opacity: 0, transform: "scale(1.3)" }, { opacity: 1, transform: "scale(1)" }], W("h1", "not") - 0.04, 0.22, OUT);
   A("#ht3", [{ opacity: 0, transform: "scale(1.2)" }, { opacity: 1, transform: "scale(1)" }], W("h1", "chat") - 0.04, 0.24, SNAP);
+  key("h1", W("h1", "chat"), 540, 900, "the title slams in on \"chat box\"", true);
   A("#h-bub", [{ transform: "translateY(70px) scale(.85)" }, { transform: "none" }], 0, 0.35, SNAP);
   ["#hd1", "#hd2", "#hd3"].forEach(function (d, i) {
     var a = $(d).animate([{ transform: "translateY(0)" }, { transform: "translateY(-14px)", offset: 0.5 }, { transform: "translateY(0)" }],
       { duration: 320, delay: 320 + i * 90, easing: "ease-in-out", fill: "both", iterations: 5 });
     a.pause();
   });
-  var CRACK = h1.end - 0.1; // the pop SFX lands here
+  var CRACK = h1.end - 0.1;
+  cue("h1", CRACK, "sfx", "pop", "the bubble cracks");
   A("#h-crack-p", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], CRACK - 0.2, 0.2, IN);
   hide("#h-dots", CRACK - 0.04, 0.04);
   hide("#h-crack", CRACK + 0.02, 0.06);
   hide("#h-whole", CRACK - 0.01);
-  A("#h-left", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(-210px,160px) rotate(-24deg)" }], CRACK, 0.5, IN);
-  A("#h-right", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(210px,160px) rotate(24deg)" }], CRACK, 0.5, IN);
+  A("#h-left", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(-160px,80px) rotate(-20deg)" }], CRACK, 0.45, IN);
+  A("#h-right", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(160px,80px) rotate(20deg)" }], CRACK, 0.45, IN);
 
-  // ============ h2 "Here are five features, plus one bonus, to learn before 2026 ends." ============
-  A("#h-title", [{ transform: "none" }, { transform: "scale(.6)" }], h2.start, 0.45, MOVE);
+  // ============ h2 "Five features, plus one bonus, to learn before 2026 ends." ============
+  A("#h-title", [{ transform: "none" }, { transform: "translateX(26px) scale(.6)" }], h2.start, 0.45, MOVE);
   var FIVE = W("h2", "five");
   ["#hc1", "#hc2", "#hc3", "#hc4", "#hc5"].forEach(function (c, i) {
-    var top = 630 + i * 84, dy = 1010 - (top + 36);
-    A(c, [{ opacity: 0, transform: "translate(300px," + dy + "px) scale(.3)" }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: "none" }],
+    var top = 812 + i * 80, dy = 1140 - (top + 36);
+    A(c, [{ opacity: 0, transform: "translate(0," + dy + "px) scale(.3)" }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: "none" }],
       FIVE - 0.2 + i * 0.1, 0.4, OUT);
   });
   rise("#h-slot6", W("h2", "plus"), 0.25, 12);
-  A("#hc6", [{ opacity: 0, transform: "scale(1.35) rotate(-3deg)" }, { opacity: 1, transform: "none" }], W("h2", "bonus"), 0.3, SNAP);
+  A("#hc6", [{ opacity: 0, transform: "scale(1.2) rotate(-2deg)" }, { opacity: 1, transform: "none" }], W("h2", "bonus"), 0.3, SNAP);
+  key("h2", W("h2", "bonus"), 506, 892, "the BONUS chip lands in the dashed slot");
   hide("#h-slot6", W("h2", "bonus") + 0.1, 0.05);
-  // one wave down the list on "learn"; chip 1 lights on "ends." and rises into the 01 label
+  // P3: the previews light in one wave on "learn"; chip 1 lights on "ends." and rises into the 01 header
   ["#hc1", "#hc2", "#hc3", "#hc4", "#hc5", "#hc6"].forEach(function (c, i) {
-    var el = $(c), wa = el.animate([{ translate: "0 0" }, { translate: "18px 0", offset: 0.4 }, { translate: "0 0" }],
-      { duration: 360, delay: (W("h2", "learn") + i * 0.08) * 1000, fill: "none", easing: OUT, iterations: 1 });
-    wa.pause();
+    N($(".pv", $(c)), [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.4 }, { transform: "scale(1)" }], W("h2", "learn") + i * 0.08, 0.36, OUT);
   });
   var ENDS = W("h2", "ends");
   A($(".lit", $("#hc1")), [{ opacity: 0 }, { opacity: 1 }], ENDS, 0.14, OUT);
   A($(".t", $("#hc1")), [{ color: "#FFFFFF" }, { color: "#7C3AED" }], ENDS, 0.14, OUT);
   A($(".n", $("#hc1")), [{ backgroundColor: "#FFFFFF", color: "#7C3AED" }, { backgroundColor: "#7C3AED", color: "#FFFFFF" }], ENDS, 0.14, OUT);
-  A("#h-out", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(40px)" }], h2.end - 0.42, 0.3, IN);
-  // chip 1 rises into the 01 label
-  A("#hc1", [{ transform: "none" }, { transform: "translateY(-330px)" }], h2.end - 0.4, 0.4, MOVE);
-  hide("#hc1", h2.end + 0.02, 0.04);
+  A("#h-out", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(40px)" }], h2.end - 0.5, 0.22, "linear");
+  A("#hc1", [{ transform: "none" }, { transform: "translateY(-432px)" }], h2.end - 0.4, 0.4, MOVE);
 
   // ============ 1a "One: Claude Code puts your editor, terminal and browser in one window." ============
   var a = B["1a"], b = B["1b"];
-  vis("#g1", a.start, b.end, 0.001);
-  header("g1", a, b);
-  A("#w1-shell", [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], a.start + 0.3, 0.3, OUT);
-  // each panel flies in on its noun to a loose pose, then all three snap into the window on "one window"
+  header("hx1", a, b.end);
+  vis("#v1a", a.start, a.end, 0.001);
+  A("#w1-shell", [{ opacity: 0, transform: "scale(.94)" }, { opacity: 0.3, transform: "none" }], a.start + 0.2, 0.3, OUT);
   var ONE = W("1a", "one", 2), WIN = W("1a", "window");
   [["#w1-ed", "translateX(-900px) rotate(-4deg)", "translate(-36px,-8px) rotate(-4deg)", "editor"],
    ["#w1-te", "translateY(800px) rotate(2deg)", "translate(0,50px) rotate(2deg)", "terminal"],
@@ -616,50 +663,91 @@
     A(p[0], [{ opacity: 0, transform: p[1] }, { opacity: 1, transform: p[2] }], W("1a", p[3]) - 0.1, 0.55, FLY);
     A(p[0], [{ transform: p[2] }, { transform: "none" }], ONE, WIN - ONE + 0.05, SNAP);
   });
-  bump("#w1", WIN + 0.05, 1.03);
+  A("#w1-shell", [{ opacity: 0.3 }, { opacity: 1 }], ONE, 0.2, OUT);
+  key("1a", WIN, 506, 920, "the three panels snap into one window");
 
   // ============ 1b "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again." ============
-  rise("#a1", b.start + 0.05, 0.25, 20);
-  type("#a1-t", W("1b", "ask"), W("1b", "test") + 0.25 - W("1b", "ask"));
-  press("#a1-send", W("1b", "and") - 0.2);
-  type("#w1-c1", W("1b", "runs"), 0.35);
-  pop("#w1-fail", W("1b", "test", 2), 0.26, 0.5);
-  var EDIT = W("1b", "edits");
-  A("#w1-band", [{ backgroundColor: "#6527D6" }, { backgroundColor: "#A27CF3" }], EDIT, 0.15, OUT);
-  A("#w1-old", [{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], EDIT, 0.22, IN);
-  A("#w1-new", [{ opacity: 0, transform: "scaleX(0)" }, { opacity: 1, transform: "scaleX(1)" }], EDIT + 0.24, 0.3, OUT);
-  pop("#w1-plus", EDIT + 0.2, 0.24, 0.4);
-  show("#w1-r3", W("1b", "runs", 2) - 0.02);
-  type("#w1-c2", W("1b", "runs", 2), 0.3);
-  pop("#w1-pass", W("1b", "again"), 0.3, 0.5);
+  // The real screen: capture/claude-code-1b.ansi as Claude Code drew it. A camera frames the lines the
+  // verbs name; nothing in it is redrawn. Geometry is the capture's own monospace grid.
+  vis("#v1b", b.start, b.end, 0.2, 0.15, 20);
+  (function () {
+    var pre = $("#cap-pre"); pre.innerHTML = window.CAPTURE_1B || "";
+    var LINES = pre.textContent.split("\n"), CW = 20 * 0.6021, LH = 29, PX = 32, PY = 28, VW = 816, VH = 768;
+    function line(s) { for (var i = 0; i < LINES.length; i++) if (LINES[i].indexOf(s) >= 0) return i; throw new Error("capture: no line with " + s); }
+    function col(l, s) { return LINES[l].indexOf(s); }
+    function frame(l0, l1, c0, c1, sMax, align) {
+      var x0 = PX + c0 * CW - 8, x1 = PX + c1 * CW + 8, y0 = PY + l0 * LH - 6, y1 = PY + (l1 + 1) * LH + 6;
+      var s = Math.min(sMax || 2.4, (VW - 72) / (x1 - x0), (VH - 72) / (y1 - y0));
+      var tx = align === "tl" ? 36 - s * x0 : VW / 2 - s * (x0 + x1) / 2, ty = align === "tl" ? 56 - s * y0 : VH / 2 - s * (y0 + y1) / 2;
+      return { s: s, tx: tx, ty: ty, css: "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(3) + ")" };
+    }
+    var LASK = line("Fix the failing test."), LRUN = line("npm test 2>&1 | tail"), LBUG = line("The bug is in the code"),
+        LDEL = line("acc + item.price, 0);"), LADD = line("item.price * item.qty"), LAG = line("grep -E"), LPASS = line("# pass"), LFAIL = line("# fail");
+    var cAdd = col(LADD, "acc + item.price * item.qty");
+    var S_ASK = frame(LASK, LASK, 0, 26, 2.3, "tl"),
+        S_RUN = frame(LRUN, LBUG, 0, 62, 1.6),
+        S_EDIT = frame(LDEL, LADD, cAdd - 4, cAdd + 33, 2.2),
+        S_AGAIN = frame(LAG, LFAIL, 0, 24, 2.3);
+    function reveal(l) { return "translateY(" + (PY + l * LH) + "px)"; }
+    // the ask types in on its own words; the rest of the session is not there yet
+    var askSpan = $$("span", pre).filter(function (s) { return s.textContent === "Fix the failing test."; })[0];
+    if (askSpan) { askSpan.style.display = "inline-block"; type(askSpan, W("1b", "ask"), W("1b", "test") + 0.2 - W("1b", "ask")); }
+    A("#cap-cam", [{ transform: S_ASK.css }, { transform: S_ASK.css }], b.start, 0.001, "linear");
+    A("#cap-mask", [{ transform: reveal(LASK + 1) }, { transform: reveal(LASK + 1) }], b.start, 0.001, "linear");
+    // the Enter key sits at the end of the ask line, in screen space
+    var kx = S_ASK.tx + S_ASK.s * (PX + LINES[LASK].length * CW) + 28, ky = S_ASK.ty + S_ASK.s * (PY + LASK * LH + LH / 2) - 30;
+    $("#cap-key").style.left = kx.toFixed(0) + "px"; $("#cap-key").style.top = ky.toFixed(0) + "px";
+    var RUNS = W("1b", "runs"), PRESS1 = Math.max(W("1b", "test") + 0.4, RUNS - 0.5);
+    A("#cap-key", [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], W("1b", "test") + 0.1, 0.22, SNAP);
+    sendPress("1b", "#cap-key", $(".ring", $("#cap-key")), PRESS1, RUNS);
+    A("#cap-key", [{ opacity: 1 }, { opacity: 0 }], RUNS, 0.15, IN);
+    // runs the test: the run and Claude's read of the failure
+    A("#cap-cam", [{ transform: S_ASK.css }, { transform: S_RUN.css }], RUNS, 0.45, MOVE);
+    A("#cap-mask", [{ transform: reveal(LASK + 1) }, { transform: reveal(LBUG) }], RUNS, 0.5, "linear");
+    A("#cap-mask", [{ transform: reveal(LBUG) }, { transform: reveal(LBUG + 1) }], W("1b", "test", 2), 0.12, "linear");
+    // edits the code: the one-line diff, framed on the change
+    var EDIT = W("1b", "edits");
+    A("#cap-mask", [{ transform: reveal(LBUG + 1) }, { transform: reveal(LADD + 3) }], EDIT - 0.1, 0.3, "linear");
+    A("#cap-cam", [{ transform: S_RUN.css }, { transform: S_EDIT.css }], EDIT - 0.05, 0.45, MOVE);
+    // runs it again: pass 2, fail 0
+    var RUNS2 = W("1b", "runs", 2), AGAIN = W("1b", "again");
+    A("#cap-mask", [{ transform: reveal(LADD + 3) }, { transform: reveal(LFAIL + 1) }], RUNS2 - 0.05, 0.35, "linear");
+    A("#cap-cam", [{ transform: S_EDIT.css }, { transform: S_AGAIN.css }], RUNS2 - 0.05, 0.45, MOVE);
+    var hl = $("#cap-hl"), c0 = col(LPASS, "# pass");
+    hl.style.cssText += ";left:" + (PX + c0 * CW - 12) + "px;top:" + (PY + LPASS * LH - 4) + "px;width:" + (9 * CW + 24) + "px;height:" + (2 * LH + 8) + "px";
+    A(hl, [{ opacity: 0 }, { opacity: 1 }], AGAIN, 0.15, OUT);
+    key("1b", AGAIN, 506, 926, "the rerun lands: # pass 2, # fail 0");
+  })();
 
   // ============ 2a "Two: Artifacts. Ask for a thing, not an answer." ============
   a = B["2a"]; b = B["2b"];
-  vis("#g2", a.start, b.end, 0.001);
-  header("g2", a, b);
-  vis("#g2a", a.start, b.start, 0.001, 0.15);
+  header("hx2", a, b.end);
+  vis("#v2a", a.start, a.end, 0.001);
   A("#mk1", [{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px 0% -10px 0)" }], W("2a", "ask"), 0.3, OUT);
   A("#mk2", [{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px 0% -10px 0)" }], W("2a", "not"), 0.3, OUT);
-  A("#thing", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.25, transform: "none" }], a.start + 0.3, 0.3, OUT);
-  A("#answer", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.25, transform: "none" }], a.start + 0.38, 0.3, OUT);
-  A("#thing", [{ opacity: 0.25 }, { opacity: 1 }], W("2a", "thing"), 0.15, OUT);
+  A("#thing", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.28, transform: "none" }], a.start + 0.3, 0.3, OUT);
+  A("#answer", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.28, transform: "none" }], a.start + 0.38, 0.3, OUT);
+  A("#thing", [{ opacity: 0.28 }, { opacity: 1 }], W("2a", "thing"), 0.15, OUT);
   bump("#thing", W("2a", "thing"), 1.06);
-  A("#answer", [{ opacity: 0.25 }, { opacity: 1 }], W("2a", "answer") - 0.08, 0.15, OUT);
+  A("#answer", [{ opacity: 0.28 }, { opacity: 1 }], W("2a", "answer") - 0.08, 0.15, OUT);
   A("#strike", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("2a", "answer") + 0.2, 0.25, OUT);
   A("#answer", [{ filter: "none" }, { filter: "opacity(.5)" }], W("2a", "answer") + 0.3, 0.3, OUT);
+  key("2a", W("2a", "answer") + 0.2, 506, 835, "the answer is struck through");
 
-  // ============ 2b "Paste a CSV of your CI builds, ask for a dashboard, and get one you can use and share." ============
-  vis("#g2b", b.start, b.end + 0.05, 0.2, 0.05, 20);
-  pop("#a2-tag", W("2b", "paste"), 0.22, 0.7);
+  // ============ 2b "Paste a CSV of your CI builds, ask for a dashboard, and get one you can share." ============
+  vis("#v2b", b.start, b.end, 0.2, 0.15, 20);
+  pop("#tag-csv", W("2b", "paste"), 0.22, 0.7);
   rise("#csv", W("2b", "paste") - 0.05, 0.2, 12);
   type("#cr0", W("2b", "paste"), 0.4);
   [["#cr1", "csv"], ["#cr2", "your"], ["#cr3", "ci"], ["#cr4", "builds"]].forEach(function (r) { type(r[0], W("2b", r[1]), 0.28); });
-  type("#a2-t", W("2b", "ask"), W("2b", "dashboard") + 0.4 - W("2b", "ask"));
-  press("#a2-send", W("2b", "dashboard") + 0.55);
-  var GET = W("2b", "get");
-  A("#csv", [{ transform: "none" }, { transform: "scaleY(0)" }], GET - 0.3, 0.18, IN);
-  hide("#csv", GET - 0.3, 0.18);
-  A("#dash", [{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], GET - 0.14, 0.2, OUT);
+  rise("#a2", W("2b", "ask") - 0.15, 0.2, 12);
+  type("#a2-t", W("2b", "ask"), W("2b", "dashboard") + 0.35 - W("2b", "ask"));
+  var GET = W("2b", "get"), PRESS2 = Math.max(W("2b", "dashboard") + 0.45, GET - 0.5);
+  sendPress("2b", "#a2-send", $(".ring", $("#a2-send")), PRESS2, GET);
+  // the ask and the CSV fold away: only the result holds the visual
+  A("#a2box", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-30px)" }], GET - 0.12, 0.2, IN);
+  A("#dash", [{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], GET - 0.06, 0.22, OUT);
+  pop("#tag-dash", GET + 0.3, 0.22, 0.7);
   $$("#dash .val").forEach(function (v, i) {
     var chars = v.getAttribute("data-odo").split(""), size = 64, j = 0;
     chars.forEach(function (ch) {
@@ -672,28 +760,30 @@
     if (v.getAttribute("data-unit")) { var u = document.createElement("span"); u.className = "unit"; u.textContent = v.getAttribute("data-unit"); v.appendChild(u); }
   });
   ["#k1", "#k2", "#k3"].forEach(function (k, i) { pop(k, GET + i * 0.1, 0.3, 0.6); });
-  A("#trend", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("2b", "use"), 0.6, "cubic-bezier(.4,0,.2,1)");
+  A("#trend", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("2b", "one"), 0.6, "cubic-bezier(.4,0,.2,1)");
   ["#bb1", "#bb2", "#bb3", "#bb4"].forEach(function (bb, i) { A(bb, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], W("2b", "you") + i * 0.08, 0.4, OUT); });
   A("#share-on", [{ opacity: 0 }, { opacity: 1 }], W("2b", "share"), 0.1, OUT);
   bump("#share", W("2b", "share"), 1.14);
+  key("2b", W("2b", "share"), 506, 878, "the dashboard is built; Share lights on \"share\"");
 
   // ============ 3a "Three: Scheduled tasks. A prompt plus a trigger, running in the cloud." ============
   a = B["3a"]; b = B["3b"];
-  vis("#g3", a.start, b.end, 0.001);
-  header("g3", a, b);
-  A("#g3-big .prev", [{ opacity: 0, transform: "translateX(-12px)" }, { opacity: 1, transform: "none" }], a.start + 0.12, 0.22, OUT);
-  vis("#g3a", a.start, b.start, 0.001, 0.15);
+  header("hx3", a, b.end);
+  vis("#v3a", a.start, a.end, 0.001);
   A("#cloud", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.3, transform: "none" }], a.start + 0.3, 0.3, OUT);
   rise("#pc", W("3a", "prompt") - 0.06, 0.3, 30);
   pop("#trig", W("3a", "trigger"), 0.3, 0.3);
   A("#cloud", [{ opacity: 0.3 }, { opacity: 1 }], W("3a", "running"), 0.3, OUT);
-  bump("#cloud", W("3a", "running"), 1.06);
-  A("#pc", [{ transform: "none" }, { transform: "translateY(-240px) scale(.9)" }], W("3a", "cloud") - 0.1, 0.5, MOVE);
+  A("#pc", [{ transform: "none" }, { transform: "translateY(-250px)" }], W("3a", "cloud") - 0.1, 0.5, MOVE);
+  key("3a", W("3a", "running"), 506, 860, "the cloud lights; the prompt card lifts into it on \"cloud\"");
 
   // ============ 3b "Schedule a PR review every morning at 9, and it's waiting at standup, even with the laptop closed." ============
-  vis("#g3b", b.start, b.end + 0.05, 0.2, 0.05, 20);
-  type("#a3-t", W("3b", "schedule"), W("3b", "review") + 0.45 - W("3b", "schedule"));
-  rise("#mc", W("3b", "every") - 0.1, 0.3, 30);
+  vis("#v3b", b.start, b.end, 0.2, 0.15, 20);
+  type("#a3-t", W("3b", "schedule"), W("3b", "review") + 0.05 - W("3b", "schedule"));
+  var EVERY = W("3b", "every"), PRESS3 = Math.max(W("3b", "review") + 0.15, EVERY - 0.5);
+  sendPress("3b", "#a3-send", $(".ring", $("#a3-send")), PRESS3, EVERY);
+  A("#a3", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px)" }], EVERY - 0.05, 0.2, IN);
+  A("#mc", [{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "translateY(-24px)" }], EVERY - 0.02, 0.32, OUT);
   var NINE = W("3b", "9"), STAND = W("3b", "standup");
   (function () {
     var c = $("#clock"), size = 170, m0 = W("3b", "morning"), d = (NINE - 0.2 - m0) / 5;
@@ -706,17 +796,33 @@
     steps(m1, size, [[b.start, 0], [m0 + d, 1], [m0 + 2 * d, 2], [m0 + 3 * d, 3], [m0 + 4 * d, 4], [m0 + 5 * d, 5], [NINE, 6], [STAND, 9]], b.start, b.end, 0.12);
   })();
   A("#cbox", [{ opacity: 0.35 }, { opacity: 1 }], NINE, 0.12, OUT);
-  bump("#cbox", NINE, 1.07);
-  pop("#ready", STAND, 0.3, 0.5); // the review waits in the cloud card at standup; the laptop never opened
+  pop("#ready", STAND, 0.3, 0.5);
   A("#closed", [{ backgroundColor: "rgba(124,58,237,0)", color: "#2E1065" }, { backgroundColor: "#7C3AED", color: "#FFFFFF" }], W("3b", "laptop"), 0.15, OUT);
   bump("#closed", W("3b", "closed"), 1.12);
+  key("3b", NINE, 506, 926, "the clock reaches 09:00 on \"9\"; the cloud card runs", false, NINE + 0.6);
+
+  // ---- P1: one running day. The clock lands in the header at 09:00 and moves on with each payoff.
+  var DAY = [["3b", NINE, "09:00"], ["4b", B["4b"].start + 0.3, "11:30"], ["5b", B["5b"].start + 0.3, "14:00"], ["6b", B["6b"].start + 0.3, "16:30"]];
+  (function () {
+    var t = $("#clk-t"), size = 52;
+    // 09:00, 11:30, 14:00, 16:30: each column rolls only where its digit changes
+    var hA = reel(t, ["0", "1"], size), hB = reel(t, ["9", "1", "4", "6"], size); staticChar(t, ":", size);
+    var mA = reel(t, "0303".split(""), size); staticChar(t, "0", size);
+    var end = B.o2.end, s0 = DAY[0][1];
+    function seq(ix) { return DAY.map(function (d, i) { return [d[1], ix[i]]; }); }
+    steps(hA, size, seq([0, 1, 1, 1]), s0, end, 0.3);
+    steps(hB, size, seq([0, 1, 2, 3]), s0, end, 0.3);
+    steps(mA, size, seq([0, 1, 2, 3]), s0, end, 0.3);
+    vis("#clk", NINE, end, 0.2, 0.15);
+    A("#clk", [{ transform: "translate(-280px,330px) scale(1.6)" }, { transform: "none" }], NINE, 0.45, MOVE);
+  })();
 
   // ============ 4a "Four: Connectors plug Claude into the tools you already use." ============
   a = B["4a"]; b = B["4b"];
-  vis("#g4", a.start, b.end, 0.001);
-  header("g4", a, b);
-  vis("#g4a", a.start, b.start, 0.001, 0.15);
-  rise("#b4", a.start + 0.25, 0.28, 24);
+  header("hx4", a, b.end);
+  vis("#v4a", a.start, a.end, 0.001);
+  A("#b4", [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 0.3, transform: "none" }], a.start + 0.2, 0.28, OUT);
+  A("#b4", [{ opacity: 0.3 }, { opacity: 1 }], W("4a", "plug") - 0.1, 0.2, OUT);
   var CONN = ["GitHub", "Jira", "Sentry", "Slack", "Google Drive", "Gmail"];
   var CT = [W("4a", "plug"), W("4a", "claude"), W("4a", "into"), W("4a", "tools"), W("4a", "you"), W("4a", "already")];
   var b4 = $("#b4-in");
@@ -728,16 +834,16 @@
     b4.appendChild(chip);
     A(chip, [{ opacity: 0, transform: "translateX(150px) scale(.92)" }, { opacity: 1, transform: "none" }], CT[i], 0.22, SNAP);
   });
-  var USE = W("4a", "use");
-  bump("#b4-frame", USE, 1.02);
+  bump("#b4-frame", W("4a", "use"), 1.02);
+  key("4a", W("4a", "use"), 506, 910, "the sixth tool is in; the frame settles on \"use\"");
 
   // ============ 4b "It reads the ticket, makes the change, opens the PR, and moves the ticket to review." ============
-  vis("#g4b", b.start, b.end + 0.05, 0.2, 0.05, 20);
+  vis("#v4b", b.start, b.end, 0.2, 0.15, 20);
   var CH = [["Reads the ticket", "Jira", "reads", ["ticket", 1]], ["Makes the change", "Claude Code", "makes", ["change", 1]],
             ["Opens the PR", "GitHub", "opens", ["pr", 1]], ["Moves the ticket to review", "Jira", "moves", ["review", 1]]];
-  var g4b = $("#g4b");
+  var g4b = $("#v4b");
   CH.forEach(function (c, i) {
-    var row = document.createElement("div"); row.className = "chain"; row.style.top = (610 + i * 126) + "px";
+    var row = document.createElement("div"); row.className = "chain"; row.style.top = (600 + i * 140) + "px";
     row.innerHTML = '<div class="bd">' + (i + 1) + "<i>" + (i + 1) + '</i></div><div class="tx">' + c[0] + '</div><div class="tl">' + c[1] + "<i>" + c[1] + "</i></div>";
     g4b.appendChild(row);
     var t = W("4b", c[2]), tn = W("4b", c[3][0], c[3][1]);
@@ -747,18 +853,20 @@
     A($(".tl i", row), [{ opacity: 0 }, { opacity: 1 }], tn, 0.12, OUT);
     bump($(".tl", row), tn, 1.1);
   });
+  $("#rail").style.top = $("#rail-on").style.top = "652px"; $("#rail").style.height = $("#rail-on").style.height = "420px";
   A("#rail-on", [{ transform: "scaleY(0)" }, { transform: "scaleY(0)", offset: 0.001 }, { transform: "scaleY(1)" }], W("4b", "reads"), W("4b", "moves") - W("4b", "reads"), "linear");
+  key("4b", W("4b", "review"), 506, 862, "the last step lights: the ticket moves to review");
 
   // ============ 5a "Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set." ============
   a = B["5a"]; b = B["5b"];
-  vis("#g5", a.start, b.end, 0.001);
-  header("g5", a, b);
-  vis("#g5a", a.start, b.start, 0.001, 0.15);
-  rise("#base", a.start + 0.25, 0.28, 20);
+  header("hx5", a, b.end);
+  vis("#v5a", a.start, a.end, 0.001);
+  A("#base", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.3, transform: "none" }], a.start + 0.25, 0.28, OUT);
+  A("#base", [{ opacity: 0.3 }, { opacity: 1 }], W("5a", "connector") - 0.1, 0.2, OUT);
   pop("#cc", W("5a", "connector") - 0.03, 0.3, 0.5);
   A("#cc", [{ transform: "none" }, { transform: "translateY(304px)" }], W("5a", "gives") + 0.1, W("5a", "tool") - W("5a", "gives") - 0.05, MOVE);
   bump("#base", W("5a", "tool"), 1.02);
-  var body = $("#kit-body"), base = $("#base"), SKILL = W("5a", "skill");
+  var body = $("#kit-body"), SKILL = W("5a", "skill");
   KIT.forEach(function (n, i) {
     var r = document.createElement("div"); r.className = "krow"; r.style.top = (24 + i * 76) + "px";
     r.innerHTML = '<div class="ic"></div><b>' + n + "</b>" + TICK;
@@ -768,9 +876,10 @@
   var PLUG = W("5a", "plugin");
   A("#kit", [{ opacity: 0, transform: "translateY(-160px)" }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: "none" }], PLUG - 0.05, 0.45, "cubic-bezier(.5,0,.9,.6)");
   A("#kit", [{ transform: "none" }, { transform: "scaleY(.95)", offset: 0.35 }, { transform: "none" }], PLUG + 0.4, 0.22, OUT);
+  key("5a", SKILL, 506, 858, "the kit's five parts tick on \"skill set\"");
 
   // ============ 5b "One install, and your whole team runs the same setup." ============
-  vis("#g5b", b.start, b.end + 0.05, 0.2, 0.05, 20);
+  vis("#v5b", b.start, b.end, 0.2, 0.15, 20);
   var body2 = $("#kit2-body");
   KIT.forEach(function (n, i) {
     var r = document.createElement("div"); r.className = "abs";
@@ -789,38 +898,41 @@
     var m = document.createElement("div"); m.className = "mini"; m.style.left = (cx + 18) + "px"; m.style.top = "142px";
     m.innerHTML = '<svg aria-hidden="true" width="84" height="66" viewBox="0 0 56 44"><path d="M19 9 V4 a3 3 0 0 1 3-3 h12 a3 3 0 0 1 3 3 v5" fill="none" stroke="#fff" stroke-width="4"/><rect x="2" y="9" width="52" height="34" rx="8" fill="#fff"/><rect x="22" y="20" width="12" height="10" rx="3" fill="#7C3AED"/></svg>';
     seats.appendChild(m);
-    var dx = 506 - (cx + 60), dy = (410 + 200) - (900 + 175);
+    var dx = 506 - (cx + 60), dy = (500 + 200) - (950 + 175);
     A(m, [{ opacity: 0, transform: "translate(" + dx + "px," + dy + "px) scale(2.4)" }, { opacity: 1, offset: 0.2 }, { opacity: 1, transform: "none" }], CP[k], 0.5, MOVE);
   });
   $$("#seats .seat").forEach(function (s) { A(s, [{ boxShadow: "0 0 0 0 #fff" }, { boxShadow: "0 0 0 8px #fff" }], W("5b", "setup"), 0.15, OUT); });
+  key("5b", W("5b", "setup"), 506, 845, "all three seats ring on \"setup\"");
 
   // ============ 6a "And the bonus: background subagents." ============
-  a = B["6a"]; b = B["6b"]; var c6 = B["6c"];
-  vis("#g6", a.start, c6.end, 0.001);
-  A("#g6-pill", [{ opacity: 0, transform: "scale(1.18)" }, { opacity: 1, transform: "scale(1)" }], a.start, 0.16, OUT);
-  bump("#g6-pill", W("6a", "bonus"), 1.12);
-  A("#g6-n1", [{ opacity: 0, transform: "translateY(36px)" }, { opacity: 1, transform: "none" }], W("6a", "background") - 0.05, 0.24, OUT);
-  A("#g6-n2", [{ opacity: 0, transform: "translateY(36px)" }, { opacity: 1, transform: "none" }], W("6a", "subagents") - 0.05, 0.24, OUT);
-  A("#g6-big", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px) scale(.94)" }], b.start - 0.02, 0.22, IN);
-  A("#g6-dock", [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], b.start + 0.08, 0.26, OUT);
-  // the two lanes wait under the label, then rise into place when 6b starts
-  A("#lane1", [{ opacity: 0, transform: "translateY(380px)" }, { opacity: 0.3, transform: "translateY(320px)" }], a.start + 0.3, 0.3, OUT);
-  A("#lane2", [{ opacity: 0, transform: "translateY(380px)" }, { opacity: 0.3, transform: "translateY(300px)" }], a.start + 0.38, 0.3, OUT);
+  a = B["6a"]; b = B["6b"]; var c6 = B["6c"], o1 = B.o1, o2 = B.o2, o3 = B.o3;
+  // P2: the Subagents tile lifts out of 5b's kit and becomes the bonus header
+  var LIFT = a.start, LAND = a.start + 0.42;
+  N("#p2", [{ opacity: 1, transform: "none", easing: MOVE }, { opacity: 1, transform: "translate(-248px,-302px) scale(1.05)", offset: 0.85 },
+            { opacity: 0, transform: "translate(-248px,-302px) scale(1.05)" }], LIFT, LAND - LIFT + 0.06);
+  header("hx6", a, o2.end, LAND - 0.04);
+  bump("#hx6 .pill", W("6a", "bonus"), 1.12);
+  vis("#v6", a.start, o2.end, 0.001, 0.15);
+  // the two lanes wait under the label at 30 %, then rise into place when 6b starts
+  A("#lane1", [{ opacity: 0, transform: "translateY(280px)" }, { opacity: 0.3, transform: "translateY(220px)" }], a.start + 0.3, 0.3, OUT);
+  A("#lane2", [{ opacity: 0, transform: "translateY(280px)" }, { opacity: 0.3, transform: "translateY(200px)" }], a.start + 0.38, 0.3, OUT);
   A("#lane1", [{ opacity: 0.3 }, { opacity: 1 }], W("6a", "subagents"), 0.2, OUT);
   A("#lane2", [{ opacity: 0.3 }, { opacity: 1 }], W("6a", "subagents") + 0.08, 0.2, OUT);
   A("#lane2", [{ height: "480px" }, { height: "180px", offset: 0.001 }, { height: "180px" }], a.start, b.start - a.start, "linear");
-  A("#lane1", [{ transform: "translateY(320px)" }, { transform: "none" }], b.start, 0.4, MOVE);
-  A("#lane2", [{ transform: "translateY(300px)" }, { transform: "none" }], b.start + 0.04, 0.4, MOVE);
+  A("#lane1", [{ transform: "translateY(220px)" }, { transform: "none" }], b.start, 0.4, MOVE);
+  A("#lane2", [{ transform: "translateY(200px)" }, { transform: "none" }], b.start + 0.04, 0.4, MOVE);
   A("#lane2", [{ height: "180px" }, { height: "480px" }], b.start + 0.04, 0.4, MOVE);
+  key("6a", W("6a", "subagents"), 506, 910, "the two lanes light on \"subagents\"");
 
   // ============ 6b "Something breaks mid-feature? Hand it off to a subagent, and keep building." ============
   A("#run", [{ transform: "scaleX(.06)" }, { transform: "scaleX(.97)" }], b.start + 0.3, c6.end - b.start - 0.3, "linear");
   var BRK = W("6b", "breaks"), HAND = W("6b", "hand"), SUB = W("6b", "subagent");
-  A("#ci", [{ opacity: 0, transform: "translateY(-150px)" }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: "none" }], BRK - 0.1, 0.3, "cubic-bezier(.5,0,.9,.5)");
+  A("#ci", [{ opacity: 0, transform: "translateY(-80px)" }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: "none" }], BRK - 0.1, 0.3, "cubic-bezier(.5,0,.9,.5)");
   A("#ci", [{ transform: "none" }, { transform: "translateX(-10px)", offset: 0.2 }, { transform: "translateX(10px)", offset: 0.45 },
             { transform: "translateX(-6px)", offset: 0.7 }, { transform: "none" }], W("6b", "mid-feature"), 0.3, "linear");
-  A("#ci", [{ transform: "none" }, { transform: "translate(-20px,150px)" }], HAND, SUB - HAND + 0.1, MOVE);
+  A("#ci", [{ transform: "none" }, { transform: "translate(-20px,110px)" }], HAND, SUB - HAND + 0.1, MOVE);
   bump("#you", W("6b", "keep"), 1.12);
+  key("6b", HAND, 506, 850, "the CI card slides into the subagent lane on \"hand it off\"");
 
   // ============ 6c "It reads the CI log, finds what broke, reruns the tests, and reports back." ============
   var l2 = $("#l2steps");
@@ -832,45 +944,71 @@
     A(st, [{ opacity: 0, transform: "translateX(-16px)" }, { opacity: 1, transform: "none" }], t - 0.04, 0.2, OUT);
     pop($(".tk", st), t, 0.24, 0.4);
   });
+  key("6c", W("6c", "reports"), 506, 850, "\"reports back\" lands while the top lane never stopped");
 
-  // ============ o1 "Save this for your next Claude session." ============
-  var o1 = B.o1, o2 = B.o2, o3 = B.o3;
-  vis("#go", o1.start, o3.end + 0.1, 0.001, 0.001);
-  pop("#ts", o1.start + 0.05, 0.3, 0.5);
-  A("#ws", [{ opacity: 0, transform: "scale(1.3)" }, { opacity: 1, transform: "none" }], W("o1", "save") - 0.04, 0.22, SNAP);
-  A("#bm-f", [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], W("o1", "save"), 0.24, SNAP);
-  A("#as-p", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("o1", "for"), 0.5, OUT);
-  A("#as-h", [{ opacity: 0 }, { opacity: 1 }], W("o1", "for") + 0.42, 0.1, OUT);
-  A("#as", [{ transform: "none" }, { transform: "translate(14px,10px)", offset: 0.4 }, { transform: "none" }], W("o1", "session"), 0.4, OUT);
+  // ============ o1 "Save this for your next Claude session." / o2 "Send it to the friend ..." ============
+  // P5: Save and Send play over the last payoff, dimmed; no new scene, no arrows
+  ["#v6", "#hx6", "#clk"].forEach(function (s) { A(s + "", [{ filter: "opacity(1)" }, { filter: "opacity(.3)" }], o1.start, 0.3, OUT); });
+  vis("#vsave", o1.start, o2.end, 0.001, 0.15);
+  var SAVE = W("o1", "save");
+  pop("#ts", SAVE - 0.06, 0.3, 0.5);
+  A("#bm-f", [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], SAVE + 0.12, 0.24, SNAP);
+  cue("o1", SAVE - 0.06, "sfx", "pop (quiet)", "the Save tile appears over the dimmed payoff");
+  key("o1", SAVE + 0.12, 540, 930, "the bookmark fills", true);
+  vis("#vsend", o2.start, o2.end, 0.001, 0.15);
+  var SEND = W("o2", "send");
+  A("#ts", [{ transform: "none", filter: "opacity(1)" }, { transform: "translateX(-150px)", filter: "opacity(.45)" }], o2.start, 0.35, MOVE);
+  pop("#td", SEND - 0.04, 0.3, 0.5);
+  A("#plane", [{ transform: "none" }, { transform: "translate(14px,-14px)", offset: 0.45 }, { transform: "none" }], W("o2", "friend"), 0.4, OUT);
+  cue("o2", SEND - 0.04, "sfx", "pop (quiet)", "the Send tile appears beside Save");
+  key("o2", W("o2", "friend"), 540, 930, "the plane nudges on \"friend\"", true);
 
-  // ============ o2 "Send it to a dev who still uses Claude like a chat box." ============
-  A("#rs", [{ opacity: 1 }, { opacity: 0.35 }], o2.start, 0.25, OUT);
-  hide("#as", o2.start, 0.2);
-  pop("#td", o2.start + 0.05, 0.3, 0.5);
-  A("#wd", [{ opacity: 0, transform: "scale(1.3)" }, { opacity: 1, transform: "none" }], W("o2", "send") - 0.04, 0.22, SNAP);
-  A("#plane", [{ transform: "none" }, { transform: "translate(14px,-14px)", offset: 0.45 }, { transform: "none" }], W("o2", "dev"), 0.4, OUT);
-  A("#ad-p", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("o2", "to"), 0.45, OUT);
-  A("#ad-h", [{ opacity: 0 }, { opacity: 1 }], W("o2", "to") + 0.38, 0.1, OUT);
-  A("#ad", [{ transform: "none" }, { transform: "translate(10px,14px)", offset: 0.4 }, { transform: "none" }], W("o2", "uses"), 0.4, OUT);
-  pop("#sb", W("o2", "chat") - 0.05, 0.3, 0.3);
-  A("#rows", [{ opacity: 1 }, { opacity: 0 }], o2.end - 0.3, 0.28, IN);
-
-  // ============ o3 "And follow @teachmebro for more." then the loop ============
-  vis("#endc", o3.start, o3.end - 0.42, 0.001, 0.2);
-  pop("#c-tile", o3.start + 0.05, 0.36, 0.4);
-  rise("#c-name", o3.start + 0.15, 0.3, 20);
-  rise("#c-handle", o3.start + 0.22, 0.3, 20);
-  pop("#c-follow", W("o3", "follow") - 0.05, 0.3, 0.6);
-  press("#c-follow", W("o3", "follow") + 0.35);
-  A("#c-h0", [{ backgroundColor: "rgba(255,255,255,0)", color: "#C4B5FD" }, { backgroundColor: "#FFFFFF", color: "#7C3AED" }], W("o3", "@teachmebro"), 0.12, OUT);
-  // the last half second: the hook bubble rises into its frame-0 pose, so the loop restarts on h1
+  // ============ o3 "Follow @teachmebro for more AI content." then the loop ============
+  var CLOSE = o3.end - 0.42;
+  vis("#vend", o3.start, CLOSE, 0.2, 0.18);
+  pop("#e-tile", o3.start + 0.05, 0.36, 0.7);
+  rise("#e-l1", o3.start + 0.12, 0.3, 20);
+  rise("#e-l2", o3.start + 0.2, 0.3, 20);
+  pop("#e-btn", W("o3", "follow") - 0.05, 0.3, 0.7);
+  // the press: a small dip, then the button flips to Following; the soft click lands on the press
+  var FOLLOW = o3.vo_end + 0.2;
+  press("#e-btn", FOLLOW, 0.93);
+  A("#e-btn .f", [{ opacity: 1 }, { opacity: 0 }], FOLLOW + 0.1, 0.12, OUT);
+  A("#e-btn .g", [{ opacity: 0 }, { opacity: 1 }], FOLLOW + 0.1, 0.12, OUT);
+  cue("o3", FOLLOW, "sfx", "click-soft", "the Follow button is pressed and flips to Following");
+  key("o3", FOLLOW + 0.1, 540, 1098, "Follow flips to Following", true);
+  // the finishing touch, silent: the mark settles and one soft ring leaves it
+  A("#e-tile", [{ transform: "none" }, { transform: "scale(1.04)", offset: 0.3 }, { transform: "none" }], FOLLOW + 0.25, 0.5, OUT);
+  N("#e-halo", [{ opacity: 0.55, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.28)" }], FOLLOW + 0.3, 0.75, "cubic-bezier(.2,.7,.3,1)");
+  // the loop: the hook bubble rises into its frame-0 pose, so the reel restarts on h1
   A("#lb", [{ opacity: 0, transform: "translateY(420px) scale(.5)" }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: "translateY(70px) scale(.85)" }],
     o3.end - 0.45, 0.45, OUT);
 
   // ============ components: captions and the progress line ============
-  $("#c-h0").style.padding = "0 14px"; $("#c-h0").style.borderRadius = "10px";
-  WordCaptions.mount(root, TL, { band: { x0: 72, x1: 940, y: 1316 }, skip: ["h1"] });
-  ProgressLine.mount(root, { total: TL.total, canvas: { w: 1080, h: 1920 } });
+  var ICONS = [
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 10 l3 2.5 -3 2.5 M12.5 15.5 h4.5"/></svg>',
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 20 V13 M10 20 V7 M15 20 V11 M20 20 V4"/></svg>',
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5 V12 H7.5"/></svg>',
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 V7 M15 3 V7 M6 7 H18 V11 a6 6 0 0 1 -12 0 Z M12 17 V21"/></svg>',
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 7 V5 a1.5 1.5 0 0 1 1.5-1.5 h3 A1.5 1.5 0 0 1 15 5 V7" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="2.5" y="7" width="19" height="14" rx="3"/></svg>',
+    "diamond"];
+  var HOLD = { "1a": ["One:", "Claude", "Code"], "3a": ["Three:", "Scheduled", "tasks."], "4a": ["Four:", "Connectors"], "5a": ["Five:", "Plugins."] };
+  var SKIP = ["h1", "2a", "6a", "o3"]; // the title, the marker line, the bonus header and the end card carry those words
+  var capOpt = { skip: SKIP, holdOut: HOLD }, lineOpt = {};
+  var MK = ProgressLine.markersFrom(TL, { icons: ICONS });
+  if (VARIANT === "B") { capOpt.highlight = "marker"; lineOpt.markerSize = 18; MK = MK.map(function (m) { return { t: m.t, id: m.id, icon: m.icon === "diamond" ? "diamond" : "" }; }); }
+  if (VARIANT === "C") { capOpt.box = "bar"; lineOpt.thickness = 12; lineOpt.markerSize = 32; }
+  var CAP = WordCaptions.mount(root, TL, capOpt);
+  var PL = ProgressLine.mount(root, Object.assign({ total: TL.total, markers: MK,
+    recap: { at: o3.start + 0.55, y: 1256, size: 72, gap: 24, until: CLOSE, own: "o3" } }, lineOpt));
+  MK.forEach(function (m, i) { cue(m.id, m.t, "marker", "marker " + (i < 5 ? i + 1 : "bonus"), "lights on the progress line"); });
+
+  // ---- what the review tools read
+  CUES.sort(function (x, y) { return x.t - y.t; });
+  window.REEL_CUES = CUES;
+  window.REEL_CAPTIONS = CAP.pages.map(function (p) { return { beat: p.beat === "h3" ? "h3" : p.beat, text: p.text, t0: p.t0, t1: p.t1 }; });
+  window.REEL_BANDS = { igTop: [0, 260], logo: [292, 356], header: [380, 444], visual: [470, 1384], line: [1384, 1416], caption: [1424, 1512], igBottom: [1530, 1920], x0: 72, rail: 940 };
+  window.REEL_VARIANT = VARIANT;
 })();
 </script>
 </body>
