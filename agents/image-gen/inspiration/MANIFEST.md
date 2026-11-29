@@ -86,9 +86,9 @@ Blog dimension is always **1600×900** (16:9) — the Hashnode cover image forma
 These are the base tokens. Each style may override them — check the sample file first.
 
 **LinkedIn is the exception:** every LinkedIn image takes its colour and type from the TeachMeBro look
-(surface `#16122A`, card `#1F1A36`, off-white text `#E0DBEC`, purple accent `#A991FF`; Space Grotesk /
-Inter / JetBrains Mono), whatever style is picked. The style gives layout only; no full purple or bold
-colour fill behind content. Tokens: `.claude/skills/image-gen-agent/SKILL.md` § LinkedIn: the
+(light: a `#F1EDFD` tint or white `#FFFFFF` surface, near-black text `#1B1630`, greys `#5C5675`, the
+logo purple `#2900B5` as accent only; Space Grotesk / Inter / JetBrains Mono), whatever style is
+picked. The style gives layout only; no full purple or bold colour fill behind content. Tokens: `.claude/skills/image-gen-agent/SKILL.md` § LinkedIn: the
 TeachMeBro look.
 
 ```

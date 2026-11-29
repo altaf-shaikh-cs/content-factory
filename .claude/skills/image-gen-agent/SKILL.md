@@ -170,22 +170,20 @@ Produce a complete, valid SVG. Follow the selected style's design DNA for layout
 
 ### LinkedIn: the TeachMeBro look (always)
 For `Channel: linkedin`, colour and type come from the TeachMeBro look on every image, whatever the
-selected style; the style gives layout, hierarchy and devices only. **No full purple or bold colour
-fill behind content; colour lives in accents on the deep surface.** No gradient, no glow, no
-background shapes.
+selected style; the style gives layout, hierarchy and devices only. Light, on two surfaces. **No
+full purple or bold colour fill behind content.** No gradient, no glow, no background shapes.
 ```
-Surface:          #16122A (the whole background, flat)
-Card / tile:      #1F1A36 with a 1px #332C50 edge
-Code panel:       #100D20
-Text:             #E0DBEC (off-white, never #FFFFFF)
-Muted text:       #9D96B9 (labels, captions, byline)
-Accent:           #A991FF (key words, numerals, rules, edges, the @teachmebro handle)
-Highlight tint:   #302950 behind a marked word, purple type on it
-Meaning colours:  teal #6FD3C5 navigation · mint #A9E5B6 a result, the hero number · amber #F0BF6E the term defined, the old value · red #F08080 the problem, the before
+Surface:          #F1EDFD light purple tint for a hook or title image (cover-like); #FFFFFF white for a content image (stats, steps, a comparison). Flat.
+Card / tile:      #F6F3FE on white, #FFFFFF on the tint; 2px edge #E2DBF5 / #DAD2F0
+Text:             #1B1630 near-black
+Grey:             #5C5675 (labels, captions, byline)
+Accent:           #2900B5 logo purple, accent only: one speech bubble or solid shape (white type on it), key words, numbers, rules, progress, the @teachmebro handle
+Highlight tint:   #E9E4FF behind a marked word (#DED6FF on the tint surface), purple type on it
+Meaning colours:  teal #0B6B63 index numbers · green #1D7A3D a result, the hero number (tint #E3F3E6)
 Type:             Space Grotesk 700 headlines and numbers · Inter 400/600 body and labels · JetBrains Mono 500 code, kickers, handle
 ```
 Purple plus at most one meaning colour per image. Every text pair 4.5:1 or better. Hero numbers are
-solid mint or purple, never a gradient. Full values and contrast:
+solid green or purple, never a gradient. Full values and contrast:
 `linkedin-posts/posts/claude-must-learnings-2026-20261127/teachmebro-theme.md`.
 
 ### Design tokens for other channels (use from selected style; fall back to these defaults):
