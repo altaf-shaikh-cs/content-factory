@@ -13,14 +13,13 @@
   The frame (inspiration-r3.md, "The frame layout spec"), one fixed layout on every beat:
     logo     y 292-356  the mark on its white tile + "TeachMeBro", never scales, never moves
     header   y 380-444  the item's header, born at its final size; the running-day clock at its right end
-    visual   y 470-1384 the beat's visual: the only layer that punches in (1.00 -> 1.06 on the key hit)
-    line     y 1384-1416 the progress line (components/progress-line.js), 5 + bonus markers
+    visual   y 470-1400 the beat's visual: the only layer that punches in (1.00 -> 1.06 on the key hit)
+             no progress line (Altaf, storyboard v3 notes): components/progress-line.js is kept, not wired in
     caption  y 1424-1512 the caption box (components/word-captions.js), phrase karaoke
   Nothing sits at y 0-260 or below 1530 (Instagram's UI) or right of x 940 (the rail).
   Every element is owned by its beat (data-own) and is gone one frame after that beat ends (probe.mjs checks).
   window.REEL_CUES lists every key hit and SFX time; storyboard-review.mjs and the audio mix read it.
 -->
-<link rel="stylesheet" href="components/progress-line.css" />
 <style>
   @font-face { font-family: "TFut"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"); }
   @font-face { font-family: "TAvB"; src: local("AvenirNext-Bold"), local("Avenir Next Bold"); }
@@ -470,7 +469,6 @@
 
 <script src="assets/timeline.js"></script>
 <script src="assets/capture-1b.js"></script>
-<script src="components/progress-line.js"></script>
 <script src="components/word-captions.js"></script>
 <script>
 (function () {
@@ -987,30 +985,19 @@
   A("#lb", [{ opacity: 0, transform: "translateY(420px) scale(.5)" }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: "translateY(70px) scale(.85)" }],
     o3.end - 0.45, 0.45, OUT);
 
-  // ============ components: captions and the progress line ============
-  var ICONS = [
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 10 l3 2.5 -3 2.5 M12.5 15.5 h4.5"/></svg>',
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 20 V13 M10 20 V7 M15 20 V11 M20 20 V4"/></svg>',
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5 V12 H7.5"/></svg>',
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 V7 M15 3 V7 M6 7 H18 V11 a6 6 0 0 1 -12 0 Z M12 17 V21"/></svg>',
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 7 V5 a1.5 1.5 0 0 1 1.5-1.5 h3 A1.5 1.5 0 0 1 15 5 V7" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="2.5" y="7" width="19" height="14" rx="3"/></svg>',
-    "diamond"];
+  // ============ components: captions ============
   var HOLD = { "1a": ["One:", "Claude", "Code"], "3a": ["Three:", "Scheduled", "tasks."], "4a": ["Four:", "Connectors"], "5a": ["Five:", "Plugins."] };
   var SKIP = ["h1", "2a", "6a", "o3"]; // the title, the marker line, the bonus header and the end card carry those words
-  var capOpt = { skip: SKIP, holdOut: HOLD }, lineOpt = {};
-  var MK = ProgressLine.markersFrom(TL, { icons: ICONS });
-  if (VARIANT === "B") { capOpt.highlight = "marker"; lineOpt.markerSize = 18; MK = MK.map(function (m) { return { t: m.t, id: m.id, icon: m.icon === "diamond" ? "diamond" : "" }; }); }
-  if (VARIANT === "C") { capOpt.box = "bar"; lineOpt.thickness = 12; lineOpt.markerSize = 32; }
+  var capOpt = { skip: SKIP, holdOut: HOLD };
+  if (VARIANT === "B") { capOpt.highlight = "marker"; }
+  if (VARIANT === "C") { capOpt.box = "bar"; }
   var CAP = WordCaptions.mount(root, TL, capOpt);
-  var PL = ProgressLine.mount(root, Object.assign({ total: TL.total, markers: MK,
-    recap: { at: o3.start + 0.55, y: 1256, size: 72, gap: 24, until: CLOSE, own: "o3" } }, lineOpt));
-  MK.forEach(function (m, i) { cue(m.id, m.t, "marker", "marker " + (i < 5 ? i + 1 : "bonus"), "lights on the progress line"); });
 
   // ---- what the review tools read
   CUES.sort(function (x, y) { return x.t - y.t; });
   window.REEL_CUES = CUES;
   window.REEL_CAPTIONS = CAP.pages.map(function (p) { return { beat: p.beat === "h3" ? "h3" : p.beat, text: p.text, t0: p.t0, t1: p.t1 }; });
-  window.REEL_BANDS = { igTop: [0, 260], logo: [292, 356], header: [380, 444], visual: [470, 1384], line: [1384, 1416], caption: [1424, 1512], igBottom: [1530, 1920], x0: 72, rail: 940 };
+  window.REEL_BANDS = { igTop: [0, 260], logo: [292, 356], header: [380, 444], visual: [470, 1400], caption: [1424, 1512], igBottom: [1530, 1920], x0: 72, rail: 940 };
   window.REEL_VARIANT = VARIANT;
 })();
 </script>

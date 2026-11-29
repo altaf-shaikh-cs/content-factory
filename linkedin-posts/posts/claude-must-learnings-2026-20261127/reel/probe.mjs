@@ -5,7 +5,7 @@
 //   floor    no word under 36 px on the 1080 canvas, transforms included (12 px on a 360 px phone);
 //            a real screen ([data-probe=footage]) is footage and is exempt from the floor, not from the box
 //   bands    each painted element stays inside its own band (data-band on an ancestor): logo 292-356,
-//            header 380-444, visual 470-1384, line 1384-1416, caption 1424-1512 (x 160-920); "transit"
+//            header 380-444, visual 470-1400, caption 1424-1512 (x 160-920); "transit"
 //            is a piece moving between bands and only has to stay in the safe box; an unbanded painted
 //            element is a failure
 //   overlap  no two words overlap (their ink cores, the middle 60 % of each line box)
@@ -21,7 +21,7 @@ const { chromium } = require("playwright-core");
 
 const [html, kind, ...args] = process.argv.slice(2);
 const SAFE = { x0: 72, x1: 940, y0: 292, y1: 1512 };
-const BANDS = { logo: [292, 356], header: [380, 444], visual: [470, 1384], line: [1384, 1416], caption: [1424, 1512] };
+const BANDS = { logo: [292, 356], header: [380, 444], visual: [470, 1400], caption: [1424, 1512] };
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 const errors = [];

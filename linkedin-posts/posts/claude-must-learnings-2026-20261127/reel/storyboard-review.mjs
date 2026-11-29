@@ -10,7 +10,7 @@
 //                       again; served (--serve), every change POSTs it here. Notes also stay in the
 //                       browser's localStorage, so nothing is lost before a save.
 //   exports/timeline-sheet-v3.png  the whole timeline in one picture: beats, VO words, caption pages,
-//                       key hits, SFX and the progress-line markers on a seconds ruler.
+//                       key hits and SFX on a seconds ruler.
 // Everything is read from the composition itself (window.REEL_TIMELINE, REEL_CUES, REEL_CAPTIONS,
 // REEL_BANDS), so a re-voiced or re-timed reel rebuilds its storyboard with no edit here.
 // usage: node storyboard-review.mjs            build the page, the stills and the sheet
@@ -45,7 +45,7 @@ await page.goto("file://" + path.join(DIR, "index.html"));
 await page.evaluate(() => document.fonts.ready);
 const { tl, cues, caps, bands } = await page.evaluate(() => ({ tl: window.REEL_TIMELINE, cues: window.REEL_CUES, caps: window.REEL_CAPTIONS, bands: window.REEL_BANDS }));
 // what v3 puts on screen, beat by beat (the frame: logo y 292-356, header y 380-444, visual y 470-1384,
-// line y 1400, caption box y 1424-1512)
+// caption box y 1424-1512; no progress line)
 const onScreen = {
   h1: "CLAUDE IS / NOT A / CHAT BOX. slams in on the voice; the typing bubble below cracks just before the line ends",
   h3: "the title shrinks; six chips fly out of the bubble, each with a preview of its payoff (P3); BONUS lands in the dashed slot; chip 1 lights on \"ends\" and rises into the 01 header",
@@ -64,7 +64,7 @@ const onScreen = {
   "6c": "the subagent lane ticks its four steps on their verbs; \"reports back\" lands while the top lane never stopped",
   o1: "the payoff dims to 30 %; the Save tile pops over it and the bookmark fills (P5)",
   o2: "Save steps aside; the Send tile pops beside it (P5)",
-  o3: "the follow card: the mark, Follow @teachmebro for more AI content, and a Follow button pressed after the line (a small dip, then Following ✓); the mark settles with one soft ring; the six line markers lift into a recap strip; in the last 0.45 s the hook bubble rises into its frame-0 pose, so the loop restarts",
+  o3: "the follow card: the mark, Follow @teachmebro for more AI content, and a Follow button pressed after the line (a small dip, then Following ✓); the mark settles with one soft ring; in the last 0.45 s the hook bubble rises into its frame-0 pose, so the loop restarts",
 };
 const SKIPWHY = { h1: "none: the title types in on the voice's words", "2a": "none: the marker line carries the words", "6a": "none: the bonus header carries the words", o3: "none: the end card carries the words" };
 
@@ -99,7 +99,7 @@ const bandBoxes = (b) => {
   return box("ig", 0, 0, 1080, b.igTop[1], "Instagram top UI") + box("ig", 0, b.igBottom[0], 1080, 1920, "Instagram bottom UI") +
     box("ig rail", b.rail, b.igTop[1], 1080, b.igBottom[0], "rail") +
     box("zone", b.x0, b.logo[0], b.rail, b.logo[1], "logo") + box("zone", b.x0, b.header[0], b.rail, b.header[1], "header") +
-    box("zone", b.x0, b.visual[0], b.rail, b.visual[1], "visual") + box("zone", b.x0, b.line[0], b.rail, b.line[1], "line") +
+    box("zone", b.x0, b.visual[0], b.rail, b.visual[1], "visual") + (b.line ? box("zone", b.x0, b.line[0], b.rail, b.line[1], "line") : "") +
     box("zone", 160, b.caption[0], 920, b.caption[1], "caption");
 };
 const row = (id, title, img, cells) => `
@@ -290,7 +290,7 @@ const sheet = `<!doctype html><html><head><meta charset="utf-8"><style>
   .pin.mk { top: 266px; } .pin.mk::before { height: 30px; background: #8be3a1; } .pin.mk span { top: 6px; background: #8be3a1; color: #08260f; }
 </style></head><body>
 <h1>Reel ${V} timeline: ${fmt(tl.total)} s, ${tl.beats.length} beats, ${tl.voice}</h1>
-<p>Rows: beats (label beats bright) · caption pages after holdOut · VO words at their start · key hits (white) · SFX (amber) · progress-line markers (green). Read from index.html's REEL_CUES and REEL_CAPTIONS.</p>
+<p>Rows: beats (label beats bright) · caption pages after holdOut · VO words at their start · key hits (white) · SFX (amber). Read from index.html's REEL_CUES and REEL_CAPTIONS.</p>
 ${parts.join("")}
 </body></html>`;
 const sp = await browser.newPage({ viewport: { width: W, height: 400 } });
