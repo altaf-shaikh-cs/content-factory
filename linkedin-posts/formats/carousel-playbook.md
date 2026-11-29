@@ -40,8 +40,8 @@ The cover is there to stop the scroll and to tell the reader the post is a colle
 keeping. It does not explain anything.
 
 **Locked example:** `CLAUDE IS / NOT A / CHAT BOX.` in display caps on three lines, with the
-last words in purple on a tinted speech bubble. Under it: "6 features every developer should learn before 2026
-ends." A full-bleed card band lists the items in 2 columns x 3 rows, numbers in teal Space Grotesk,
+last words in white on the purple speech bubble, all on the tint surface. Under it: "6 features
+every developer should learn before 2026 ends." A white card band lists the items in 2 columns x 3 rows, numbers in teal Space Grotesk,
 01 to 05 then "+1 Background subagents". Top left: a bookmark glyph and "SAVE FOR LATER" in tracked
 caps; top right: "2026 EDITION" on the tint pill. The cover carries the footer and `1 / N`.
 `cover()` is capped at 6 items with the "+1" hard-coded for the 6th; a 7th item means editing it.
@@ -106,27 +106,28 @@ instead of a generic use.
 One system across every carousel, so the account reads as one author. The working copy is the
 theme dicts in the newest deck script. `teachmebro-theme.md` holds the reasons and the contrast.
 
-**The look.** A deep surface, cards one step off it, off-white type, and the logo purple only as
-accents. **No full purple or bold colour fill behind content; colour lives in accents on the deep
-surface.** No gradient, no glow, no grid, no background shapes.
+**The look.** Light, on two surfaces: the cover, section changes and the close on a light purple
+tint, content slides (LEARN, TRY IT, result) on white. Near-black type, greys, and the logo purple
+only as an accent. **No full purple or bold colour fill behind content.** No gradient, no glow, no
+grid, no background shapes.
 
 | Role | `logo` (LinkedIn, default) |
 |---|---|
-| Page | surface `#16122A` |
-| Cards, cover band, BONUS tag | card `#1F1A36`, 1px edge `#332C50` |
-| UI frames, terminal | code panel `#100D20`, 1px edge `#332C50` |
-| Reading type | text `#E0DBEC` (off-white, never `#FFFFFF`) |
-| Quiet type (handle, captions, BEFORE, frame labels) | muted `#9D96B9` |
-| Accent: key words, numerals, section rules, bullets, bars, labels on cards | purple `#A991FF` |
-| Marker, bubble, pill, code chip | purple tint `#302950` (on a card `#382F5A`), purple type |
-| Navigation: band numbers, BONUS | teal `#6FD3C5` |
-| A result: ticks, Active, the charged meter | mint `#A9E5B6` |
-| The term being defined, the old value / the problem, the before | amber `#F0BF6E` / red `#F08080` |
-| Progress current / read / unread | `#E0DBEC` / `#A991FF` / `#332C50` |
+| Page: cover, section change, close | tint `#F1EDFD` |
+| Page: LEARN, TRY IT, result | white `#FFFFFF` |
+| Cards, the cover band | `#F6F3FE` on white, `#FFFFFF` on the tint; 2px edge `#E2DBF5` / `#DAD2F0` |
+| UI frames | white, 2px edge `#E2DBF5`, title bar `#F3F0FB` |
+| Reading type | text `#1B1630` |
+| Quiet type (handle, captions, BEFORE, frame labels) | grey `#5C5675` |
+| Accent: the bubble, key words, numbers, section rules, the "Why you care" bar, bars, labels on cards, buttons | purple `#2900B5` |
+| Key-word marker, tag pill, this slide's half of the split pill | pale tint `#E9E4FF` (on the tint surface `#DED6FF`), purple type |
+| Index numbers: cover band, BONUS | teal `#0B6B63` |
+| A result: ticks, Active, the charged meter, the winning row | green `#1D7A3D`, tint `#E3F3E6` |
+| Progress current / read / unread | `#1B1630` / `#2900B5` / `#E1DBF2` |
 
-Purple plus at most one meaning colour per slide. The `classic` theme (`DECK_THEME=classic`) is the
-Instagram image pack and keeps its own palette and faces. Values, contrast and reasons:
-`teachmebro-theme.md`.
+Purple plus at most one meaning colour per slide. The one solid purple shape on a slide is the
+bubble, with white type. The `classic` theme (`DECK_THEME=classic`) is the Instagram image pack and
+keeps its own palette and faces. Values, contrast and reasons: `teachmebro-theme.md`.
 
 **Type** (Homebrew casks `font-space-grotesk`, `font-inter`, `font-jetbrains-mono`): Space Grotesk 700
 for names, display and numbers, Inter 400 for prose and 600 for leads and labels, JetBrains Mono 500
@@ -141,11 +142,11 @@ all-picture slide (03) puts a keyed headline in that slot.
 **Numbering and progress.** A segmented bar at the top, one segment per slide: the current one in
 text colour, read ones purple, future ones the line colour. Read and current must be different
 colours. The cover stands alone; each LEARN/TRY pair sits closer together (6 px) than groups do
-(18 px). Top right of every feature slide is a LEARN | TRY IT split pill with this slide's half on
-the tint in purple. The tag (FEATURE 01 to 05 on the tint; BONUS on a card in teal) can carry an
-outlined status chip, like "Preview".
+(18 px). Top right of every feature slide is a LEARN | TRY IT split pill with a line edge, this
+slide's half on the pale tint in purple, the other half grey. The tag (FEATURE 01 to 05 on the pale
+tint; BONUS on the green tint in teal) can carry an outlined status chip, like "Preview".
 
-**Footer.** A line-colour rule, "Altaf Shaikh @teachmebro" (handle muted), `n / N` in Space Grotesk
+**Footer.** A line-colour rule, "Altaf Shaikh @teachmebro" (handle grey), `n / N` in Space Grotesk
 44, a swipe arrow. On the close: SAVE IT plus a bookmark replace the arrow, `14 / 14` stays.
 
 **The close** reuses the cover's bubble, so the deck opens and closes on one shape: kicker "THAT'S
@@ -153,8 +154,8 @@ THE LIST" over a purple rule, `SAVE IT. / SHARE IT.` in Space Grotesk, `FOLLOW F
 bubble, three icon rows (Save / Share / Follow @teachmebro), then the logo mark on its white tile
 with clear space, name and handle beside it. Rows invite, never dig ("Share with a dev on your team.").
 
-**UI frames** are redrawn on the code panel, never screenshots; window dots only outlined in muted
-(03), never coloured. No robot or brain glyphs, no third-party logos, sample data labelled.
+**UI frames** are redrawn white with a line edge, never screenshots; window dots only outlined in
+grey (03), never coloured. No robot or brain glyphs, no third-party logos, sample data labelled.
 
 **Phone-size floors** (canvas px ÷ 3 = px on a 360 px phone):
 
@@ -168,7 +169,7 @@ with clear space, name and handle beside it. Rows invite, never dig ("Share with
 | Footnotes | 27 px | 9 px, one line at most |
 | Furniture inside a drawn window (axes, tabs, pills) | 15 to 26 px | a picture, not reading text: anything the reader must read goes in a legend at the floors above |
 
-Contrast is 4.5:1 or better on every text pair (lowest locked: 4.75, purple on its tint on a card). Judge renders on a 360 px sheet.
+Contrast is 4.5:1 or better on every text pair (lowest locked: 4.67, green on its tint). Judge renders on a 360 px sheet.
 
 ## 8. Platform specs
 
@@ -176,7 +177,7 @@ Contrast is 4.5:1 or better on every text pair (lowest locked: 4.75, purple on i
 |---|---|---|
 | Upload | one PDF document (Start a post > Add a document) | separate images, in order |
 | Size | 1080x1350 pages, 4:5 | 1080x1350 PNG, 4:5. The first image sets the ratio for all of them, so tap expand in the picker |
-| Build | `python3 deck.py` → `exports/round-N/` | `DECK_THEME=classic` → `exports/round-N-classic/`, copied as is into `ready/instagram/` |
+| Build | `DECK_OUT=exports/round-N python3 deck.py` | `DECK_THEME=classic DECK_OUT=exports/round-N-classic`, copied as is into `ready/instagram/` |
 | Title | name the PDF with the post title in plain words (`Claude is not a chat box - 6 features to learn before 2026 ends.pdf`) and type the same title when LinkedIn asks for it. It shows on the post | none |
 | Safe zone | the whole page | the profile grid crops a 4:5 post to 3:4, so the cover's critical content stays inside the centre 1012 px (x 34 to 1046) |
 | Alt text | slide 1, in POSTING.md | slide 1 at least, per image under Advanced settings > Accessibility |
@@ -233,10 +234,10 @@ Every line here is something he caught in rounds 1 to 6.
 ## 11. Reusing deck-r6.py
 
 1. Copy `deck-r6.py` from the worked example into the new post folder as `deck.py`. Keep
-   `TEACHMEBRO` and `CLASSIC` unchanged: they are the account's palette.
+   `TEACHMEBRO`, `TEACHMEBRO_TINT` and `CLASSIC` unchanged: they are the account's palette.
 2. Replace the copy: `TITLE`, `SUB`, `SAVE_CUE`, `EDITION`, `COVER_ITEMS`, `ASK`, `CLOSE`, the
-   `FEATURES` list, the SVG titles hard-coded in `cover()` and `close()`, the `OUT` default folder
-   and the PDF name in `main()`.
+   `FEATURES` list, the SVG titles hard-coded in `cover()` and `close()`, and the PDF name in
+   `main()`.
 3. **The `FEATURES` model.** Each item: `slug`, `tag`, `name`, then LEARN fields `line`, `what`,
    `why` and one example form (`uses`, `tiles`, `chips`, or a device `power` / `loadout` /
    `handoff`, which routes LEARN to `learn_device`). The TRY IT side takes one of three:
@@ -254,9 +255,11 @@ Every line here is something he caught in rounds 1 to 6.
    but as shipped it keeps falling through to 36 (12 px on a phone) and only stops when 36 fails,
    so a build can pass below §7's floor. Trimmed, any overflow stops the build: cut copy or split
    the slide.
-7. Run `python3 deck.py` (LinkedIn), then `DECK_THEME=classic python3 deck.py` (Instagram).
-   `DECK_OUT=<dir>` writes trials somewhere else. It needs ImageMagick (`magick`), `rsvg-convert` and
-   the macOS fonts in §7. Text widths are cached in `$TMPDIR/deck-r6-measure.json`.
+7. Run `DECK_OUT=exports/round-N python3 deck.py` (LinkedIn), then
+   `DECK_THEME=classic DECK_OUT=exports/round-N-classic python3 deck.py` (Instagram). `DECK_OUT` is
+   required and a non-empty folder under `exports/` is refused, so a published export is never
+   overwritten. It needs ImageMagick (`magick`), `rsvg-convert` and the fonts in §7. Text widths are
+   cached in `$TMPDIR/deck-r6-measure-<theme>.json`.
 8. Render, look at every PNG on a 360 px sheet, run the §10 checklist, then hand the PNGs to
    design-lead for critique. Only then does Altaf see round 1.
 

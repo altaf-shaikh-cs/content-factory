@@ -1,38 +1,37 @@
-# TeachMeBro theme: the deep surface (LinkedIn images and carousels)
+# TeachMeBro theme: light, two surfaces (LinkedIn images and carousels)
 
-The one TeachMeBro look for LinkedIn post images and carousels. The brand's own home for it is
-`brand/look.md` in the teachmebro repo; this file is how the carousel template applies it. The working
-copy is the `TEACHMEBRO` dict and `TEACHMEBRO_FONTS` in [deck-r6.py](./deck-r6.py); copy from there,
-not from this table, if the two ever disagree.
+The one TeachMeBro look for LinkedIn post images and carousels. The working copy is the
+`TEACHMEBRO` and `TEACHMEBRO_TINT` dicts and `TEACHMEBRO_FONTS` in [deck-r6.py](./deck-r6.py); copy
+from there, not from this table, if the two ever disagree.
 
-**No full purple or bold colour fill behind content; colour lives in accents on the deep surface.**
-The logo purple appears as words, a numeral, a rule or an edge. No gradients, no background shapes,
-no glow, no grid.
+**No full purple or bold colour fill behind content.** The page is white or a light purple tint; the
+logo purple is an accent: the bubble, key words on a pale tint, numbers, rules, progress. No
+gradient, no glow, no grid.
+
+## Surfaces
+
+| Slide | Surface | Cards and frames on it |
+|---|---|---|
+| Cover, section change, close | tint `#F1EDFD` | white `#FFFFFF`, edge `#DAD2F0` |
+| Content: LEARN, TRY IT, result | white `#FFFFFF` | card `#F6F3FE`, edge `#E2DBF5`; frames white with the same edge, title bar `#F3F0FB` |
 
 ## The palette
 
 | Role | Hex | Used for |
 |---|---|---|
-| Surface | `#16122A` | the page |
-| Card | `#1F1A36` | cards, the cover's index band, the BONUS tag, panels, slots and chips inside frames |
-| Line | `#332C50` | the 1px edge on every card and frame, dividers, the footer rule, unread progress |
-| Code panel | `#100D20` | UI frames and the terminal pane |
-| Text | `#E0DBEC` | all reading type, the current progress segment; off-white, never `#FFFFFF` |
-| Muted | `#9D96B9` | the handle, captions, labels, payoff text and dots inside frames |
-| Purple | `#A991FF` | the logo purple lifted to read on the surface: key words, numerals, section rules, bullets, read progress, chart bars, labels and icons on cards, strokes of drawn devices |
-| Purple tint | `#302950` on the surface, `#382F5A` on a card | 18% of the purple behind the key-word marker, the speech bubble, the pill and an inline code chip |
-| Teal | `#6FD3C5` | navigation only: the cover's band numbers, the BONUS tag |
-| Mint | `#A9E5B6` | a result: ticks, "Active", the charged meter, the highlighted chart bar, the diff's added line (as an 18% tint `#2C343B`) |
-| Amber | `#F0BF6E` | the term being defined, the old value, a fallback |
-| Red | `#F08080` | the problem, the before, a warning |
+| Text | `#1B1630` | all reading type, the current progress segment, the footer number |
+| Grey | `#5C5675` | the handle, captions, labels, BEFORE, the off half of the LEARN / TRY IT pill |
+| Purple | `#2900B5` | the logo purple, as accent: the speech bubble (white type on it), key words, use numbers, section rules, the "Why you care" bar, read progress, chart bars, labels and icons on cards, send and active-tab buttons |
+| Pale tint | `#E9E4FF` on white, `#DED6FF` on the tint | behind the key-word marker, the tag pill and this slide's half of the LEARN / TRY IT pill, purple type on it |
+| Line | `#E1DBF2` on white, `#D6CEEE` on the tint | the footer rule, unread progress |
+| Teal | `#0B6B63` | index numbers: the cover's band, the BONUS tag |
+| Green | `#1D7A3D`, tint `#E3F3E6` | a result: ticks, Active, the charged meter, the highlighted morning row, the diff's added line |
 
-Purple plus at most one meaning colour per slide; a before/after or a category grid may use more. A
-tint behind a strip or highlight is 10 to 22% of its colour over the surface.
+Purple plus at most one meaning colour per slide.
 
-Contrast (WCAG): text on surface 13.4, on card 12.3, on code 14.1 · muted 6.5 / 6.0 / 6.8 · purple
-7.1 / 6.5 / 7.4 · purple on its tint 5.25 (surface) and 4.75 (card) · text on the surface tint 9.95 ·
-teal on card 9.4 · mint 12.6 / 11.6 / 13.2 · dark `#1F1A36` icon on purple 6.5. The line `#332C50`
-is 1.4 on the surface: an edge, never text.
+Contrast (WCAG): text on white 17.4, on the tint 15.2, on a card 15.9 · grey 6.9 / 6.0 / 6.3 ·
+purple on white 11.9, on its pale tint 9.7 (white surface) and 8.6 (tint surface) · white on purple
+11.9 · teal on white 6.4, on the tint 5.5 · green on white 5.4, on its tint 4.7.
 
 ## Type
 
@@ -56,9 +55,9 @@ white tile with clear space, the name and handle beside it. Never recoloured, ti
 
 ## Rules that come with it
 
-- The page is always the surface. Emphasis comes from the purple and its tint, never from a fill
-  behind the content.
-- Cards and frames sit one step off the surface and carry a 1px line edge, so they read without a
-  bright panel.
-- UI frames are drawn on the code panel, so a frame reads as an app window inside the page.
+- Content slides are white; the cover, section changes and the close are the tint.
+- Cards and frames sit one step off the surface with a 2px edge, never a dark panel.
+- Emphasis is the purple and its pale tint. The one solid purple shape on a slide is the bubble.
 - Every reading pair is 4.5:1 or better.
+- The template needs `DECK_OUT` and refuses a non-empty folder under `exports/`, so a published
+  export is never overwritten.
