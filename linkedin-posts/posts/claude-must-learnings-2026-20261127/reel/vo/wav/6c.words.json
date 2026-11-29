@@ -1,0 +1,86 @@
+[
+  {
+    "text": "It",
+    "start": 0.12,
+    "end": 0.22,
+    "id": "w0"
+  },
+  {
+    "text": "reads",
+    "start": 0.24,
+    "end": 0.79,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.79,
+    "end": 1.13,
+    "id": "w2"
+  },
+  {
+    "text": "CI",
+    "start": 1.13,
+    "end": 1.35,
+    "id": "w3"
+  },
+  {
+    "text": "log,",
+    "start": 1.35,
+    "end": 1.69,
+    "id": "w4"
+  },
+  {
+    "text": "finds",
+    "start": 2.1,
+    "end": 2.37,
+    "id": "w5"
+  },
+  {
+    "text": "what",
+    "start": 2.37,
+    "end": 2.63,
+    "id": "w6"
+  },
+  {
+    "text": "broke,",
+    "start": 2.73,
+    "end": 3.16,
+    "id": "w7"
+  },
+  {
+    "text": "reruns",
+    "start": 3.39,
+    "end": 3.86,
+    "id": "w8"
+  },
+  {
+    "text": "the",
+    "start": 3.86,
+    "end": 4.1,
+    "id": "w9"
+  },
+  {
+    "text": "tests,",
+    "start": 4.14,
+    "end": 4.66,
+    "id": "w10"
+  },
+  {
+    "text": "and",
+    "start": 4.66,
+    "end": 4.76,
+    "id": "w11"
+  },
+  {
+    "text": "reports",
+    "start": 4.76,
+    "end": 5.34,
+    "id": "w12"
+  },
+  {
+    "text": "back.",
+    "start": 5.34,
+    "end": 5.68,
+    "id": "w13"
+  }
+]

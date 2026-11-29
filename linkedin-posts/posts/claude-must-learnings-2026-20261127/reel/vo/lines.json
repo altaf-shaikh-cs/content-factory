@@ -1,0 +1,90 @@
+{
+ "voice": "am_michael",
+ "speed": 0.9,
+ "lines": [
+  {
+   "id": "h1",
+   "spoken": "Claude is not a chat box."
+  },
+  {
+   "id": "h3",
+   "spoken": "Here are five features, plus one bonus, to learn before 2026 ends."
+  },
+  {
+   "id": "1a",
+   "spoken": "One: Claude Code puts your editor, terminal and browser in one window.",
+   "label": true
+  },
+  {
+   "id": "1b",
+   "spoken": "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again."
+  },
+  {
+   "id": "2a",
+   "spoken": "Two: Artifacts. Ask for a thing, not an answer.",
+   "label": true
+  },
+  {
+   "id": "2b",
+   "spoken": "Paste a CSV of your CI builds, ask for a dashboard, and get one you can use and share."
+  },
+  {
+   "id": "3a",
+   "spoken": "Three: Scheduled tasks. A prompt plus a trigger, running in the cloud.",
+   "label": true
+  },
+  {
+   "id": "3b",
+   "spoken": "Schedule a PR review every morning at 9, and it's waiting at standup, even with the laptop closed."
+  },
+  {
+   "id": "4a",
+   "spoken": "Four: Connectors plug Claude into the tools you already use.",
+   "label": true
+  },
+  {
+   "id": "4b",
+   "spoken": "It reads the ticket, makes the change, opens the PR, and moves the ticket to review."
+  },
+  {
+   "id": "5a",
+   "spoken": "Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set.",
+   "label": true
+  },
+  {
+   "id": "5b",
+   "spoken": "One install, and your whole team runs the same setup."
+  },
+  {
+   "id": "6a",
+   "spoken": "And the bonus: background subagents.",
+   "label": true
+  },
+  {
+   "id": "6b",
+   "spoken": "Something breaks mid-feature? Hand it off to a subagent, and keep building."
+  },
+  {
+   "id": "6c",
+   "spoken": "It reads the CI log, finds what broke, reruns the tests, and reports back."
+  },
+  {
+   "id": "o1",
+   "spoken": "Save this for your next Claude session.",
+   "label": true
+  },
+  {
+   "id": "o2",
+   "spoken": "Send it to a dev who still uses Claude like a chat box."
+  },
+  {
+   "id": "o3",
+   "spoken": "And follow teach me bro for more.",
+   "caption": "And follow @teachmebro for more.",
+   "merge": {
+    "@teachmebro": 3
+   },
+   "tail": 1.6
+  }
+ ]
+}

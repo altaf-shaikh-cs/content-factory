@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Save",
+    "start": 0.1,
+    "end": 0.27,
+    "id": "w0"
+  },
+  {
+    "text": "this",
+    "start": 0.27,
+    "end": 0.54,
+    "id": "w1"
+  },
+  {
+    "text": "for",
+    "start": 0.54,
+    "end": 0.66,
+    "id": "w2"
+  },
+  {
+    "text": "your",
+    "start": 0.76,
+    "end": 1.01,
+    "id": "w3"
+  },
+  {
+    "text": "next",
+    "start": 1.01,
+    "end": 1.28,
+    "id": "w4"
+  },
+  {
+    "text": "Claude",
+    "start": 1.28,
+    "end": 1.67,
+    "id": "w5"
+  },
+  {
+    "text": "session.",
+    "start": 1.68,
+    "end": 2.26,
+    "id": "w6"
+  }
+]

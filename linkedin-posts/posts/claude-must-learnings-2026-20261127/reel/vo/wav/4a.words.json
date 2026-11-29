@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Four,",
+    "start": 0.16,
+    "end": 0.41,
+    "id": "w0"
+  },
+  {
+    "text": "connectors",
+    "start": 0.67,
+    "end": 1.22,
+    "id": "w1"
+  },
+  {
+    "text": "plug",
+    "start": 1.31,
+    "end": 1.65,
+    "id": "w2"
+  },
+  {
+    "text": "CLOD",
+    "start": 1.65,
+    "end": 2,
+    "id": "w3"
+  },
+  {
+    "text": "into",
+    "start": 2,
+    "end": 2.25,
+    "id": "w4"
+  },
+  {
+    "text": "the",
+    "start": 2.32,
+    "end": 2.46,
+    "id": "w5"
+  },
+  {
+    "text": "tools",
+    "start": 2.46,
+    "end": 2.78,
+    "id": "w6"
+  },
+  {
+    "text": "you",
+    "start": 2.84,
+    "end": 3.07,
+    "id": "w7"
+  },
+  {
+    "text": "already",
+    "start": 3.07,
+    "end": 3.69,
+    "id": "w8"
+  },
+  {
+    "text": "use.",
+    "start": 3.7,
+    "end": 4.07,
+    "id": "w9"
+  }
+]

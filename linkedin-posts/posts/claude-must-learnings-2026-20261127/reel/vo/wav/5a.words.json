@@ -1,0 +1,92 @@
+[
+  {
+    "text": "Five",
+    "start": 0.15,
+    "end": 0.49,
+    "id": "w0"
+  },
+  {
+    "text": "plugins.",
+    "start": 0.63,
+    "end": 1.68,
+    "id": "w1"
+  },
+  {
+    "text": "A",
+    "start": 1.7,
+    "end": 1.73,
+    "id": "w2"
+  },
+  {
+    "text": "connector",
+    "start": 1.73,
+    "end": 2.26,
+    "id": "w3"
+  },
+  {
+    "text": "gives",
+    "start": 2.26,
+    "end": 2.54,
+    "id": "w4"
+  },
+  {
+    "text": "Claude",
+    "start": 2.61,
+    "end": 2.92,
+    "id": "w5"
+  },
+  {
+    "text": "a",
+    "start": 2.92,
+    "end": 3.04,
+    "id": "w6"
+  },
+  {
+    "text": "tool.",
+    "start": 3.04,
+    "end": 3.68,
+    "id": "w7"
+  },
+  {
+    "text": "A",
+    "start": 3.74,
+    "end": 3.76,
+    "id": "w8"
+  },
+  {
+    "text": "plugin",
+    "start": 3.82,
+    "end": 4.06,
+    "id": "w9"
+  },
+  {
+    "text": "gives",
+    "start": 4.06,
+    "end": 4.32,
+    "id": "w10"
+  },
+  {
+    "text": "it",
+    "start": 4.32,
+    "end": 4.48,
+    "id": "w11"
+  },
+  {
+    "text": "a",
+    "start": 4.48,
+    "end": 4.56,
+    "id": "w12"
+  },
+  {
+    "text": "skill",
+    "start": 4.56,
+    "end": 4.95,
+    "id": "w13"
+  },
+  {
+    "text": "set.",
+    "start": 4.95,
+    "end": 5.28,
+    "id": "w14"
+  }
+]

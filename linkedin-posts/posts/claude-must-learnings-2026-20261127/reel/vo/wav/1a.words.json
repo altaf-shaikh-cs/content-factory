@@ -1,0 +1,74 @@
+[
+  {
+    "text": "One",
+    "start": 0.1,
+    "end": 0.28,
+    "id": "w0"
+  },
+  {
+    "text": "Claude",
+    "start": 0.28,
+    "end": 0.84,
+    "id": "w1"
+  },
+  {
+    "text": "code",
+    "start": 0.84,
+    "end": 1.21,
+    "id": "w2"
+  },
+  {
+    "text": "puts",
+    "start": 1.21,
+    "end": 1.58,
+    "id": "w3"
+  },
+  {
+    "text": "your",
+    "start": 1.58,
+    "end": 1.95,
+    "id": "w4"
+  },
+  {
+    "text": "editor,",
+    "start": 1.95,
+    "end": 2.58,
+    "id": "w5"
+  },
+  {
+    "text": "terminal,",
+    "start": 2.63,
+    "end": 3.26,
+    "id": "w6"
+  },
+  {
+    "text": "and",
+    "start": 3.27,
+    "end": 3.44,
+    "id": "w7"
+  },
+  {
+    "text": "browser",
+    "start": 3.44,
+    "end": 3.83,
+    "id": "w8"
+  },
+  {
+    "text": "in",
+    "start": 3.85,
+    "end": 4.03,
+    "id": "w9"
+  },
+  {
+    "text": "one",
+    "start": 4.03,
+    "end": 4.32,
+    "id": "w10"
+  },
+  {
+    "text": "window.",
+    "start": 4.32,
+    "end": 4.8,
+    "id": "w11"
+  }
+]

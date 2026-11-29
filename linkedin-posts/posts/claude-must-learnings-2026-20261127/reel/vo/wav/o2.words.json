@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Send",
+    "start": 0.09,
+    "end": 0.36,
+    "id": "w0"
+  },
+  {
+    "text": "it",
+    "start": 0.36,
+    "end": 0.54,
+    "id": "w1"
+  },
+  {
+    "text": "to",
+    "start": 0.54,
+    "end": 0.7,
+    "id": "w2"
+  },
+  {
+    "text": "a",
+    "start": 0.75,
+    "end": 0.81,
+    "id": "w3"
+  },
+  {
+    "text": "dev",
+    "start": 0.81,
+    "end": 1.01,
+    "id": "w4"
+  },
+  {
+    "text": "who",
+    "start": 1.01,
+    "end": 1.39,
+    "id": "w5"
+  },
+  {
+    "text": "still",
+    "start": 1.39,
+    "end": 1.8,
+    "id": "w6"
+  },
+  {
+    "text": "uses",
+    "start": 1.8,
+    "end": 2.16,
+    "id": "w7"
+  },
+  {
+    "text": "Claude",
+    "start": 2.16,
+    "end": 2.67,
+    "id": "w8"
+  },
+  {
+    "text": "like",
+    "start": 2.71,
+    "end": 3.11,
+    "id": "w9"
+  },
+  {
+    "text": "a",
+    "start": 3.11,
+    "end": 3.21,
+    "id": "w10"
+  },
+  {
+    "text": "chat",
+    "start": 3.21,
+    "end": 3.59,
+    "id": "w11"
+  },
+  {
+    "text": "box.",
+    "start": 3.59,
+    "end": 3.98,
+    "id": "w12"
+  }
+]
