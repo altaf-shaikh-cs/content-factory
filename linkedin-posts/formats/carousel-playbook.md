@@ -251,6 +251,72 @@ Every line here is something he caught in rounds 1 to 6.
 8. Render, look at every PNG on a 360 px sheet, run the §10 checklist, then hand the PNGs to
    design-lead for critique. Only then does Altaf see round 1.
 
+## 12. Reels: the carousel as a voiced Reel
+
+When Instagram gets a Reel instead of the images, the carousel is the script's skeleton and the
+payoff devices are the visuals. Worked example: `posts/claude-must-learnings-2026-20261127/reel/`
+(v1 silent and too fast, v2 voice-led; Altaf, 2026-11-29).
+
+**Pacing rule.** One spoken sentence is one visual beat. The screen changes only when a new sentence
+starts and holds until it ends, plus a breath (0.45 s, or 0.7 s before a new item). Every key hit lands
+on its word (a panel snaps on "window", the clock reaches 09:00 on "9"). A label beat opens on a ghost
+of its coming visual at 25-30 %, never on bare field. v1 gave each payoff about 2.5 s and lost viewers.
+
+**Voiceover.** Write `reel/vo-script.md` in Altaf's voice: hook done in 2 s, items counted the way the
+carousel counts them ("five features, plus one bonus", never "6" over a 5 + 1 list), 140-160 words a
+minute. Voice it with Kokoro-82M (open weights, local) through `hyperframes tts`: `uv venv .venv-media
+--python 3.12` then `uv pip install --python .venv-media/bin/python kokoro-onnx soundfile numpy` at the
+factory root. Lines go in `vo/lines.json`; `python3 vo/build-vo.py` voices each beat, gets whisper word
+timings (`hyperframes transcribe`), aligns them to the script's own words and writes `vo/timeline.json`.
+Default voice `am_michael` at speed 0.9. Altaf's own recording replaces any beat's wav; the timeline
+follows. No paid or keyed TTS; that is an account Altaf makes himself.
+
+**Captions.** `components/word-captions.js`: 2-4 words a page, at most 24 characters, broken at
+phrases; Avenir Next Bold 64 px white, the spoken word on the white marker in the page purple. A
+reserved band (y 1316-1404) that no scene enters, so a caption never covers a key element. The words
+are `timeline.json`'s, verbatim. Spoken and shown can differ only in how a name is written (`teach me
+bro` / `@teachmebro`).
+
+**Music and SFX.** A bed 20 dB under the voice while anyone speaks, 11 dB under at the hook, 7 dB under
+after the last line, 0.3 s ramps, gaps under 1.2 s kept ducked. SFX about 16 dB under the voice: a soft
+whoosh into each item, a pop on each outro icon, a sparkle on the logo. Two-pass loudnorm to -14 LUFS,
+-1 dBTP (`audio/mix.py`). Music is either the factory's own synth (`synth_audio.py bgm`) or a track
+with a clean licence; every layer goes in `reel/audio-credits.md` with its source URL and licence.
+
+**Progress line (default on every Reel).** `components/progress-line.js` + `.css`,
+`ProgressLine.mount(root, { total, canvas: { w, h } })`.
+
+| | |
+|---|---|
+| Position | left gutter, vertical, centred on x 40, y 300 to 1460 (1080x1920): uncovered by Instagram's UI at full height, inside the 4:5 feed crop. Never at the top, never near the bottom scrubber |
+| Thickness | 8 px (2.7 px on a 360 px phone) |
+| Colours | fill `#FFFFFF` on a `#6527D6` track (CSS variables `--pl-fill`, `--pl-track`, `--pl-head`) |
+| Easing | linear, 0 to 100 % over the whole Reel, filling top to bottom |
+| Head | a 22 px white dot on the leading end; no glow (the palette has none) |
+| Z-order | 60, above scenes and captions (40); it never overlaps them |
+
+**Outro (Instagram).** Three lines, each with its own beat, in this order:
+1. **Save** with a reason: "Save this for your next Claude session." A bookmark tile, and an arrow
+   that bends toward the right-hand button column.
+2. **Send** with a reason that echoes the hook: "Send it to a dev who still uses Claude like a chat
+   box." A paper-plane tile and the same arrow; Save dims.
+3. **Follow** on the logo end card (the mark on its white tile, the name, the handle): "And follow
+   @teachmebro for more."
+Point at the right-hand column in general; Instagram moves its buttons, so never draw them. No
+"comment KEYWORD" unless a DM automation exists. In the last 0.45 s the opening frame returns, so the
+loop restarts on the hook.
+
+**Specs.** 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, `+faststart`; words inside x 72-940,
+y 260-1480; the cover is a separate still with every word inside y 300-1620 (the 3:4 grid crop).
+`bash reel/render.sh` rebuilds it end to end (HyperFrames on its WAAPI clock, `probe.mjs` checks the
+safe box and the 36 px floor).
+
+**Running it off this Mac.** The faces are macOS system fonts (Futura Condensed ExtraBold, Avenir
+Next, Menlo) and Apple's licence does not allow vendoring them, so a cloud run swaps them silently.
+Render on a Mac, or replace them with open faces first (for example League Gothic or Oswald for the
+display face, Inter for the body, JetBrains Mono for code) and re-run the probe. The other tools are
+npm and PyPI installs: the hyperframes CLI (npx), `.venv-media` above, ffmpeg.
+
 **Sources:** the worked example's `refine-loop.md` and `inspiration/` (27 carousels, local only);
 `linkedin-posts/CLAUDE.md` § Carousels; Photofy (2026-09-10) and WaveGen (2026-10-09) carousel
 articles, used for structures only, their engagement figures unchecked and unused.
