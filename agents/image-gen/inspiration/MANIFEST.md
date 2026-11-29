@@ -27,6 +27,12 @@ Accepted file formats: SVG, PNG, JPG, PDF, screenshot — any format works as a 
 | Minimal Sketch | `minimal-sketch/` | 3 jpegs | Concise insight, opinion, less-is-more messaging, abstract concept | white bg, watercolor or sketch illustration, purple accent, clean |
 | Diagram Explainer | `diagram-explainer/` | 3 jpegs | Comparisons, architecture breakdowns, concept taxonomies, technical deep dives | light bg, structured diagram, circular or grid layout, educational |
 
+### Carousel references (multi-slide decks, not a style to copy)
+
+| Set | Where | Files | Use |
+|-----|-------|-------|-----|
+| Dev and AI carousels | `../../../linkedin-posts/posts/claude-must-learnings-2026-20261127/inspiration/` | 27 PNGs from 11 carousels: covers, inner slides, closes. Local only (`*.png` is gitignored), so cloud runs do not have them | Structure and pacing only: condensed display type as the cover image, one UI diagram per inner slide, a close that asks for the save. Never copy a creator's branding or layout. The TeachMeBro system and the lessons drawn from this board are in [`linkedin-posts/formats/carousel-playbook.md`](../../../linkedin-posts/formats/carousel-playbook.md), which governs every carousel |
+
 ---
 
 ## Selection Logic (for the agent)
