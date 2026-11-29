@@ -106,15 +106,17 @@ instead of a generic use.
 One system across every carousel, so the account reads as one author. The working copy is the
 theme dicts in the newest deck script. `teachmebro-theme.md` holds the reasons and the contrast.
 
-**The look.** Light, on two surfaces: the cover, section changes and the close on a light purple
-tint, content slides (LEARN, TRY IT, result) on white. Near-black type, greys, and the logo purple
+**The look.** Light, on two surfaces. **The surface rule:** the cover, every section opener (each
+item's LEARN slide, the bonus included) and the close sit on a light purple tint; every slide inside
+a section (TRY IT, a result) sits on white. The template applies it by role (`tint_surface`), so the
+feed alternates from slide 2 and no three slides in a row share a colour. Near-black type, greys, and the logo purple
 only as an accent. **No full purple or bold colour fill behind content.** No gradient, no glow, no
 grid, no background shapes.
 
 | Role | `logo` (LinkedIn, default) |
 |---|---|
-| Page: cover, section change, close | tint `#F1EDFD` |
-| Page: LEARN, TRY IT, result | white `#FFFFFF` |
+| Page: cover, section opener (LEARN), close | tint `#F1EDFD` |
+| Page: TRY IT, result | white `#FFFFFF` |
 | Cards, the cover band | `#F6F3FE` on white, `#FFFFFF` on the tint; 2px edge `#E2DBF5` / `#DAD2F0` |
 | UI frames | white, 2px edge `#E2DBF5`, title bar `#F3F0FB` |
 | Reading type | text `#1B1630` |
@@ -122,11 +124,12 @@ grid, no background shapes.
 | Accent: the bubble, key words, numbers, section rules, the "Why you care" bar, bars, labels on cards, buttons | purple `#2900B5` |
 | Key-word marker, tag pill, this slide's half of the split pill | pale tint `#E9E4FF` (on the tint surface `#DED6FF`), purple type |
 | Index numbers: cover band, BONUS | teal `#0B6B63` |
-| A result: ticks, Active, the charged meter, the winning row | green `#1D7A3D`, tint `#E3F3E6` |
+| A result: ticks, Active, the winning row | green `#1D7A3D`, tint `#E3F3E6`; meter cells `#CDEBD3` with a 2px green edge |
 | Progress current / read / unread | `#1B1630` / `#2900B5` / `#E1DBF2` |
 
-Purple plus at most one meaning colour per slide. The one solid purple shape on a slide is the
-bubble, with white type. The `classic` theme (`DECK_THEME=classic`) is the Instagram image pack and
+Purple plus at most one meaning colour per slide. Meters, progress cells and chips use a meaning
+colour's tint with a 2px edge; chips are white with the line edge, hand-off arrows purple, done ticks
+green. The speech bubble, white type on purple, is the only solid fill. The `classic` theme (`DECK_THEME=classic`) is the Instagram image pack and
 keeps its own palette and faces. Values, contrast and reasons: `teachmebro-theme.md`.
 
 **Type** (Homebrew casks `font-space-grotesk`, `font-inter`, `font-jetbrains-mono`): Space Grotesk 700
@@ -144,14 +147,15 @@ text colour, read ones purple, future ones the line colour. Read and current mus
 colours. The cover stands alone; each LEARN/TRY pair sits closer together (6 px) than groups do
 (18 px). Top right of every feature slide is a LEARN | TRY IT split pill with a line edge, this
 slide's half on the pale tint in purple, the other half grey. The tag (FEATURE 01 to 05 on the pale
-tint; BONUS on the green tint in teal) can carry an outlined status chip, like "Preview".
+tint; BONUS white with a line edge, in teal) can carry an outlined status chip, like "Preview".
 
 **Footer.** A line-colour rule, "Altaf Shaikh @teachmebro" (handle grey), `n / N` in Space Grotesk
 44, a swipe arrow. On the close: SAVE IT plus a bookmark replace the arrow, `14 / 14` stays.
 
 **The close** reuses the cover's bubble, so the deck opens and closes on one shape: kicker "THAT'S
-THE LIST" over a purple rule, `SAVE IT. / SHARE IT.` in Space Grotesk, `FOLLOW FOR MORE.` in the
-bubble, three icon rows (Save / Share / Follow @teachmebro), then the logo mark on its white tile
+THE LIST" in purple over a purple rule, `SAVE IT. / SHARE IT.` in Space Grotesk, `FOLLOW FOR MORE.`
+in the bubble, three rows with bare 40px purple icons (Save / Share / Follow @teachmebro), the footer
+bookmark as a purple outline, then the logo mark on its white tile
 with clear space, name and handle beside it. Rows invite, never dig ("Share with a dev on your team.").
 
 **UI frames** are redrawn white with a line edge, never screenshots; window dots only outlined in

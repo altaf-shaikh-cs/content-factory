@@ -10,10 +10,15 @@ gradient, no glow, no grid.
 
 ## Surfaces
 
+**The surface rule.** The cover, every section opener (each item's LEARN slide, the bonus included)
+and the close sit on the tint; every slide inside a section (TRY IT, a result) sits on white. The
+template applies it by role (`tint_surface`), so a carousel alternates tint and white from slide 2
+on its own and no three slides in a row share a colour.
+
 | Slide | Surface | Cards and frames on it |
 |---|---|---|
-| Cover, section change, close | tint `#F1EDFD` | white `#FFFFFF`, edge `#DAD2F0` |
-| Content: LEARN, TRY IT, result | white `#FFFFFF` | card `#F6F3FE`, edge `#E2DBF5`; frames white with the same edge, title bar `#F3F0FB` |
+| Cover, section opener (LEARN), close | tint `#F1EDFD` | white `#FFFFFF`, edge `#DAD2F0`; marker and pill `#DED6FF`, progress track `#D6CEEE` |
+| Inside a section: TRY IT, result | white `#FFFFFF` | card `#F6F3FE`, edge `#E2DBF5`; frames white with the same edge, title bar `#F3F0FB` |
 
 ## The palette
 
@@ -24,8 +29,8 @@ gradient, no glow, no grid.
 | Purple | `#2900B5` | the logo purple, as accent: the speech bubble (white type on it), key words, use numbers, section rules, the "Why you care" bar, read progress, chart bars, labels and icons on cards, send and active-tab buttons |
 | Pale tint | `#E9E4FF` on white, `#DED6FF` on the tint | behind the key-word marker, the tag pill and this slide's half of the LEARN / TRY IT pill, purple type on it |
 | Line | `#E1DBF2` on white, `#D6CEEE` on the tint | the footer rule, unread progress |
-| Teal | `#0B6B63` | index numbers: the cover's band, the BONUS tag |
-| Green | `#1D7A3D`, tint `#E3F3E6` | a result: ticks, Active, the charged meter, the highlighted morning row, the diff's added line |
+| Teal | `#0B6B63` | index numbers: the cover's band, the BONUS tag (white fill, line edge) |
+| Green | `#1D7A3D`, tint `#E3F3E6` | a result: ticks, Active, the highlighted morning row, the diff's added line; meter cells `#CDEBD3` with a 2px `#1D7A3D` edge |
 
 Purple plus at most one meaning colour per slide.
 
@@ -55,9 +60,13 @@ white tile with clear space, the name and handle beside it. Never recoloured, ti
 
 ## Rules that come with it
 
-- Content slides are white; the cover, section changes and the close are the tint.
-- Cards and frames sit one step off the surface with a 2px edge, never a dark panel.
-- Emphasis is the purple and its pale tint. The one solid purple shape on a slide is the bubble.
+- The surface rule above: openers on the tint, slides inside a section on white.
+- Cards, frames and chips sit one step off the surface with a 2px edge, never a dark panel. Chips on
+  a slide are white with the line edge; a hand-off arrow is purple and its done tick green.
+- Meters, progress cells and chips use a meaning colour's tint with a 2px edge; the speech bubble is
+  the only solid fill.
+- The close's kicker is purple, its row icons stand bare (40px, 3px purple stroke, no disc), and the
+  footer bookmark is a 3px purple outline.
 - Every reading pair is 4.5:1 or better.
 - The template needs `DECK_OUT` and refuses a non-empty folder under `exports/`, so a published
   export is never overwritten.
