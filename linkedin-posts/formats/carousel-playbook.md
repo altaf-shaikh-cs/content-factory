@@ -255,12 +255,39 @@ Every line here is something he caught in rounds 1 to 6.
 
 When Instagram gets a Reel instead of the images, the carousel is the script's skeleton and the
 payoff devices are the visuals. Worked example: `posts/claude-must-learnings-2026-20261127/reel/`
-(v1 silent and too fast, v2 voice-led; Altaf, 2026-11-29).
+(v1 silent and too fast, v2 voice-led, v3 on one fixed frame; Altaf, 2026-11-29).
 
 **Pacing rule.** One spoken sentence is one visual beat. The screen changes only when a new sentence
-starts and holds until it ends, plus a breath (0.45 s, or 0.7 s before a new item). Every key hit lands
-on its word (a panel snaps on "window", the clock reaches 09:00 on "9"). A label beat opens on a ghost
-of its coming visual at 25-30 %, never on bare field. v1 gave each payoff about 2.5 s and lost viewers.
+starts and holds until it ends, plus a breath (0.45 s, or 0.6 s before a new item). Every key hit lands
+on its word (a panel snaps on "window", the clock reaches 09:00 on "9"). An item's header is born at its
+final size with the visual already in place; no big label that then docks. v1 gave each payoff about
+2.5 s and lost viewers. The length is the voice's: cut words, not holds.
+
+**The frame (1080x1920, every beat).** Nothing that matters at y 0-260 (Instagram's top UI), below
+y 1530 (its bottom UI) or past x 940 (the right-rail buttons).
+
+| Band | y | Holds |
+|---|---|---|
+| Logo | 292-356, from x 72 | the mark on its 64 px white tile plus "TeachMeBro" in set type, on every beat; never scales |
+| Header | 380-444 | the item number and name, born in place |
+| Visual | 470-1384, x 98-914 | the beat's scene; inset 26 px so the punch-in still lands inside x 72-940 |
+| Progress line | 1400, x 72-924 | below |
+| Captions | 1424-1512 | below |
+
+**One text layer per b-beat.** Header plus captions is the most a b-beat stacks; an ask chip over a
+visual that already says it is cut. A word shown as a title or label is not captioned again
+(`holdOut` in `word-captions.js`); a beat whose whole line is on screen has no caption.
+
+**Draw what HTML motion draws well.** Chips, meters, clocks, counters and lanes. Detailed app UI
+becomes chips, or the one real capture: a Claude Code session run and captured locally
+(`tmux capture-pane -e`, user settings skipped so no plugin or path enters the frame), framed by a
+camera on the lines the verbs name. Never a redrawn screen. One running example can carry the back
+half (v3: a 09:00 clock moves through one workday), so the items read as a story, not a list.
+
+**Punch-in.** On a beat's key word the scene layer alone scales 1.00 to 1.06 over 6 frames
+(ease-out-cubic) and releases over its last 6. The logo, header, line and captions never scale.
+
+**Exits.** Every element belongs to one beat (`data-own`) and is gone one frame after that beat ends.
 
 **Voiceover.** Write `reel/vo-script.md` in Altaf's voice: hook done in 2 s, items counted the way the
 carousel counts them ("five features, plus one bonus", never "6" over a 5 + 1 list), 140-160 words a
@@ -271,45 +298,51 @@ timings (`hyperframes transcribe`), aligns them to the script's own words and wr
 Default voice `am_michael` at speed 0.9. Altaf's own recording replaces any beat's wav; the timeline
 follows. No paid or keyed TTS; that is an account Altaf makes himself.
 
-**Captions.** `components/word-captions.js`: 2-4 words a page, at most 24 characters, broken at
-phrases; Avenir Next Bold 64 px white, the spoken word on the white marker in the page purple. A
-reserved band (y 1316-1404) that no scene enters, so a caption never covers a key element. The words
-are `timeline.json`'s, verbatim. Spoken and shown can differ only in how a name is written (`teach me
+**Captions.** `components/word-captions.js`, placed like Altaf's reference (IG DasapdCt6-A): one line
+of 3-5 words, at most 24 characters, broken at phrases, in a `#2E1065` box that hugs the phrase,
+centred on x 540, y 1424-1512, 8 px radius, no stroke. Avenir Next Demi Bold 56 px (53 px at 24
+characters). Phrase karaoke: spoken words white, coming words `#A27CF3` (4.87:1 on the box). No box
+between phrases. The words are `timeline.json`'s, verbatim. Spoken and shown can differ only in how a name is written (`teach me
 bro` / `@teachmebro`).
 
 **Music and SFX.** A bed 20 dB under the voice while anyone speaks, 11 dB under at the hook, 7 dB under
 after the last line, 0.3 s ramps, gaps under 1.2 s kept ducked. SFX about 16 dB under the voice: a soft
-whoosh into each item, a pop on each outro icon, a sparkle on the logo. Two-pass loudnorm to -14 LUFS,
+whoosh as each item's header is born, a key press on each ask's send arrow, a quiet pop on Save and
+Send, one soft click on the Follow press. Nothing on the progress markers, the clock or the recap. Two-pass loudnorm to -14 LUFS,
 -1 dBTP (`audio/mix.py`). Music is either the factory's own synth (`synth_audio.py bgm`) or a track
 with a clean licence; every layer goes in `reel/audio-credits.md` with its source URL and licence.
 
-**Progress line (default on every Reel).** `components/progress-line.js` + `.css`,
-`ProgressLine.mount(root, { total, canvas: { w, h } })`.
+**Progress line (default on every Reel).** `components/progress-line.js` + `.css`, horizontal.
 
 | | |
 |---|---|
-| Position | left gutter, vertical, centred on x 40, y 300 to 1460 (1080x1920): uncovered by Instagram's UI at full height, inside the 4:5 feed crop. Never at the top, never near the bottom scrubber |
-| Thickness | 8 px (2.7 px on a 360 px phone) |
-| Colours | fill `#FFFFFF` on a `#6527D6` track (CSS variables `--pl-fill`, `--pl-track`, `--pl-head`) |
-| Easing | linear, 0 to 100 % over the whole Reel, filling top to bottom |
-| Head | a 22 px white dot on the leading end; no glow (the palette has none) |
-| Z-order | 60, above scenes and captions (40); it never overlaps them |
+| Position | y 1400 (8 px bar, 1396-1404), x 72-924: under the visual, above the captions, clear of the rail, inside the 4:5 and 3:4 crops. Never at the top (the logo is there) |
+| Fill | linear, left to right, 0 to 100 % over the whole Reel; a 22 px white head dot |
+| Colours | `#FFFFFF` on a `#6527D6` track (`--pl-fill`, `--pl-track`, `--pl-head`) |
+| Markers | a 32 px icon at each item's label beat (5 items, then a diamond for the bonus), lit as the head passes |
+| Recap | the same icon strip lifts off the line onto the end card |
 
-**Outro (Instagram).** Three lines, each with its own beat, in this order:
-1. **Save** with a reason: "Save this for your next Claude session." A bookmark tile, and an arrow
-   that bends toward the right-hand button column.
-2. **Send** with a reason that echoes the hook: "Send it to a dev who still uses Claude like a chat
-   box." A paper-plane tile and the same arrow; Save dims.
-3. **Follow** on the logo end card (the mark on its white tile, the name, the handle): "And follow
-   @teachmebro for more."
-Point at the right-hand column in general; Instagram moves its buttons, so never draw them. No
-"comment KEYWORD" unless a DM automation exists. In the last 0.45 s the opening frame returns, so the
-loop restarts on the hook.
+**Outro (Instagram).** No new scene for the asks: Save and Send play over the last payoff, dimmed.
+1. **Save** with a reason: "Save this for your next Claude session."
+2. **Send** naming a habit, not a type of person: "Send it to the friend who still pastes stack traces
+   into chat."
+3. **Follow**, spoken once, on the final card: the logo and "Follow @teachmebro for more AI content".
+   A Follow button is pressed (a small dip), flips to "Following ✓" with a soft click; one quiet
+   finishing touch (v3: the logo settles with a soft glow).
+No arrows, pointers or drawn Instagram buttons. No credit line ("Made with ...") anywhere: the Reel,
+the cover or the caption. No "comment KEYWORD" unless a DM automation exists. The Reel then loops back
+to the hook.
 
-**Specs.** 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, `+faststart`; words inside x 72-940,
-y 260-1480; the cover is a separate still with every word inside y 300-1620 (the 3:4 grid crop).
-`bash reel/render.sh` rebuilds it end to end (HyperFrames on its WAAPI clock, `probe.mjs` checks the
-safe box and the 36 px floor).
+**Review before the render.** Pilot one beat in 2-3 caption and line variants (`pilot.sh`, one sheet),
+pick one, then `node reel/storyboard-review.mjs`: a still per beat at its key hit from the real
+composition, the bands drawn over, a cue table (VO, caption, SFX, time) and Approve / Reject / Notes
+saving `review-v3.json`, plus a timeline sheet. Altaf approves it; the full Reel renders once after.
+Every render appends version, length, render seconds and date to `renders/render-log.tsv`.
+
+**Specs.** 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, `+faststart`; words inside the frame
+bands above; the cover is a separate still with every word inside y 300-1620 (the 3:4 grid crop).
+`bash reel/render.sh` rebuilds it end to end (HyperFrames on its WAAPI clock, `probe.mjs --beats` checks the
+bands, overlaps, the 36 px floor and every exit, and stops the render on a failure).
 
 **Running it off this Mac.** The faces are macOS system fonts (Futura Condensed ExtraBold, Avenir
 Next, Menlo) and Apple's licence does not allow vendoring them, so a cloud run swaps them silently.
