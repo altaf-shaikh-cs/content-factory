@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<title>Claude is not a chat box - reel cover v1</title>
+<title>Claude is not a chat box - reel cover v2</title>
 <!-- The Reel cover: a still for the profile grid. Every word sits inside x 72-1008, y 300-1620, so the
-     3:4 grid crop (y 240-1680) loses nothing. Same palette, fonts and bubble as index.html. -->
+     3:4 grid crop (y 240-1680) loses nothing. Same palette, fonts and bubble as index.html.
+     v2: the subline is h2 compressed ("5 features + 1 bonus"), and the sixth item is tagged BONUS, never 6 or +1. -->
 <style>
   @font-face { font-family: "TFut"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"); }
   @font-face { font-family: "TAvB"; src: local("AvenirNext-Bold"), local("Avenir Next Bold"); }
@@ -20,10 +21,11 @@
   }
   .abs { position: absolute; }
   .ht { position: absolute; left: 72px; font-family: "TFut"; font-size: 184px; line-height: 166px; text-transform: uppercase; white-space: nowrap; }
-  #sub { left: 72px; top: 1176px; width: 936px; font-family: "TAvD"; font-size: 52px; line-height: 62px; text-wrap: balance; }
-  #band { left: 72px; top: 1344px; width: 936px; height: 264px; border-radius: 24px; background: #2E1065; }
+  #sub { left: 72px; top: 1150px; width: 936px; font-family: "TAvD"; font-size: 52px; line-height: 62px; text-wrap: balance; }
+  #band { left: 72px; top: 1292px; width: 936px; height: 316px; border-radius: 24px; background: #2E1065; }
   .it { position: absolute; font-family: "TAvD"; font-size: 38px; line-height: 48px; white-space: nowrap; }
   .it b { font-family: "TAvB"; font-weight: normal; color: #C4B5FD; display: inline-block; width: 62px; }
+  .it i { font-style: normal; display: inline-block; margin-right: 16px; padding: 0 12px; border-radius: 10px; background: #fff; color: #7C3AED; font-family: "TFut"; font-size: 38px; letter-spacing: 0.04em; line-height: 46px; }
 </style>
 </head>
 <body>
@@ -32,7 +34,7 @@
   <div class="ht" style="top:504px">not a</div>
   <div class="ht" style="top:668px">chat box.</div>
 
-  <div class="abs" style="left:320px;top:884px;width:440px;height:260px">
+  <div class="abs" style="left:320px;top:872px;width:440px;height:260px">
     <svg aria-hidden="true" class="abs" style="left:0;top:0;transform:translate(-14px,6px) rotate(-5deg);transform-origin:30% 80%" width="440" height="260" viewBox="0 0 440 260">
       <clipPath id="clipL"><polygon points="0,0 222,0 204,52 236,96 198,140 226,176 210,214 210,260 0,260" /></clipPath>
       <g clip-path="url(#clipL)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" /><path d="M70 200 L70 258 L150 200 Z" fill="#fff" />
@@ -45,15 +47,15 @@
     </svg>
   </div>
 
-  <div id="sub" class="abs">6 features to learn before 2026 ends</div>
+  <div id="sub" class="abs"><span style="white-space:nowrap">5 features + 1 bonus</span> <span style="white-space:nowrap">to learn before 2026 ends</span></div>
 
   <div id="band" class="abs">
-    <div class="it" style="left:34px;top:34px"><b>01</b>Claude Code</div>
-    <div class="it" style="left:34px;top:108px"><b>02</b>Artifacts</div>
-    <div class="it" style="left:34px;top:182px"><b>03</b>Scheduled tasks</div>
-    <div class="it" style="left:432px;top:34px"><b>04</b>Connectors</div>
-    <div class="it" style="left:432px;top:108px"><b>05</b>Plugins</div>
-    <div class="it" style="left:432px;top:182px"><b>+1</b>Background subagents</div>
+    <div class="it" style="left:34px;top:28px"><b>01</b>Claude Code</div>
+    <div class="it" style="left:34px;top:96px"><b>02</b>Artifacts</div>
+    <div class="it" style="left:34px;top:164px"><b>03</b>Scheduled tasks</div>
+    <div class="it" style="left:432px;top:28px"><b>04</b>Connectors</div>
+    <div class="it" style="left:432px;top:96px"><b>05</b>Plugins</div>
+    <div class="it" style="left:34px;top:240px"><i>BONUS</i>Background subagents</div>
   </div>
 </div>
 </body>
