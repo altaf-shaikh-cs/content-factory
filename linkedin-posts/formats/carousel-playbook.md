@@ -288,6 +288,13 @@ half (v3: a 09:00 clock moves through one workday), so the items read as a story
 
 **Exits.** Every element belongs to one beat (`data-own`) and is gone one frame after that beat ends.
 
+**Coverage first.** A Reel made from an existing carousel starts with a slide-by-slide coverage table
+(`reel/coverage-<v>.md`): every detail each slide carries (use, example, chip, icon, payoff line, LEARN
+point, TRY IT payoff) and the beat that carries it. Every detail goes into the Reel, on screen, and
+voiced where it carries meaning, unless a written reason on its row says why not. Add or extend beats
+rather than drop a detail; the Reel stays under Instagram's 3-minute limit by showing lists on screen
+and voicing only their point. v3's first storyboard covered 32 of 112 details fully, and Altaf rejected it.
+
 **Voiceover.** Write `reel/vo-script.md` in Altaf's voice: hook done in 2 s, items counted the way the
 carousel counts them ("five features, plus one bonus", never "6" over a 5 + 1 list), 140-160 words a
 minute. Voice it with Kokoro-82M (open weights, local) through `hyperframes tts`: `uv venv .venv-media
