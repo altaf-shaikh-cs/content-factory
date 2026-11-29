@@ -44,49 +44,65 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 await page.goto("file://" + path.join(DIR, "index.html"));
 await page.evaluate(() => document.fonts.ready);
 const { tl, cues, caps, bands } = await page.evaluate(() => ({ tl: window.REEL_TIMELINE, cues: window.REEL_CUES, caps: window.REEL_CAPTIONS, bands: window.REEL_BANDS }));
-// what v3 puts on screen, beat by beat (the frame: logo y 292-356, header y 380-444, visual y 470-1384,
-// caption box y 1424-1512; no progress line)
+// what v3 puts on screen, beat by beat, after the coverage rebuild (reel/coverage-v3.md: every carousel detail
+// in its named beat). The frame: logo y 292-356, header y 380-444, visual y 470-1400, caption box y 1424-1512;
+// no progress line. A beat that changes state has a "still" cue and shows a second still.
 const onScreen = {
   h1: "CLAUDE IS / NOT A / CHAT BOX. slams in on the voice; the typing bubble below cracks just before the line ends",
-  h3: "the title shrinks; six chips fly out of the bubble, each with a preview of its payoff (P3); BONUS lands in the dashed slot; chip 1 lights on \"ends\" and rises into the 01 header",
-  "1a": "header 01 CLAUDE CODE; editor, terminal and browser fly in on their nouns and snap into one window on \"one window\"",
+  h3: "the title shrinks; six chips fly out of the bubble, each with a preview of its payoff (P3); BONUS lands in the dashed slot. Beside the title, the cover's details: 5 features + 1 bonus / to learn before / 2026 ends, the 2026 EDITION kicker on \"2026\", and a save for later cue. Chip 1 lights on \"ends\" and rises into the 01 header",
+  "1a": "header 01 CLAUDE CODE; an Editor window is replaced on \"replaced\" by a Claude Code window, and on \"day\" the day's four jobs move into it: Learn a new repo. / Fix a failing test. / Plan first. / Ship it.",
+  "1w": "your repo: four files and an agent tag; reads, edits, runs, checks light on their words while the agent moves to the file it works on",
+  "1u": "three use cards on their verbs: Learn a new repo. / Ask how a request flows.; Plan first. / Shift+Tab: a plan, no edits. with the Shift + Tab keys pressed; Ship it. / Ask it to commit, then \"create a pr\" (lights on \"PR\")",
   "1b": "the real Claude Code screen (capture/claude-code-1b.ansi, not redrawn): the ask types in, the Enter key is pressed with a working pulse (P7), then a camera frames the run, the cart.js diff, and # pass 2 / # fail 0 on their verbs",
+  "1s": "One window. My whole dev day. over one window with the Code tab. State A (first still): Start 1 desktop app, 2 Code tab, 3 open your repo folder, 4 type what you want, lit on the voice, and the past sessions in the sidebar (Fix signup test, Add rate limiter, Review open PRs, Draft release notes, Migrate config to YAML). State B: the eight panes side by side with their payoffs (Terminal, Browser, Diff lit on their words; Context, Model, Background tasks, Connectors, Past sessions after), then Arrange the panes side by side. One window gives you all of it.",
   "2a": "header 02 ARTIFACTS; the line on two white markers; a thing (a dashboard card) lights, the answer (a wall of text) is struck through",
-  "2b": "the CSV types in with a sample data tag, the ask is typed and sent (P7), then ask and CSV fold away and the dashboard builds itself; Share lights on \"share\"",
+  "2w": "a chat panel and the window Claude builds beside it; Something you can use, keep and share.; seven tiles, icon plus label: Diagram, Dashboard, Regex tester (on their words), JSON diff, Cron previewer, Page mock, then App that calls Claude",
+  "2b": "State A (first still): the full ask pasted whole (Here's a CSV of 90 days of CI builds: date, branch, minutes, status. Make it a dashboard: build time trend, pass rate, slowest branches, filter by branch.), the CSV rows with a sample data tag, the send press (P7). State B: the artifact window: Artifact tag, Share, CI builds, last 90 days, Branch: all, Last 90 days, KPIs Builds / Pass rate / Median, Build minutes by week, Slowest branches, sample data; the filter lights on \"filter\", Share on \"share\"",
+  "2g": "the artifact card: Private (lock) on \"private\", Share lights on \"Share\", calls Claude on \"calls\"; three viewers each fill their own plan meter; each viewer's own plan; the Gotcha line (the carousel's words) under it",
   "3a": "header 03 SCHEDULED TASKS · Preview; a prompt card gets a trigger and lifts into a cloud",
-  "3b": "the /schedule ask is sent (P7); ONE MORNING: the clock rolls 08:00 to 09:00 on \"9\" and the cloud card runs; review waiting at standup; laptop closed. The clock lands in the header (P1, the running day starts)",
-  "4a": "header 04 CONNECTORS with the clock at 09:00; six tool chips snap into Claude, one per word",
-  "4b": "the clock rolls to 11:30; the four-step chain lights on its verbs, each tagged with its tool",
+  "3w": "Three triggers: Schedule, API, GitHub fire on their words, each wiring into the prompt; the laptop closes on \"laptop\", closed on \"closed\", runs in the cloud; Recurring work runs with the laptop closed.",
+  "3u": "four use cards with their triggers, on their verbs: Review PRs on a clock. / Every day at 9.; Triage new issues. / On each new issue.; Draft release notes. / On each release.; Run it from your pipeline. / One HTTP POST.",
+  "3b": "the /schedule daily PR review at 9am ask is typed and sent (P7); Or click: claude.ai/code/routines > New task; ONE MORNING · every day: 08:00 laptop closed, the clock rolls to 09:00 on \"9\" and PR review runs, 09:30 on \"standup\" the laptop opens and the review is waiting. The clock lands in the header (P1, the running day starts)",
+  "4a": "header 04 CONNECTORS; original art only: seven sockets around Claude light one per word; Claude lights on \"whole stack\" (no gauntlet, no stones)",
+  "4w": "seven tools with their payoffs (GitHub PRs and commits, Jira creates, updates, moves tickets, Sentry reads the error, Slack reads the thread, Google Drive pulls the spec, Gmail finds the email, Descript edits the video); a power meter fills cell by cell to FULL STACK; No re-explaining context. / It keeps your tools in step.",
+  "4b": "the clock rolls to 11:30; Fix the login-timeout ticket. is typed and sent (P7); the four-step chain lights on its verbs, each tagged with its tool (Moves the ticket to In Review · Jira last); the slim line Before: paste the ticket, open the PR, update Jira by hand. / After: one ask. (After lights on the send); the footnote Connect them once under Customize > Connectors. Set write tools to Needs approval.",
   "5a": "header 05 PLUGINS; one tool chip drops into Claude, then the kit lands and its five parts tick on \"skill set\"",
-  "5b": "the clock rolls to 14:00; the kit is installed and copies onto three team seats",
-  "6a": "the Subagents tile lifts out of the kit and becomes the BONUS header (P2); the two lanes wait at 30 % and light on \"subagents\"",
-  "6b": "the clock rolls to 16:30; you keep building in the top lane; CI went red drops in and slides into the subagent lane on \"hand it off\"",
-  "6c": "the subagent lane ticks its four steps on their verbs; \"reports back\" lands while the top lane never stopped",
-  o1: "the payoff dims to 30 %; the Save tile pops over it and the bookmark fills (P5)",
+  "5w": "the kit holds five abilities with their payoffs, each landing on its name: Commands one word, whole workflow; Skills know-how on demand; Subagents specialists on call; Hooks runs every time; MCP servers tools come wired; all five tick on \"packed\"",
+  "5b": "the kit is installed and copies onto three team seats; the seats ring on \"setup\"",
+  "5t": "the clock rolls to 14:00; pr-review-toolkit, from the official marketplace. A kit of review agents, one install. (installed tick); the ask Review my changes before I open the PR. is typed and sent (P7); What Claude now does: the five checks tick on the voice, Hands you one list of issues to fix last; the slim Before / After line (After lights on \"list\"); Only install plugins you trust.",
+  "6a": "the Subagents tile lifts out of where 5t's toolkit sat and becomes the BONUS header (P2); the two lanes wait at 30 % and light on \"subagents\"",
+  "6w": "Something breaks mid-feature. / Hand it off, keep building. on white markers; seven interruption chips drop into the subagent lane, each with a hand-off arrow (Token expired, CI went red, Flaky test on their words; Review comment, Dependency alert, Doc lookup, On-call log check after); the lane lights on \"Hand it off\"; A background subagent takes the side task in its own context.; You keep your train of thought. It reports back when done.",
+  "6b": "the clock rolls to 16:30; you keep building the checkout feature in the top lane; CI went red: auth token expired. drops in; the ask Use a subagent to handle this in the background. I'm staying on the feature. is typed and sent (P7); the CI card slides into the subagent lane",
+  "6c": "the ask folds away; the subagent lane rises with its task and ticks reads the CI log, finds the expired token, renews it, reruns the tests, Reports back: done. on their verbs; Before: stop, fix, lose the thread. / After: keep building. (After lights on \"reports\")",
+  o1: "the payoff dims to 30 %; THAT'S THE LIST lands on \"That's\"; the Save tile pops over it and the bookmark fills (P5)",
   o2: "Save steps aside; the Send tile pops beside it (P5)",
   o3: "the follow card: the mark, Follow @teachmebro for more AI content, and a Follow button pressed after the line (a small dip, then Following ✓); the mark settles with one soft ring; in the last 0.45 s the hook bubble rises into its frame-0 pose, so the loop restarts",
 };
 const SKIPWHY = { h1: "none: the title types in on the voice's words", "2a": "none: the marker line carries the words", "6a": "none: the bonus header carries the words", o3: "none: the end card carries the words" };
+const HOLDWHY = { o1: "That's the list. is held out: the THAT'S THE LIST kicker carries it" };
 
 // 2. one still per beat at its key hit (+0.25 s, the punch settled), through HyperFrames' own seek
 const beats = tl.beats.map((b) => {
   const k = cues.find((c) => c.beat === b.id && c.kind === "key");
   const hit = k ? k.t : (b.vo_start + b.vo_end) / 2;
   const at = Math.round((k && k.still != null ? k.still : hit + 0.25) * 30) / 30;
-  return { ...b, hit, at, keyWhat: k ? k.what : "", sfx: cues.filter((c) => c.beat === b.id && c.kind === "sfx"),
+  const extra = cues.filter((c) => c.beat === b.id && c.kind === "still").map((c) => ({ at: Math.round(c.t * 30) / 30, what: c.what }));
+  return { ...b, hit, at, extra, keyWhat: k ? k.what : "", sfx: cues.filter((c) => c.beat === b.id && c.kind === "sfx"),
            marker: cues.find((c) => c.beat === b.id && c.kind === "marker"), caps: caps.filter((c) => c.beat === b.id) };
 });
 fs.rmSync(SHOTS, { recursive: true, force: true });
 if (!HF) throw new Error("the cached hyperframes CLI is missing: npx --yes hyperframes@0.8.128 once, then re-run");
-execFileSync(HF, ["snapshot", DIR, "--at", beats.map((b) => b.at.toFixed(3)).join(","), "--no-end", "--describe", "false", "-o", SHOTS], { env, stdio: ["ignore", "ignore", "inherit"] });
+const shots = beats.flatMap((b) => b.extra.map((e) => e.at).concat([b.at]));
+execFileSync(HF, ["snapshot", DIR, "--at", shots.map((t) => t.toFixed(3)).join(","), "--no-end", "--describe", "false", "-o", SHOTS], { env, stdio: ["ignore", "ignore", "inherit"] });
 const frames = fs.readdirSync(SHOTS).filter((f) => /^frame-\d+-at-.*\.png$/.test(f)).sort();
-if (frames.length !== beats.length) throw new Error(`snapshot wrote ${frames.length} frames for ${beats.length} beats`);
+if (frames.length !== shots.length) throw new Error(`snapshot wrote ${frames.length} frames for ${shots.length} stills`);
 const jpg = (png) => {
   const j = png.replace(/\.png$/, ".jpg");
   execFileSync("magick", [png, "-resize", "540x", "-quality", "80", j]);
   return "data:image/jpeg;base64," + fs.readFileSync(j).toString("base64");
 };
-beats.forEach((b, i) => { b.img = jpg(path.join(SHOTS, frames[i])); });
+let fi = 0;
+beats.forEach((b) => { b.imgs = b.extra.map((e) => ({ src: jpg(path.join(SHOTS, frames[fi++])), at: e.at, what: e.what })); b.imgs.push({ src: jpg(path.join(SHOTS, frames[fi++])), at: b.at, what: "key hit" }); });
 const coverPng = path.join(SHOTS, "cover.png");
 execFileSync("node", [path.join(DIR, "probe.mjs"), path.join(DIR, "cover.html"), "cover", "0"], { env: { ...env, SHOT: coverPng }, stdio: ["ignore", "ignore", "inherit"] });
 const coverImg = jpg(coverPng);
@@ -102,9 +118,9 @@ const bandBoxes = (b) => {
     box("zone", b.x0, b.visual[0], b.rail, b.visual[1], "visual") + (b.line ? box("zone", b.x0, b.line[0], b.rail, b.line[1], "line") : "") +
     box("zone", 160, b.caption[0], 920, b.caption[1], "caption");
 };
-const row = (id, title, img, cells) => `
+const row = (id, title, imgs, cells) => `
 <section class="beat" data-id="${id}">
-  <div class="still"><img src="${img}" alt="${esc(title)} still" width="360" height="640" />${bandBoxes(bands)}</div>
+  <div class="stills">${imgs.map((im) => `<figure><div class="still"><img src="${im.src}" alt="${esc(title)} still at ${fmt(im.at)} s" width="360" height="640" />${bandBoxes(bands)}</div>${imgs.length > 1 ? `<figcaption>${fmt(im.at)} s · ${esc(im.what)}</figcaption>` : ""}</figure>`).join("")}</div>
   <div class="info">
     <h2>${esc(title)}</h2>
     <table>${cells.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
@@ -115,12 +131,12 @@ const row = (id, title, img, cells) => `
     <textarea placeholder="Notes for this beat"></textarea>
   </div>
 </section>`;
-const rows = [row("cover", "Cover (exports/cover-v3.png, the 3:4 grid and the Reels tab)", coverImg, [
-  ["what", "logo at the top, the hook, the cracked bubble, the six chips with a preview of each payoff (P3), BONUS never 6"],
+const rows = [row("cover", "Cover (exports/cover-v3.png, the 3:4 grid and the Reels tab)", [{ src: coverImg, at: 0, what: "cover" }], [
+  ["what", "logo at the top with the 2026 EDITION kicker beside it, the hook, the cracked bubble, 5 features + 1 bonus to learn before 2026 ends, the six chips with a preview of each payoff (P3), BONUS never 6"],
   ["safe box", "every word inside x 72-940, y 292-1512: inside the 3:4 grid crop and clear of the Reels overlay"],
-])].concat(beats.map((b) => row(b.id, `${b.id === "h3" ? "h2" : b.id}  ·  ${fmt(b.start)} to ${fmt(b.end)} s  ·  still at ${fmt(b.at)} s`, b.img, [
+])].concat(beats.map((b) => row(b.id, `${b.id === "h3" ? "h2" : b.id}  ·  ${fmt(b.start)} to ${fmt(b.end)} s  ·  ${b.imgs.length > 1 ? b.imgs.length + " stills" : "still at " + fmt(b.at) + " s"}`, b.imgs, [
   ["VO", esc(b.text)],
-  ["caption", b.caps.length ? b.caps.map((c) => `<span class="cap">${esc(c.text)}</span> <i>${fmt(c.t0)}-${fmt(c.t1)}</i>`).join("<br>") : `<i>${esc(SKIPWHY[b.id] || "none")}</i>`],
+  ["caption", (b.caps.length ? b.caps.map((c) => `<span class="cap">${esc(c.text)}</span> <i>${fmt(c.t0)}-${fmt(c.t1)}</i>`).join("<br>") : `<i>${esc(SKIPWHY[b.id] || "none")}</i>`) + (HOLDWHY[b.id] ? `<br><i>${esc(HOLDWHY[b.id])}</i>` : "")],
   ["on screen", esc(onScreen[b.id] || "")],
   ["key hit", `${fmt(b.hit)} s · ${esc(b.keyWhat)}`],
   ["SFX", b.sfx.length ? b.sfx.map((c) => `<b>${esc(c.name)}</b> at ${fmt(c.t)} s, ${esc(c.what)}`).join("<br>") : "<i>none</i>"],
@@ -143,10 +159,11 @@ const html = `<!doctype html>
   button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
   #status { color: var(--mute); }
   main { padding: 18px 24px 80px; display: grid; gap: 18px; }
-  .beat { display: grid; grid-template-columns: 360px 1fr; gap: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .beat { display: grid; grid-template-columns: auto 1fr; gap: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .beat.approved { border-color: var(--ok); } .beat.rejected { border-color: var(--no); }
   .still { position: relative; width: 360px; height: 640px; border-radius: 8px; overflow: hidden; }
   .still img { display: block; }
+  .stills { display: flex; gap: 12px; align-items: flex-start; } figure { margin: 0; } figcaption { color: var(--mute); font-size: 13px; padding-top: 6px; max-width: 360px; }
   .bd { position: absolute; pointer-events: none; }
   .bd span { position: absolute; right: 3px; top: 1px; font-size: 10px; line-height: 12px; padding: 0 3px; border-radius: 3px; background: rgba(0,0,0,.55); color: #fff; white-space: nowrap; }
   .bd.ig { background: repeating-linear-gradient(45deg, rgba(255,80,80,.22) 0 6px, rgba(255,80,80,.08) 6px 12px); }
