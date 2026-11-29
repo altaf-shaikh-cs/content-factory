@@ -61,14 +61,17 @@ TEACHMEBRO = dict(
     bg="#FFFFFF", grid=None, ink="#1B1630", soft="#5C5675",
     accent="#2900B5", on_accent="#FFFFFF", key="#2900B5", key_bg="#E9E4FF",
     now="#1B1630", past="#2900B5", track="#E1DBF2", rule="#E1DBF2", bullet="#2900B5",
-    pill_bg="#E9E4FF", pill_text="#2900B5", bonus_bg="#E3F3E6", bonus_text="#0B6B63",
+    pill_bg="#E9E4FF", pill_text="#2900B5", bonus_bg="#FFFFFF", bonus_text="#0B6B63",
     band="#F1EDFD", band_text="#1B1630", band_num="#0B6B63", band_inset=False,
     f_bg="#FFFFFF", f_stroke="#E2DBF5", f_hair="#E2DBF5", f_raise="#F3F0FB",
     f_text="#1B1630", f_mute="#5C5675", f_dot="#5C5675", f_accent="#2900B5", f_on_accent="#FFFFFF",
     card="#F6F3FE", card_ink="#1B1630", card_mute="#5C5675", card_head="#2900B5", card_chip="#E9E4FF",
     card_line="#E2DBF5", line_hi="#2900B5", logo_tile="#FFFFFF", bar="#2900B5", bar_hi="#1D7A3D",
-    ok="#1D7A3D", term="#FFFFFF", diff_add="#E3F3E6", charge="#1D7A3D",
-    card_fill="#E9E4FF", card_rule="#D6CEEE", card_hi="#E3F3E6", btn="#2900B5", on_btn="#FFFFFF", split_line="#E2DBF5", split_off="#5C5675", use_num="#2900B5")
+    ok="#1D7A3D", term="#FFFFFF", diff_add="#E3F3E6", charge="#CDEBD3",
+    card_fill="#E9E4FF", card_rule="#D6CEEE", card_hi="#E3F3E6", btn="#2900B5", on_btn="#FFFFFF", split_line="#E2DBF5", split_off="#5C5675", use_num="#2900B5",
+    chip_bg="#FFFFFF", chip_line="#DAD2F0", chip_sw=2, handoff_arrow="#2900B5", lane_tick="#1D7A3D",
+    charge_edge="#1D7A3D", close_kicker="#2900B5", bare_row_icons=True, save_mark="#2900B5",
+    save_outline=True)
 # The tint surface for the cover and the close: the same roles, re-stepped for #F1EDFD.
 TEACHMEBRO_TINT = dict(
     bg="#F1EDFD", card="#FFFFFF", card_line="#DAD2F0", f_bg="#FFFFFF", f_stroke="#DAD2F0",
@@ -104,7 +107,10 @@ CLASSIC = dict(
     ok="#FFFFFF", term="#1E0846", diff_add="#6527D6", charge="#A27CF3",
     card_head="#7C3AED", card_chip="#EDE7FF", card_line=None, line_hi="#FFFFFF", logo_tile="#FFFFFF",
     band_inset=False, card_fill="#EDE7FF", card_rule="#EDE7FF", card_hi="#EDE7FF",
-    btn="#FFFFFF", on_btn="#2E1065", split_line="#FFFFFF", split_off="#FFFFFF", use_num="#EDE7FF")
+    btn="#FFFFFF", on_btn="#2E1065", split_line="#FFFFFF", split_off="#FFFFFF", use_num="#EDE7FF",
+    chip_bg="none", chip_line="#FFFFFF", chip_sw=3, handoff_arrow="#FFFFFF", lane_tick="#FFFFFF",
+    charge_edge=None, close_kicker="#FFFFFF", bare_row_icons=False, save_mark="#FFFFFF",
+    save_outline=False)
 
 # DECK_THEME=logo (default: the LinkedIn deck) | classic (Instagram, the round-3 purple). Layout and
 # copy are shared.
@@ -117,7 +123,9 @@ BASE = dict(P)
 
 
 def tint_surface(fn):
-    """The cover and the close sit on the tint surface; every other slide on the base."""
+    """The surface rule: the cover, every section opener (each item's LEARN slide) and the close sit
+    on the tint; every slide inside a section (TRY IT, a result) on the base. The feed alternates on
+    its own, so no three slides in a row share a surface."""
     def wrapped(*a, **k):
         if THEME == "logo":
             P.update(TEACHMEBRO_TINT)
@@ -394,9 +402,11 @@ def tick(x, y, s, color, sw=None):
             f'stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def bookmark(x, y, h, color):
+def bookmark(x, y, h, color, outline=False):
     w = h * 0.72
-    return f'<path d="M{x} {y} H{x + w} V{y + h} L{x + w/2} {y + h*0.72} L{x} {y + h} Z" fill="{color}"/>'
+    paint = (f'fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round"' if outline
+             else f'fill="{color}"')
+    return f'<path d="M{x} {y} H{x + w} V{y + h} L{x + w/2} {y + h*0.72} L{x} {y + h} Z" {paint}/>'
 
 
 def arrow_circle(cx, cy, r, color):
@@ -565,7 +575,7 @@ def chrome(n):
         o.append(arrow_circle(W - M - 30, 1278, 30, P["ink"]))
         o.append(txt(W - M - 84, 1294, f"{n} / {N}", "fut", 44, P["ink"], anchor="end", ls=1))
     else:
-        o.append(bookmark(W - M - 30, 1252, 44, P["ink"]))
+        o.append(bookmark(W - M - 30, 1252, 44, P["save_mark"], outline=P["save_outline"]))
         o.append(txt(W - M - 50, 1290, "SAVE IT", "av-bold", 28, P["ink"], anchor="end", ls=4))
         o.append(txt(W - M - 50 - width("SAVE IT", "av-bold", 28) - 44, 1294, f"{n} / {N}", "fut", 44,
                      P["ink"], anchor="end", ls=1))
@@ -797,7 +807,7 @@ def learn_blocks(f, pr):
             x = M + width(label, "av-bold", b) + 22
             for c in chips:
                 cw = width(c, "av-demi", cs) + 48
-                o.append(rect(x, y + 2, cw, ch - 4, "none", r=(ch - 4) / 2, stroke=P["ink"], sw=3))
+                o.append(rect(x, y + 2, cw, ch - 4, P["chip_bg"], r=(ch - 4) / 2, stroke=P["ink"], sw=3))
                 o.append(txt(x + 24, y + ch / 2 + cs * 0.36, c, "av-demi", cs, P["ink"]))
                 x += cw + 14
             if x > M + COL + 1:
@@ -1557,7 +1567,7 @@ def power_block(spec, room):
             o.append(txt(px_, cy + ps * 0.36, pay, "av-med", ps, P["soft"]))
             # where this chip's charge ends: a notch across the bar (r6b round 3: separate white cells
             # read as empty checkboxes, so the bar is one solid fill and the chips only mark it)
-            o.append(rect(tx + 9, ry + 3, mw - 18, ch - 6, P["charge"], r=7))
+            o.append(rect(tx + 9, ry + 3, mw - 18, ch - 6, P["charge"], r=7, stroke=P["charge_edge"], sw=2))
         # the bar: a white tube round the cells, a terminal nub on top; the cells are the charge, in the
         # logo's violet (round 4: white cells in a white tube read as empty, a 0% battery)
         o.insert(1, rect(tx + 1.5, top - 6 + 1.5, mw - 3, k * pitch - 10 + 12 - 3, "none", r=14,
@@ -1629,17 +1639,17 @@ def handoff_block(chips, room):
              txt(M + COL - tw / 2, y - 3, "BACKGROUND", "av-bold", 23, P["f_text"], anchor="middle", ls=3)]
         for i, c in enumerate(chips):
             cy = y + 6 + i * pitch + ch / 2
-            o.append(rect(M + 1.5, cy - ch / 2 + 1.5, cw - 3, ch - 3, "none", r=(ch - 3) / 2, stroke=P["ink"], sw=3))
+            o.append(rect(M + 1.5, cy - ch / 2 + 1.5, cw - 3, ch - 3, P["chip_bg"], r=(ch - 3) / 2, stroke=P["chip_line"], sw=P["chip_sw"]))
             o.append(txt(M + 24, cy + cs * 0.36, c, "av-demi", cs, P["ink"]))
             ax0, ax1 = M + cw + 14, lane_x + 34
             o.append(f'<path d="M{ax0:.1f} {cy:.1f} H{ax1:.1f} M{ax1 - 12:.1f} {cy - 11:.1f} L{ax1:.1f} {cy:.1f} '
-                     f'L{ax1 - 12:.1f} {cy + 11:.1f}" fill="none" stroke="{P["ink"]}" stroke-width="3.5" '
+                     f'L{ax1 - 12:.1f} {cy + 11:.1f}" fill="none" stroke="{P["handoff_arrow"]}" stroke-width="3.5" '
                      f'stroke-linecap="round" stroke-linejoin="round"/>')
             dx = lane_x + 64
             # the subagent runs its row to the end: a solid violet run, then the white tick (done)
             o.append(rect(dx, cy - 3, M + COL - 70 - dx, 6, P["f_mute"], r=3))
             o += disc("agents", dx, cy, min(21, ch * 0.5))
-            o.append(tick(M + COL - 54, cy + 9, 26, P["f_text"], sw=4.5))
+            o.append(tick(M + COL - 54, cy + 9, 26, P["lane_tick"], sw=4.5))
         return o
     return h, draw
 
@@ -1890,7 +1900,7 @@ def close():
     c = CLOSE
     o = chrome(N)
     kw = width(c["kicker"], "av-bold", 28) + len(c["kicker"]) * 6
-    o.append(txt(M, 125, c["kicker"], "av-bold", 28, P["ink"], ls=6))
+    o.append(txt(M, 125, c["kicker"], "av-bold", 28, P["close_kicker"], ls=6))
     o.append(rect(M + kw + 18, 114, COL - kw - 18, 3, P["past"]))
     size = 136
     while max(width(t, "fut", size) for t in c["head"]) > COL:
@@ -1912,7 +1922,10 @@ def close():
     yy = by + bh + 96
     for kind, text in c["rows"]:
         lines, st = rich_lines(text, rs, COL - 2 * dr - 24, where=" [close row]")
-        o += disc(kind, M + dr, yy - rs * 0.36, dr)
+        if P["bare_row_icons"]:               # the icon alone, no disc behind it
+            o.append(icon(kind, M + dr, yy - rs * 0.36, 40, P["accent"], sw=1.8))   # 3px at 40
+        else:
+            o += disc(kind, M + dr, yy - rs * 0.36, dr)
         o += rich_draw(M + 2 * dr + 24, yy, lines, st, round(rs * 1.3))
         yy += 72 + (len(lines) - 1) * round(rs * 1.3)
     # the logo: a white tile, the mark with clear space on every side, the name beside it
@@ -1937,14 +1950,15 @@ def build(lp, tp):
         tfn = one_screen if f.get("screen") else (try_flow if f.get("flow") else try_it)
         for step, fn in enumerate((lfn, tfn)):
             pr = lp if step == 0 else tp
-            o, over = fn(2 + 2 * i + step, f, pr)
+            opener = step == 0                    # a section opener takes the tint (tint_surface)
+            o, over = (tint_surface(fn) if opener else fn)(2 + 2 * i + step, f, pr)
             worst = max(worst, over)
             if over:
                 print(f"  body {pr['body']}: {f['slug']} {'learn' if step == 0 else 'try'} over by "
                       f"{over:.0f}px", file=sys.stderr)
             kind = "learn" if step == 0 else ("one-screen" if f.get("screen") else "try")
             slides.append((f"{2 + 2 * i + step:02d}-{f['slug']}-{kind}",
-                           page(o, " ".join(f["name"]).title())))
+                           (tint_surface(page) if opener else page)(o, " ".join(f["name"]).title())))
     return slides, worst
 
 
