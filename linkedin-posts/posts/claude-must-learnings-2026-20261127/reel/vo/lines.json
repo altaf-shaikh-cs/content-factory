@@ -12,12 +12,28 @@
   },
   {
    "id": "1a",
-   "spoken": "One: Claude Code puts your editor, terminal and browser in one window.",
+   "spoken": "One: Claude Code. It replaced my editor, and I moved my day into it.",
    "label": true
+  },
+  {
+   "id": "1w",
+   "spoken": "It's an agent in your repo: it reads, edits, runs and checks."
+  },
+  {
+   "id": "1u",
+   "spoken": "Learn a new repo, plan first with Shift Tab, then ship it as a PR.",
+   "caption": "Learn a new repo, plan first with Shift+Tab, then ship it as a PR.",
+   "merge": {
+    "Shift+Tab,": 2
+   }
   },
   {
    "id": "1b",
    "spoken": "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again."
+  },
+  {
+   "id": "1s",
+   "spoken": "The desktop app puts your terminal, browser and diffs in one window."
   },
   {
    "id": "2a",
@@ -25,8 +41,16 @@
    "label": true
   },
   {
+   "id": "2w",
+   "spoken": "Claude builds it beside the chat: a diagram, a dashboard, a regex tester, even an app that calls Claude."
+  },
+  {
    "id": "2b",
-   "spoken": "Paste a CSV of your CI builds, ask for a dashboard, and get one you can share."
+   "spoken": "Paste a CSV of your CI builds, and get a dashboard you can filter and share."
+  },
+  {
+   "id": "2g",
+   "spoken": "Artifacts start private. Share one that calls Claude, and it runs on each viewer's own plan."
   },
   {
    "id": "3a",
@@ -34,17 +58,33 @@
    "label": true
   },
   {
+   "id": "3w",
+   "spoken": "It fires on a schedule, an API call or a GitHub event, even with the laptop closed."
+  },
+  {
+   "id": "3u",
+   "spoken": "Review PRs, triage new issues, draft release notes, or trigger it from your pipeline."
+  },
+  {
    "id": "3b",
-   "spoken": "Schedule a PR review every morning at 9, and it's waiting at standup, even with the laptop closed."
+   "spoken": "Type slash schedule, daily PR review at 9, and it's waiting at standup.",
+   "caption": "Type /schedule, daily PR review at 9, and it's waiting at standup.",
+   "merge": {
+    "/schedule,": 2
+   }
   },
   {
    "id": "4a",
-   "spoken": "Four: Connectors plug Claude into the tools you already use.",
+   "spoken": "Four: Connectors. Each one is another Infinity Stone: Claude knows your whole stack.",
    "label": true
   },
   {
+   "id": "4w",
+   "spoken": "They're MCP servers, so you stop re-explaining context."
+  },
+  {
    "id": "4b",
-   "spoken": "It reads the ticket, makes the change, opens the PR, and moves the ticket to review."
+   "spoken": "Ask it to fix the login-timeout ticket: it reads it, changes the code, opens the PR, and moves the ticket to In Review."
   },
   {
    "id": "5a",
@@ -52,8 +92,20 @@
    "label": true
   },
   {
+   "id": "5w",
+   "spoken": "Commands, skills, subagents, hooks and MCP servers, packed by someone who already solved it."
+  },
+  {
    "id": "5b",
    "spoken": "One install, and your whole team runs the same setup."
+  },
+  {
+   "id": "5t",
+   "spoken": "Install PR review toolkit, ask for a review before the PR, and it checks test coverage, hunts silent failures, and hands you one list to fix.",
+   "caption": "Install pr-review-toolkit, ask for a review before the PR, and it checks test coverage, hunts silent failures, and hands you one list to fix.",
+   "merge": {
+    "pr-review-toolkit,": 3
+   }
   },
   {
    "id": "6a",
@@ -61,16 +113,20 @@
    "label": true
   },
   {
+   "id": "6w",
+   "spoken": "A token expires, CI goes red, a test flakes? Hand it off to a subagent, and keep your train of thought."
+  },
+  {
    "id": "6b",
-   "spoken": "Something breaks mid-feature? Hand it off to a subagent, and keep building."
+   "spoken": "Ask Claude Code to fix it in the background while you stay on the feature."
   },
   {
    "id": "6c",
-   "spoken": "It reads the CI log, finds what broke, reruns the tests, and reports back."
+   "spoken": "It reads the CI log, finds the expired token, renews it, reruns the tests, and reports back."
   },
   {
    "id": "o1",
-   "spoken": "Save this for your next Claude session.",
+   "spoken": "That's the list. Save this for your next Claude session.",
    "label": true
   },
   {
