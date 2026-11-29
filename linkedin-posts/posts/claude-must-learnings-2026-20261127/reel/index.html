@@ -242,6 +242,7 @@
       <div id="cap-bar"><div class="tag" style="left:20px;top:11px;background:var(--raise)">real session</div></div>
       <div id="cap-vp">
         <div id="cap-cam"><pre id="cap-pre"></pre><div id="cap-mask"></div><div id="cap-hl"></div></div>
+        <div class="abs" style="right:0;top:0;width:110px;height:768px;background:linear-gradient(90deg, rgba(30,30,30,0), #1E1E1E 85%)"></div>
         <div id="cap-key"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 V12 a2 2 0 0 1 -2 2 H6 M10 10 L6 14 L10 18"/></svg><div class="ring" style="border-radius:20px"></div></div>
       </div>
     </div>
@@ -266,7 +267,7 @@
       <div class="abs" style="left:28px;top:168px;width:280px;height:16px;border-radius:8px;background:var(--hair)"></div>
       <div class="abs" style="left:28px;top:212px;width:330px;height:16px;border-radius:8px;background:var(--hair)"></div>
       <div class="abs" style="left:28px;top:256px;width:210px;height:16px;border-radius:8px;background:var(--hair)"></div>
-      <svg aria-hidden="true" class="abs" style="left:0;top:0" width="396" height="340" viewBox="0 0 420 340" preserveAspectRatio="none"><path id="strike" d="M40 300 L380 40" pathLength="1" stroke-dasharray="1" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-linecap="round"/></svg>
+      <svg aria-hidden="true" class="abs" style="left:0;top:0" width="396" height="340" viewBox="0 0 396 340"><path id="strike" d="M20 44 H376 M20 88 H346 M20 132 H376 M20 176 H316 M20 220 H366 M20 264 H246" pathLength="1" stroke-dasharray="1" fill="none" stroke="#C4B5FD" stroke-width="7" stroke-linecap="round"/></svg>
     </div>
   </div>
 
@@ -730,7 +731,7 @@
   A("#thing", [{ opacity: 0.28 }, { opacity: 1 }], W("2a", "thing"), 0.15, OUT);
   bump("#thing", W("2a", "thing"), 1.06);
   A("#answer", [{ opacity: 0.28 }, { opacity: 1 }], W("2a", "answer") - 0.08, 0.15, OUT);
-  A("#strike", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("2a", "answer") + 0.2, 0.25, OUT);
+  A("#strike", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("2a", "answer") + 0.1, 0.45, "linear"); // each line of the wall of text is crossed out
   A("#answer", [{ filter: "none" }, { filter: "opacity(.5)" }], W("2a", "answer") + 0.3, 0.3, OUT);
   key("2a", W("2a", "answer") + 0.2, 506, 835, "the answer is struck through");
 
@@ -799,7 +800,7 @@
   pop("#ready", STAND, 0.3, 0.5);
   A("#closed", [{ backgroundColor: "rgba(124,58,237,0)", color: "#2E1065" }, { backgroundColor: "#7C3AED", color: "#FFFFFF" }], W("3b", "laptop"), 0.15, OUT);
   bump("#closed", W("3b", "closed"), 1.12);
-  key("3b", NINE, 506, 926, "the clock reaches 09:00 on \"9\"; the cloud card runs", false, NINE + 0.6);
+  key("3b", NINE, 506, 926, "the clock reaches 09:00 on \"9\"; the cloud card runs", false, NINE + 0.45);
 
   // ---- P1: one running day. The clock lands in the header at 09:00 and moves on with each payoff.
   var DAY = [["3b", NINE, "09:00"], ["4b", B["4b"].start + 0.3, "11:30"], ["5b", B["5b"].start + 0.3, "14:00"], ["6b", B["6b"].start + 0.3, "16:30"]];
@@ -813,7 +814,9 @@
     steps(hA, size, seq([0, 1, 1, 1]), s0, end, 0.3);
     steps(hB, size, seq([0, 1, 2, 3]), s0, end, 0.3);
     steps(mA, size, seq([0, 1, 2, 3]), s0, end, 0.3);
-    vis("#clk", NINE, end, 0.2, 0.15);
+    // the clock belongs to the examples: shown on 3b, 4b, 5b and 6b-o2, never on a label beat, rolling on as each opens
+    vis("#clk", NINE, B["3b"].end, 0.2, 0.15); vis("#clk", B["4b"].start, B["4b"].end, 0.2, 0.15);
+    vis("#clk", B["5b"].start, B["5b"].end, 0.2, 0.15); vis("#clk", B["6b"].start, end, 0.2, 0.15);
     A("#clk", [{ transform: "translate(-280px,330px) scale(1.6)" }, { transform: "none" }], NINE, 0.45, MOVE);
   })();
 

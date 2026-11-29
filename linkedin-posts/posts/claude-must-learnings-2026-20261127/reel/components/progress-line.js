@@ -24,6 +24,7 @@
  *   canvas       { w, h }, default 1080x1920; the default geometry scales with it
  *   orientation  "horizontal" (default) or "vertical"
  *   y, x0, x1    horizontal line: centre y and the span (default 1400, 72, 924)
+ *   recap.until  seconds at which the strip leaves and the line markers return; recap.own its data-own
  *   x, y0, y1    vertical line: centre x and the span (default 40, 300, 1460)
  *   thickness    line width, default 8 (2.7 px on a 360 px phone)
  *   head         dot diameter, default 22; 0 for none
