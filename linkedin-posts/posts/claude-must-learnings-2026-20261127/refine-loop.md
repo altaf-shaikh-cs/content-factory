@@ -361,3 +361,42 @@ and [reel/cover.html](./reel/cover.html) (motion: design-lead), rebuilt with `ba
 
 Facts: two rows added (R7-01 the CSV sample rows, R7-02 the compressed lines). No emoji, no stat, no
 company or internal tool name.
+
+## Reel, iteration 2 — 2026-11-29
+
+**Altaf on v1:** too fast, things fly past. He wanted a voiceover from start to end, captions that
+follow it word for word, music, everything in sync, and a longer Reel that does not feel rushed. Then
+two more notes: one continuous progress line, not the pills at the top, and an outro that feels like
+Instagram, not the "open Claude" end card. He approved the four caption fixes (Reel, every morning at
+9, what matters, five hashtags).
+
+**Built:**
+- Words (content-lead): [reel/vo-script.md](./reel/vo-script.md), 18 beats.
+- Voice and timings: `vo/lines.json` → `vo/build-vo.py` → `vo/timeline.json`.
+- Soundtrack: `audio/mix.py` → `audio/mix.wav`, credited in [reel/audio-credits.md](./reel/audio-credits.md).
+- Motion (design-lead): `index.html` driven by the timeline, plus `components/progress-line.*` and
+  `components/word-captions.js`. `bash reel/render.sh` rebuilds it all.
+
+| | |
+|---|---|
+| Export | `reel/exports/reel-v2.mp4`: H.264 High, 1080x1920, 30 fps, AAC 192k, 95.87 s, -14.2 LUFS, -0.9 dBTP, 9.6 MB |
+| Cover | `reel/exports/cover-v2.png`, subline "5 features + 1 bonus to learn before 2026 ends", 3:4-crop safe |
+| Voice | Kokoro-82M `am_michael`, speed 0.9, 155 wpm, local and free. Samples of the hook in `reel/voice-samples/` (`am_michael`, `af_heart`) |
+| Captions | 2-4 words, the spoken word on the white marker, a reserved band at y 1316-1404 |
+| Music | an original bed from the factory's synth (no third-party rights), 20 dB under the voice; Pixabay SFX on cuts |
+| Progress | a vertical line in the left gutter (x 40, y 300-1460), white on `#6527D6`, linear over the whole Reel, a dot on its head |
+| Outro | Save (bookmark, arrow to the right-hand buttons) → Send ("a dev who still uses Claude like a chat box") → Follow on the logo card → the opening bubble, so it loops |
+| Renderer | HyperFrames, extended: v1's visuals and its seekable clock were already there; Remotion would have been a rebuild for no sync gain |
+| Critique | design-lead, 4 rounds, blind critics on round 2, a first-time viewer on round 3: pass. Voice starts within -0.04 to +0.13 s of its beat on 15 of 18 beats; the other 3 open on their SFX by design. Every key hit checked on its word |
+
+Changed against the script: in 3b the laptop never opens ("review waiting" shows on the cloud card),
+because an open laptop under the caption "laptop closed" read as a contradiction.
+
+**Open for iteration 3 (critics' notes on the words, content-lead's call):**
+1. 95 s felt long from scheduled tasks on; cut 5b or 2a's second sentence first.
+2. Nothing says where each feature lives (chat, desktop app, terminal) or which plan it needs.
+3. "Subagents" appears in the plugin kit and again as the bonus; "Hooks" and "MCP servers" are jargon.
+4. The send line can read as a jab at the friend; consider "Send it to a dev who'd use this."
+5. "tool;" reads oddly as a caption; a full stop reads better.
+6. The caption numbers the bonus as 6 while the Reel says five plus one bonus.
+7. The highlight sometimes lands on filler words ("it", "a"); kept, because muted viewers use it to keep their place.
