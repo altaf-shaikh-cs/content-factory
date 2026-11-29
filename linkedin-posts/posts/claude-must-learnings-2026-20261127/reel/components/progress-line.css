@@ -1,0 +1,11 @@
+/* progress-line: one continuous line that fills 0 -> 100 % over the whole reel. Geometry comes from
+   progress-line.js; the look comes from these custom properties, so a reel restyles it without JS. */
+.pl {
+  --pl-track: #6527D6;   /* the line still to come */
+  --pl-fill: #FFFFFF;    /* the part already watched */
+  --pl-head: #FFFFFF;    /* the moving dot at the leading end */
+  position: absolute; z-index: 60; pointer-events: none;
+}
+.pl-track { position: absolute; inset: 0; border-radius: 999px; background: var(--pl-track); overflow: hidden; }
+.pl-fill { position: absolute; inset: 0; border-radius: 999px; background: var(--pl-fill); }
+.pl-head { position: absolute; border-radius: 50%; background: var(--pl-head); }
