@@ -152,8 +152,9 @@
         layer.appendChild(page);
         var pd = Math.max(0.001, t1 - t0), fin = Math.min(0.4, 0.08 / pd), fo = Math.min(0.3, 0.06 / pd);
         var x = o.box === "bar" ? "" : "translateX(-50%) ";
-        run(page, [{ opacity: 0, transform: x + "translateY(8px)" }, { opacity: 1, transform: x + "translateY(0)", offset: fin },
-                   { opacity: 1, transform: x + "translateY(0)", offset: 1 - fo }, { opacity: 0, transform: x + "translateY(0)" }], t0, t1);
+        // the page settles from 94 % in place (a rise would dip the box below its band for the entry frames)
+        run(page, [{ opacity: 0, transform: x + "scale(.94)" }, { opacity: 1, transform: x + "scale(1)", offset: fin },
+                   { opacity: 1, transform: x + "scale(1)", offset: 1 - fo }, { opacity: 0, transform: x + "scale(1)" }], t0, t1);
         out.push({ beat: b.id, text: ws.map(function (x) { return x.w; }).join(" "), t0: t0, t1: t1, words: ws });
       });
     });
