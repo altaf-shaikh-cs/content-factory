@@ -1,110 +1,80 @@
 [
   {
-    "text": "Schedule",
-    "start": 0.05,
-    "end": 0.82,
+    "text": "Type",
+    "start": 0.03,
+    "end": 0.32,
     "id": "w0"
   },
   {
-    "text": "a",
-    "start": 0.84,
-    "end": 0.95,
+    "text": "slash",
+    "start": 0.32,
+    "end": 0.73,
     "id": "w1"
   },
   {
-    "text": "PR",
-    "start": 0.95,
-    "end": 1.16,
+    "text": "schedule,",
+    "start": 0.73,
+    "end": 1.56,
     "id": "w2"
   },
   {
-    "text": "review",
-    "start": 1.16,
-    "end": 1.8,
+    "text": "daily",
+    "start": 1.62,
+    "end": 2.1,
     "id": "w3"
   },
   {
-    "text": "every",
-    "start": 1.8,
-    "end": 2.33,
+    "text": "PR",
+    "start": 2.1,
+    "end": 2.31,
     "id": "w4"
   },
   {
-    "text": "morning",
-    "start": 2.33,
-    "end": 3.07,
+    "text": "review",
+    "start": 2.31,
+    "end": 2.96,
     "id": "w5"
   },
   {
     "text": "at",
-    "start": 3.07,
-    "end": 3.15,
+    "start": 2.96,
+    "end": 3.17,
     "id": "w6"
   },
   {
     "text": "nine,",
-    "start": 3.15,
-    "end": 3.82,
+    "start": 3.17,
+    "end": 3.84,
     "id": "w7"
   },
   {
     "text": "and",
-    "start": 3.82,
-    "end": 4.01,
+    "start": 3.87,
+    "end": 4.03,
     "id": "w8"
   },
   {
     "text": "it's",
-    "start": 4.01,
-    "end": 4.33,
+    "start": 4.03,
+    "end": 4.27,
     "id": "w9"
   },
   {
     "text": "waiting",
-    "start": 4.33,
-    "end": 4.91,
+    "start": 4.27,
+    "end": 4.63,
     "id": "w10"
   },
   {
     "text": "at",
-    "start": 4.91,
-    "end": 5.07,
+    "start": 4.71,
+    "end": 4.83,
     "id": "w11"
   },
   {
-    "text": "stand-up,",
-    "start": 5.07,
-    "end": 5.91,
+    "text": "stand-up.",
+    "start": 4.83,
+    "end": 5.56,
     "id": "w12"
-  },
-  {
-    "text": "even",
-    "start": 5.91,
-    "end": 6.21,
-    "id": "w13"
-  },
-  {
-    "text": "with",
-    "start": 6.21,
-    "end": 6.51,
-    "id": "w14"
-  },
-  {
-    "text": "the",
-    "start": 6.51,
-    "end": 6.73,
-    "id": "w15"
-  },
-  {
-    "text": "laptop",
-    "start": 6.73,
-    "end": 6.89,
-    "id": "w16"
-  },
-  {
-    "text": "closed.",
-    "start": 7.55,
-    "end": 7.88,
-    "id": "w17"
   }
 ]

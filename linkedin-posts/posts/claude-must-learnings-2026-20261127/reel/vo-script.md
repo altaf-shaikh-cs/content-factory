@@ -14,26 +14,40 @@ only in how a name is written (`teach me bro` is spoken, `@teachmebro` is shown)
 
 ## The script
 
-| Beat | Spoken line | On screen (the visual this line holds) | Fact rows |
+| Beat | Spoken line | Carousel slide (details: coverage-v3.md) | Fact rows |
 |---|---|---|---|
-| h1 | Claude is not a chat box. | The chat bubble with typing dots lands; the title slams in on "chat box". This line is the hook, and it is done inside 2 s | title |
-| h2 | Five features, plus one bonus, to learn before 2026 ends. | The bubble's pieces become six chips: five numbered 1 to 5, the sixth tagged BONUS (not "6"), each with a preview of its payoff (P3) | rows 1 to 6 |
-| 1a | One: Claude Code puts your editor, terminal and browser in one window. | Label 01 CLAUDE CODE; three panels fly in and snap into one window on "one window" | R5-10, R5-02, R5-03 |
-| 1b | Ask it to fix a failing test, and it runs the test, edits the code, and runs it again. | An ask chip `Fix the failing test.` types in; the terminal shows run (fail) > edit (a diff line) > rerun (pass, a white tick), each step lighting on its verb | R6-01 (slide 02, use 2) |
-| 2a | Two: Artifacts. Ask for a thing, not an answer. | Label 02 ARTIFACTS and the line on a marker | row 2, R6-01 |
-| 2b | Paste a CSV of your CI builds, ask for a dashboard, and get one you can share. | The CSV types in under `Make it a dashboard`; it folds and the dashboard builds itself (tiles, line, bars), `sample data` tag on screen; a Share button lights on "share" | R6-03, R6-04, R7-01, row 2 |
-| 3a | Three: Scheduled tasks. A prompt plus a trigger, running in the cloud. | Label 03 SCHEDULED TASKS and the `Preview` chip; a prompt card gets a trigger (clock) and lifts into a cloud | row 3, R4-12 |
-| 3b | Schedule a PR review every morning at 9, and it's waiting at standup, even with the laptop closed. | `/schedule daily PR review at 9am` types in; the morning strip: 08:00 laptop shut, the clock reaches 09:00 on "9" and the cloud card runs, 09:30 the laptop opens on "review waiting" with a tick | R4-13, R6-06 |
-| 4a | Four: Connectors plug Claude into the tools you already use. | Label 04 CONNECTORS; tool chips (GitHub, Jira, Sentry, Slack, Google Drive, Gmail) snap in one by one as the meter fills | row 4, R6-07, R6-08 |
-| 4b | It reads the ticket, makes the change, opens the PR, and moves the ticket to review. | Slide 09's chain: four steps light in order on their verbs, each tagged with its tool (Jira, Claude Code, GitHub, Jira) | R6-10, R6-11 |
-| 5a | Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set. | Label 05 PLUGINS; one tool chip, then a kit: Commands, Skills, Subagents, Hooks, MCP servers lock on at once | row 5, R6-01, R6-12 |
-| 5b | One install, and your whole team runs the same setup. | The same kit copies onto three team seats | R6-12 |
-| 6a | And the bonus: background subagents. | Label BONUS · BACKGROUND SUBAGENTS | row 6, R4-26 |
-| 6b | Something breaks mid-feature? Hand it off to a subagent, and keep building. | Two lanes. "You: building the checkout feature" keeps moving; a `CI went red` card drops in and slides down into the Subagent lane on "hand it off" | R6-14, R6-15 |
-| 6c | It reads the CI log, finds what broke, reruns the tests, and reports back. | The Subagent lane ticks its four steps on their verbs; "reports back" lands on its words while the top lane never stopped | R6-14, R8-01 |
-| o1 | Save this for your next Claude session. | Save plays over the last payoff (6c), dimmed; no new scene, no arrow (P5) | R6-17 |
-| o2 | Send it to the friend who still pastes stack traces into chat. | Send plays over the same dimmed payoff; the line names a habit, not a type of person (P4) | R6-17 |
-| o3 | Follow teach me bro for more AI content. | The final card: the TeachMeBro logo and "Follow @teachmebro for more AI content"; a Follow button is pressed (a small dip), flips to "Following ✓" with a soft click; one finishing touch (design-lead's call); then the loop back to the hook | R6-17 |
+| h1 | Claude is not a chat box. | 01 cover | title |
+| h3 | Five features, plus one bonus, to learn before 2026 ends. | 01 cover | rows 1 to 6 |
+| 1a | One: Claude Code. It replaced my editor, and I moved my day into it. | 02 | R5-10, R6-01 |
+| 1w | It's an agent in your repo: it reads, edits, runs and checks. | 02 | R5-02, R5-03 |
+| 1u | Learn a new repo, plan first with Shift Tab, then ship it as a PR. | 02 | R6-01 (uses 1, 3, 4) |
+| 1b | Ask it to fix a failing test, and it runs the test, edits the code, and runs it again. | 02 | R6-01 (use 2) |
+| 1s | The desktop app puts your terminal, browser and diffs in one window. | 03 | R5-10, R5-02, R5-03 |
+| 2a | Two: Artifacts. Ask for a thing, not an answer. | 04 | row 2, R6-01 |
+| 2w | Claude builds it beside the chat: a diagram, a dashboard, a regex tester, even an app that calls Claude. | 04 | R6-02, R4-07, R4-08, R4-10 |
+| 2b | Paste a CSV of your CI builds, and get a dashboard you can filter and share. | 05 | R6-03, R6-04, R7-01 |
+| 2g | Artifacts start private. Share one that calls Claude, and it runs on each viewer's own plan. | 05 | R4-09 |
+| 3a | Three: Scheduled tasks. A prompt plus a trigger, running in the cloud. | 06 | row 3, R4-11, R6-05 |
+| 3w | It fires on a schedule, an API call or a GitHub event, even with the laptop closed. | 06 | row 3, R4-12 |
+| 3u | Review PRs, triage new issues, draft release notes, or trigger it from your pipeline. | 06 | row 3, R4-12, R4-13 |
+| 3b | Type slash schedule, daily PR review at 9, and it's waiting at standup. | 07 | R4-13, R6-06 |
+| 4a | Four: Connectors. Each one is another Infinity Stone: Claude knows your whole stack. | 08 | row 4, R6-07 |
+| 4w | They're MCP servers, so you stop re-explaining context. | 08 | row 4, R6-07, R6-08 |
+| 4b | Ask it to fix the login-timeout ticket: it reads it, changes the code, opens the PR, and moves the ticket to In Review. | 09 | R6-10, R6-11 |
+| 5a | Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set. | 10 | row 5, R6-12 |
+| 5w | Commands, skills, subagents, hooks and MCP servers, packed by someone who already solved it. | 10 | row 5, R6-12 |
+| 5b | One install, and your whole team runs the same setup. | 10 | R6-12 |
+| 5t | Install PR review toolkit, ask for a review before the PR, and it checks test coverage, hunts silent failures, and hands you one list to fix. | 11 | R6-13, R4-23 |
+| 6a | And the bonus: background subagents. | 12 | row 6, R4-26 |
+| 6w | A token expires, CI goes red, a test flakes? Hand it off to a subagent, and keep your train of thought. | 12 | R6-14, R6-15 |
+| 6b | Ask Claude Code to fix it in the background while you stay on the feature. | 13 | R6-14 |
+| 6c | It reads the CI log, finds the expired token, renews it, reruns the tests, and reports back. | 13 | R6-14, R8-01 |
+| o1 | That's the list. Save this for your next Claude session. | 14 | R6-17 |
+| o2 | Send it to the friend who still pastes stack traces into chat. | 14 | R6-17 |
+| o3 | Follow teach me bro for more AI content. | 14 | R6-17 |
+
+Each beat's on-screen details are listed per slide in [coverage-v3.md](coverage-v3.md), the
+slide-by-slide audit this script was rebuilt from (Altaf on storyboard v3: details were dropped).
 
 Caption for o3: `Follow @teachmebro for more AI content.` It is the only voiced follow line. No credit line ("Made with ...") appears anywhere in the Reel, the cover or the caption.
 
