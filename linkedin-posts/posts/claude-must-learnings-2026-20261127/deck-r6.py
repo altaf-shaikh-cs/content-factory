@@ -15,16 +15,19 @@ because they can be glanced at. What changes from r5:
 
 TRY IT slides keep r5's preset (body 33). Part 2 (Altaf, 2026-11-28, copy r6 sections 08-14):
 
-    palette   the TeachMeBro look (teachmebro-theme.md): deep surface, cards one step off it, off-white
-              type, the logo purple as accents only. Space Grotesk / Inter / JetBrains Mono.
+    palette   the TeachMeBro look (teachmebro-theme.md): white content slides, a light purple tint on
+              the cover and the close, near-black type, the logo purple as accents only. Space
+              Grotesk / Inter / JetBrains Mono.
     08-13     payoff visuals: 08 a power-up meter, 10 a loadout kit, 12 a hand-off lane; 09 an ask and a
               four-step chain, 11 the plugin, its ask and what Claude now does, 13 two lanes (you keep
               building, a subagent takes the interruption). Each TRY IT ends on a slim before / after.
     14        the close: kicker, the cover's bubble, Save / Share / Follow rows, the logo on a white tile.
 
-    python3 deck-r6.py                       # 14 PNGs + claude-is-not-a-chat-box.pdf in exports/round-6/
-    DECK_OUT=/some/dir python3 deck-r6.py    # write somewhere else (trials)
-    DECK_THEME=classic python3 deck-r6.py    # the round-3 #7C3AED palette (Instagram) in exports/round-6-classic/
+    DECK_OUT=/some/dir python3 deck-r6.py                     # 14 PNGs + claude-is-not-a-chat-box.pdf
+    DECK_THEME=classic DECK_OUT=/some/dir python3 deck-r6.py  # the round-3 #7C3AED palette (Instagram)
+
+DECK_OUT is required, and a non-empty folder under exports/ is refused, so a published export is
+never overwritten.
 
 Text is measured with ImageMagick against the real font; a line that overflows its box stops the build.
 """
@@ -35,7 +38,14 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("DECK_OUT") or os.path.join(HERE, "exports", "round-6")
+# The output folder is always given: exports/ holds a published post's files, so a plain run must
+# never write there.
+OUT = os.environ.get("DECK_OUT")
+if not OUT:
+    sys.exit("DECK_OUT=<dir> is required (a new, empty folder). exports/ holds published files.")
+if os.path.realpath(OUT).startswith(os.path.join(os.path.realpath(HERE), "exports") + os.sep) \
+        and os.path.isdir(OUT) and os.listdir(OUT):
+    sys.exit(f"DECK_OUT={OUT} is a non-empty exports folder: pick a new one.")
 SVG_OUT = os.path.join(OUT, "svg")
 W, H = 1080, 1350
 M = 80                       # page margin
@@ -43,22 +53,27 @@ COL = W - 2 * M
 NAME, HANDLE = "Altaf Shaikh", "@teachmebro"
 
 # ---- palette: the TeachMeBro look (teachmebro-theme.md) ------------------------------------------
-# A deep surface #16122A, cards #1F1A36 with a #332C50 edge, off-white #E0DBEC type, muted #9D96B9.
-# The logo purple, lifted to #A991FF, lives only in accents: payoff words, numerals, rules, edges, and
-# as a 18% tint (#302950 on the surface, #382F5A on a card) behind a marker, bubble or pill. Meaning
-# colours: teal #6FD3C5 navigation, mint #A9E5B6 a result. UI frames are the code panel #100D20. No
-# grid, no full purple or bold fill behind content. The logo keeps its white tile.
+# Light, two surfaces: content slides (LEARN, TRY IT) on white, the cover and the close on a light
+# purple tint #F1EDFD. Near-black type #1B1630, greys #5C5675. The logo purple #2900B5 is an accent
+# only: the bubble, key words on a pale tint, numbers, rules, progress. Teal #0B6B63 for index
+# numbers, green #1D7A3D for a result. Cards one step off the surface with a 2px edge; no grid.
 TEACHMEBRO = dict(
-    bg="#16122A", grid=None, ink="#E0DBEC", soft="#9D96B9",
-    accent="#302950", on_accent="#A991FF", key="#A991FF", key_bg="#302950",
-    now="#E0DBEC", past="#A991FF", track="#332C50", rule="#332C50", bullet="#A991FF",
-    pill_bg="#302950", pill_text="#A991FF", bonus_bg="#1F1A36", bonus_text="#6FD3C5",
-    band="#1F1A36", band_text="#E0DBEC", band_num="#6FD3C5",
-    f_bg="#100D20", f_stroke="#332C50", f_hair="#332C50", f_raise="#1F1A36",
-    f_text="#E0DBEC", f_mute="#9D96B9", f_dot="#9D96B9", f_accent="#A991FF", f_on_accent="#16122A",
-    card="#1F1A36", card_ink="#E0DBEC", card_mute="#9D96B9", card_head="#A991FF", card_chip="#382F5A",
-    card_line="#332C50", line_hi="#A991FF", logo_tile="#FFFFFF", bar="#A991FF", bar_hi="#A9E5B6",
-    ok="#A9E5B6", term="#100D20", diff_add="#2C343B", charge="#A9E5B6")
+    bg="#FFFFFF", grid=None, ink="#1B1630", soft="#5C5675",
+    accent="#2900B5", on_accent="#FFFFFF", key="#2900B5", key_bg="#E9E4FF",
+    now="#1B1630", past="#2900B5", track="#E1DBF2", rule="#E1DBF2", bullet="#2900B5",
+    pill_bg="#E9E4FF", pill_text="#2900B5", bonus_bg="#E3F3E6", bonus_text="#0B6B63",
+    band="#F1EDFD", band_text="#1B1630", band_num="#0B6B63", band_inset=False,
+    f_bg="#FFFFFF", f_stroke="#E2DBF5", f_hair="#E2DBF5", f_raise="#F3F0FB",
+    f_text="#1B1630", f_mute="#5C5675", f_dot="#5C5675", f_accent="#2900B5", f_on_accent="#FFFFFF",
+    card="#F6F3FE", card_ink="#1B1630", card_mute="#5C5675", card_head="#2900B5", card_chip="#E9E4FF",
+    card_line="#E2DBF5", line_hi="#2900B5", logo_tile="#FFFFFF", bar="#2900B5", bar_hi="#1D7A3D",
+    ok="#1D7A3D", term="#FFFFFF", diff_add="#E3F3E6", charge="#1D7A3D",
+    card_fill="#E9E4FF", card_rule="#D6CEEE", card_hi="#E3F3E6", btn="#2900B5", on_btn="#FFFFFF", split_line="#E2DBF5", split_off="#5C5675", use_num="#2900B5")
+# The tint surface for the cover and the close: the same roles, re-stepped for #F1EDFD.
+TEACHMEBRO_TINT = dict(
+    bg="#F1EDFD", card="#FFFFFF", card_line="#DAD2F0", f_bg="#FFFFFF", f_stroke="#DAD2F0",
+    f_hair="#DAD2F0", track="#D6CEEE", rule="#D6CEEE", key_bg="#DED6FF", pill_bg="#DED6FF",
+    card_chip="#DED6FF", band="#FFFFFF", band_inset=True)
 # Faces: Space Grotesk 700 display and numbers, Inter 400 / 600 prose and labels, JetBrains Mono 500
 # code and handles. Keys keep the template's names so the layout code reads the same in both themes.
 TEACHMEBRO_FONTS = {
@@ -87,18 +102,31 @@ CLASSIC = dict(
     f_text="#FFFFFF", f_mute="#C4B5FD", f_dot="#C4B5FD", f_accent="#C4B5FD", f_on_accent="#2E1065",
     card="#FFFFFF", card_ink="#2E1065", card_mute="#6D5BA8", bar="#C4B5FD", bar_hi="#7C3AED",
     ok="#FFFFFF", term="#1E0846", diff_add="#6527D6", charge="#A27CF3",
-    card_head="#7C3AED", card_chip="#EDE7FF", card_line=None, line_hi="#FFFFFF", logo_tile="#FFFFFF")
+    card_head="#7C3AED", card_chip="#EDE7FF", card_line=None, line_hi="#FFFFFF", logo_tile="#FFFFFF",
+    band_inset=False, card_fill="#EDE7FF", card_rule="#EDE7FF", card_hi="#EDE7FF",
+    btn="#FFFFFF", on_btn="#2E1065", split_line="#FFFFFF", split_off="#FFFFFF", use_num="#EDE7FF")
 
-# DECK_THEME=logo (default: the LinkedIn deck in exports/round-6/) | classic (Instagram, the round-3
-# purple, in exports/round-6-classic/ unless DECK_OUT says otherwise). Layout and copy are shared.
+# DECK_THEME=logo (default: the LinkedIn deck) | classic (Instagram, the round-3 purple). Layout and
+# copy are shared.
 THEMES = dict(logo=TEACHMEBRO, classic=CLASSIC)
 THEME = os.environ.get("DECK_THEME", "logo")
 if THEME not in THEMES:
     sys.exit(f"DECK_THEME={THEME!r}: pick one of {', '.join(THEMES)}")
-if THEME != "logo" and not os.environ.get("DECK_OUT"):
-    OUT = os.path.join(HERE, "exports", "round-6-" + THEME)
-    SVG_OUT = os.path.join(OUT, "svg")
 P = dict(THEMES[THEME])
+BASE = dict(P)
+
+
+def tint_surface(fn):
+    """The cover and the close sit on the tint surface; every other slide on the base."""
+    def wrapped(*a, **k):
+        if THEME == "logo":
+            P.update(TEACHMEBRO_TINT)
+        try:
+            return fn(*a, **k)
+        finally:
+            P.clear()
+            P.update(BASE)
+    return wrapped
 
 # ---- copy: cover unchanged from round 3 ------------------------------------------------------------
 TITLE = ("CLAUDE IS", "NOT A", "CHAT BOX.")
@@ -551,6 +579,7 @@ def pill(x, y, label, fill, color, size=26, h=52, ls=5):
 
 
 # ---- cover: round 3, unchanged except the page count ----------------------------------------------
+@tint_surface
 def cover():
     o = chrome(1)
     o.append(bookmark(M, 96, 36, P["ink"]))
@@ -579,19 +608,21 @@ def cover():
     band_h = rows * rh + top_pad * 2 - 8
     if band_top + band_h > FOOT_Y - 30:
         sys.exit(f"overflow: cover band ends at {band_top + band_h}")
-    o.append(rect(0, band_top, W, band_h, P["band"]))
+    ins = 34 if P["band_inset"] else 0        # on the tint surface the band is an inset white card
+    o.append(rect(M, band_top, COL, band_h, P["band"], r=20) if ins else rect(0, band_top, W, band_h, P["band"]))
     split = 400
-    o.append(rect(M + split - 26, band_top + top_pad + 4, 2, rows * rh - 22, P["f_hair"]))
-    colx = [M, M + split]
-    avail = [split - 66 - 36, COL - split - 66]
+    o.append(rect(M + ins + split - 26, band_top + top_pad + 4, 2, rows * rh - 22, P["f_hair"]))
+    colx = [M + ins, M + ins + split]
+    avail = [split - 66 - 36, COL - split - 66 - 2 * ins]
     for i, it in enumerate(COVER_ITEMS):
         c, r = i // 3, i % 3
         yy = band_top + top_pad + r * rh + 40
         num = f"0{i + 1}" if i < 5 else "+1"
         o.append(txt(colx[c], yy, num, "fut", 42, P["band_num"]))
-        if width(it, "av-demi", 36) > avail[c]:
+        isz = 33 if ins else 36
+        if width(it, "av-demi", isz) > avail[c]:
             sys.exit(f"overflow: cover item '{it}'")
-        o.append(txt(colx[c] + 66, yy, it, "av-demi", 36, P["band_text"]))
+        o.append(txt(colx[c] + 66, yy, it, "av-demi", isz, P["band_text"]))
     return page(o, "Claude is not a chat box.")
 
 
@@ -615,13 +646,13 @@ def head(n, f, step, show_name=True):
     halves = ["LEARN", "TRY IT"]
     ws_ = [width(t, "av-bold", hs) + len(t) * ls_ + 44 for t in halves]
     x0 = W - M - sum(ws_)
-    o.append(rect(x0 + 1.5, 93.5, sum(ws_) - 3, hh - 3, "none", r=(hh - 3) / 2, stroke=P["ink"], sw=3))
+    o.append(rect(x0 + 1.5, 93.5, sum(ws_) - 3, hh - 3, "none", r=(hh - 3) / 2, stroke=P["split_line"], sw=3))
     xx = x0
     for k, t in enumerate(halves):
         if k == step:
             o.append(rect(xx, 92, ws_[k], hh, P["pill_bg"], r=hh / 2))
         o.append(txt(xx + 22, 92 + hh / 2 + hs * 0.36, t, "av-bold", hs,
-                     P["pill_text"] if k == step else P["ink"], ls=ls_))
+                     P["pill_text"] if k == step else P["split_off"], ls=ls_))
         xx += ws_[k]
     # LEARN sets the name as the poster (112); TRY sets it as a running head on one line (78), so the
     # terminal is the hero there. Same place, same face; still the largest type on either slide.
@@ -730,7 +761,7 @@ def para_block(text, size, lh, maxw, x, scheme="page", where="", bar=False):
     def draw(y):
         o = rich_draw(x, y + size * ASC, lines, st, lh)
         if bar:
-            o.insert(0, rect(M, y + 2, 6, h - 4, P["ink"], r=3))
+            o.insert(0, rect(M, y + 2, 6, h - 4, P["bullet"], r=3))
         return o
     return h, draw
 
@@ -794,7 +825,7 @@ def learn_blocks(f, pr):
         yy = y + lab_h + 16
         for h, d, i in items:
             o += d(yy)
-            o.append(txt(M, yy + b * ASC + 1, f"{i + 1:02d}", "fut", round(b * 1.12), P["soft"]))
+            o.append(txt(M, yy + b * ASC + 1, f"{i + 1:02d}", "fut", round(b * 1.12), P["use_num"]))
             yy += h + gap_i
         return o
     blocks.append((uses_h, draw_uses))
@@ -954,7 +985,7 @@ def r_cron():
         tw = (w - 56 - 4 * 12) / 5
         for i, d in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri"]):
             tx = px + i * (tw + 12)
-            o.append(rect(tx, y + 156, tw, 66, P["soft"], r=10))
+            o.append(rect(tx, y + 156, tw, 66, P["card_fill"], r=10))
             o.append(txt(tx + tw / 2, y + 184, d, "av-demi", 24, P["card_mute"], anchor="middle"))
             o.append(txt(tx + tw / 2, y + 212, "09:00", "menlo-b", 26, P["card_ink"], anchor="middle"))
         return o
@@ -998,7 +1029,7 @@ def r_dashboard(h=300):
         sw_ = width("Share", "av-bold", 20) + 36
         o.append(rect(px + pw - sw_, y + 14, sw_, 34, P["card_head"], r=17))
         o.append(txt(px + pw - sw_ / 2, y + 38, "Share", "av-bold", 20, P["card"], anchor="middle"))
-        o.append(rect(x, y + tb, w, 2, P["soft"]))
+        o.append(rect(x, y + tb, w, 2, P["card_rule"]))
         # body: KPI tiles stacked on the left; on the right the controls, then the two charts
         by = y + tb + 18
         bh = y + h - 20 - by
@@ -1006,7 +1037,7 @@ def r_dashboard(h=300):
         kh = (bh - 2 * kg) / 3
         for i, (lab, val) in enumerate(d["kpis"]):
             ky = by + i * (kh + kg)
-            o.append(rect(px, ky, kw, kh, P["soft"], r=12))
+            o.append(rect(px, ky, kw, kh, P["card_fill"], r=12))
             o.append(txt(px + 16, ky + kh / 2 + 7, lab, "av-demi", 19, P["card_mute"]))
             o.append(txt(px + kw - 16, ky + kh / 2 + 11, val, "av-bold", 30, P["card_ink"], anchor="end"))
         rx0 = px + kw + 24
@@ -1016,7 +1047,7 @@ def r_dashboard(h=300):
         o.append(txt(rx0 + 14, by + 25, d["branch"], "av-demi", 20, P["card_ink"]))
         o.append(icon("chev", rx0 + dw - 22, by + ch / 2, 18, P["card_ink"], sw=2.6))
         rw = width(d["range"], "av-demi", 20) + 32
-        o.append(rect(rx0 + dw + 12, by, rw, ch, P["soft"], r=ch / 2))
+        o.append(rect(rx0 + dw + 12, by, rw, ch, P["card_fill"], r=ch / 2))
         o.append(txt(rx0 + dw + 12 + rw / 2, by + 25, d["range"], "av-demi", 20, P["card_ink"], anchor="middle"))
         o.append(txt(px + pw, by + 25, "sample data", "av-demi", 20, P["card_mute"], anchor="end"))
         cy0 = by + ch + 18                       # the charts' top
@@ -1024,18 +1055,18 @@ def r_dashboard(h=300):
         # line chart: build minutes by week
         o.append(txt(rx0, cy0 + 16, "Build minutes by week", "av-demi", 19, P["card_mute"]))
         gy0, gy1 = cy0 + 30, by + bh
-        o.append(rect(rx0, gy1, cw, 2, P["soft"]))
+        o.append(rect(rx0, gy1, cw, 2, P["card_rule"]))
         lo, hi = min(d["trend"]) - 0.6, max(d["trend"]) + 0.3
         pts = [(rx0 + 6 + i * (cw - 12) / (len(d["trend"]) - 1),
                 gy1 - 6 - (v - lo) / (hi - lo) * (gy1 - gy0 - 6)) for i, v in enumerate(d["trend"])]
         area = f"M{pts[0][0]:.1f} {gy1:.1f} " + " ".join(f"L{a:.1f} {b_:.1f}" for a, b_ in pts) + f" L{pts[-1][0]:.1f} {gy1:.1f} Z"
-        o.append(f'<path d="{area}" fill="{P["soft"]}"/>')
+        o.append(f'<path d="{area}" fill="{P["card_fill"]}"/>')
         o.append('<path d="M' + " L".join(f"{a:.1f} {b_:.1f}" for a, b_ in pts) +
                  f'" fill="none" stroke="{P["card_head"]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>')
         o.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6" fill="{P["card_head"]}"/>')
         # bar chart: slowest branches, a label column and the bars beside it
         bx0 = rx0 + cw + 28
-        o.append(rect(bx0 - 14, cy0, 2, gy1 - cy0, P["soft"]))
+        o.append(rect(bx0 - 14, cy0, 2, gy1 - cy0, P["card_rule"]))
         o.append(txt(bx0, cy0 + 16, "Slowest branches", "av-demi", 19, P["card_mute"]))
         rows = len(d["slow"])
         rp = (gy1 - gy0 + 6) / rows
@@ -1082,8 +1113,8 @@ def ask_block(label, message, result, pr, res_h=None):
         cy = by + box_h - 16 - btn / 2
         o.append(icon("plus", x + FR_PAD + bp + 14, cy, 30, P["f_mute"], sw=2.4))
         sx = x + FR_PAD + inner - bp - btn / 2 + 6
-        o.append(f'<circle cx="{sx:.1f}" cy="{cy:.1f}" r="{btn / 2}" fill="{P["card"]}"/>')
-        o.append(icon("send", sx, cy, 30, P["f_bg"], sw=2.8))
+        o.append(f'<circle cx="{sx:.1f}" cy="{cy:.1f}" r="{btn / 2}" fill="{P["btn"]}"/>')
+        o.append(icon("send", sx, cy, 30, P["on_btn"], sw=2.8))
         if res and window_res:
             o += res[1](x + FR_PAD, by + box_h + 20, inner)
         elif res:
@@ -1133,8 +1164,8 @@ def connectors_panel():
                 o.append(txt(x + FR_PAD + inner, cy + 10, "Connected", "av-med", 28, P["f_mute"], anchor="end"))
             else:
                 bw = width("Connect", "av-bold", 26) + 40
-                o.append(rect(x + FR_PAD + inner - bw, cy - 21, bw, 42, P["card"], r=21))
-                o.append(txt(x + FR_PAD + inner - bw / 2, cy + 9, "Connect", "av-bold", 26, P["f_bg"], anchor="middle"))
+                o.append(rect(x + FR_PAD + inner - bw, cy - 21, bw, 42, P["btn"], r=21))
+                o.append(txt(x + FR_PAD + inner - bw / 2, cy + 9, "Connect", "av-bold", 26, P["on_btn"], anchor="middle"))
             if i < len(rows) - 1:
                 o.append(rect(x + FR_PAD, yy + rh - 6, inner, 2, P["f_hair"]))
             yy += rh
@@ -1218,7 +1249,7 @@ def morning_card(f, pr):
             mid = yy + 6 + b * ASC * 0.62            # the first line's x-height centre
             mids.append(mid)
             if i == len(rows) - 1:                  # the payoff row sits on a lavender band
-                o.append(rect(M + pad - 14, yy - 10, COL - 2 * pad + 28, rh - 2, P["soft"], r=14))
+                o.append(rect(M + pad - 14, yy - 10, COL - 2 * pad + 28, rh - 2, P["card_hi"], r=14))
             o.append(txt(tcol, yy + 6 + b * ASC, t, "menlo-b", 30, P["card_ink"]))
             o += rich_draw(capx, yy + 6 + b * ASC, lines, st, lh)
             lx = M + COL - pad - lap_w
@@ -1226,7 +1257,7 @@ def morning_card(f, pr):
             o.append(icon("laptop_" + state, lx + 24, mid - 2, 48, P["card_mute"], sw=2.4))
             o.append(txt(lx + 58, mid + 9, state, "av-demi", 27, P["card_mute"]))
             yy += rh
-        o.insert(1, rect(rail_x - 2, mids[0], 4, mids[-1] - mids[0], P["soft"], r=2))
+        o.insert(1, rect(rail_x - 2, mids[0], 4, mids[-1] - mids[0], P["card_rule"], r=2))
         # stops: hollow at 08:00, the cloud run at 09:00, a tick at 09:30
         o.append(f'<circle cx="{rail_x}" cy="{mids[0]:.1f}" r="11" fill="{P["card"]}" stroke="{P["card_mute"]}" stroke-width="3"/>')
         o.append(f'<circle cx="{rail_x}" cy="{mids[1]:.1f}" r="22" fill="{P["card_head"]}"/>')
@@ -1306,9 +1337,9 @@ def window(x, y, w, h, s):
     tx, th = x + 100, 32
     tw = [width(t, "av-demi", 19) + 28 for t in ("Chat", "Code")]
     o.append(rect(tx, y + tb / 2 - th / 2, sum(tw), th, "none", r=th / 2, stroke=P["f_mute"], sw=1.5))
-    o.append(rect(tx + tw[0], y + tb / 2 - th / 2, tw[1], th, P["card"], r=th / 2))
+    o.append(rect(tx + tw[0], y + tb / 2 - th / 2, tw[1], th, P["btn"], r=th / 2))
     o.append(txt(tx + 14, y + tb / 2 + 7, "Chat", "av-demi", 19, P["f_mute"]))
-    o.append(txt(tx + tw[0] + 14, y + tb / 2 + 7, "Code", "av-demi", 19, P["f_bg"]))
+    o.append(txt(tx + tw[0] + 14, y + tb / 2 + 7, "Code", "av-demi", 19, P["on_btn"]))
     rx0 = tx + sum(tw) + 26
     o.append(txt(rx0, y + tb / 2 + 8, s["repo"], "av-bold", 23, P["f_text"]))
     bx = rx0 + width(s["repo"], "av-bold", 23) + 18
@@ -1357,8 +1388,8 @@ def window(x, y, w, h, s):
     o += disc("model", cx0 + 44, my, DR - 2)
     o.append(txt(cx0 + 70, my + 7, s["model"], "av-demi", 20, P["f_text"]))
     o.append(icon("chev", cx0 + 70 + width(s["model"], "av-demi", 20) + 12, my, 16, P["f_mute"], sw=2.6))
-    o.append(f'<circle cx="{px0 - 40}" cy="{my}" r="16" fill="{P["card"]}"/>')
-    o.append(icon("send", px0 - 40, my, 18, P["f_bg"], sw=3))
+    o.append(f'<circle cx="{px0 - 40}" cy="{my}" r="16" fill="{P["btn"]}"/>')
+    o.append(icon("send", px0 - 40, my, 18, P["on_btn"], sw=3))
     # panes: browser, diff, terminal, stacked, each with a header
     o.append(rect(px0, y + tb, 2, h - tb, P["f_hair"]))
     ph = (h - tb) / 3
@@ -1376,8 +1407,8 @@ def window(x, y, w, h, s):
             bh_ = ph - hh - 12
             o.append(rect(bx0, body, bw, bh_, P["card"], r=8))
             fx, fy = bx0 + 18, body + bh_ / 2
-            o.append(rect(fx, fy - 13, 110, 8, P["soft"], r=4))
-            o.append(rect(fx, fy + 1, bw - 150, 12, P["soft"], r=4))
+            o.append(rect(fx, fy - 13, 110, 8, P["card_fill"], r=4))
+            o.append(rect(fx, fy + 1, bw - 150, 12, P["card_fill"], r=4))
             o.append(rect(bx0 + bw - 96, fy - 13, 78, 26, P["card_head"], r=7))
         elif kind == "diff":                # one line out, one in
             rows = [("-", P["f_hair"], 150), ("+", P["diff_add"], 210)]
@@ -1851,6 +1882,7 @@ def mark_uri(height):
     return "data:image/png;base64," + base64.b64encode(png).decode()
 
 
+@tint_surface
 def close():
     """The end card. Kicker, then the headline set like the cover's title, the last words in the
     cover's white speech bubble (the deck opens and closes on it); three rows, an icon each; the logo
