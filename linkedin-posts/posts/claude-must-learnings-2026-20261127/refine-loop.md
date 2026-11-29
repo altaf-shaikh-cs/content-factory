@@ -329,3 +329,35 @@ on your team." (the old line read as a dig at the reader), 09 tool tag "Claude C
 
 Captions rewritten for the carousel (round 1's caption is superseded); each works without Altaf's real
 moment and offers one optional line, marked `[[OPTIONAL, ALTAF: ...]]`.
+
+## Reel, iteration 1 — 2026-11-29
+
+**Ask (Altaf, 2026-11-29):** the LinkedIn carousel is posted. On Instagram, a Reel instead of the image
+carousel: the topics as one flow, motion graphics, lighter and more fun, from the carousel's structure.
+His own caption is the Reel caption ([ready/instagram/caption.md](./ready/instagram/caption.md)), kept word for
+word with four open flags.
+
+**Built:** [reel/storyboard.md](./reel/storyboard.md) (words: content-lead) → [reel/index.html](./reel/index.html)
+and [reel/cover.html](./reel/cover.html) (motion: design-lead), rebuilt with `bash reel/render.sh`.
+
+| | |
+|---|---|
+| Export | `reel/exports/reel-v1.mp4`: H.264 High, yuv420p, 1080x1920, 30 fps, 38.0 s, silent AAC, +faststart, 3.0 MB |
+| Cover | `reel/exports/cover-v1.png`: 1080x1920, every word inside y 300 to 1620 (the 3:4 grid crop) |
+| Renderer | HyperFrames 0.8.128, WAAPI adapter (no GSAP, no CDN); components redrawn at reel scale, since the slide SVGs set in-frame text at 15 to 33 px, under the 36 px floor |
+| Hook | A, "CLAUDE IS NOT A CHAT BOX." over a chat bubble that breaks into the six features at 1.0 s. Not chosen: B "Stop using Claude like a chat box" (repeats the caption's first line), C "6 Claude features to learn before 2026 ends" (no tension) |
+| Audio | silent export on a 120 BPM beat map (every cut and key hit on a 0.5 s grid), for trending audio added in the app. No voiceover: only macOS `say` is installed, no premium voice. No music: no licensed bed in the project |
+| Critique | design-lead, 5 rounds, three blind critics on round 3: pass. DOM probe: 0 words outside the content box (x 72 to 940, y 260 to 1480) at rest, 0 under 36 px; slop-scan 0 |
+
+**Open for iteration 2 (from the critique and the blind critics):**
+1. Each payoff gets about 2.5 s of readable time; a viewer needs a second loop. Lengthen the holds or cut one beat's setup.
+2. The closed laptop (03) and the battery meter (04) need to read without their labels.
+3. "6 features" against 01 to 05 plus BONUS makes viewers count; say "5 features + 1 bonus" or number the bonus 06.
+4. Beat 1 shows no Claude action (slide 03's prompt is not in the storyboard); add one ask.
+5. The close's Save icon sits at the left; Instagram's save button is on the right rail. Point to it.
+6. "renews the token" worries a junior reader; consider "fixes the token".
+7. Nothing says where each feature lives (chat, desktop app, terminal) or which plan; a small surface tag per beat.
+8. A loop: end on a frame that cuts cleanly back into the bubble.
+
+Facts: two rows added (R7-01 the CSV sample rows, R7-02 the compressed lines). No emoji, no stat, no
+company or internal tool name.
