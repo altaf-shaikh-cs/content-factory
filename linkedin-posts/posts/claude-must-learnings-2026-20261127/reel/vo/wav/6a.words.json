@@ -1,0 +1,32 @@
+[
+  {
+    "text": "and",
+    "start": 0.13,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "the",
+    "start": 0.25,
+    "end": 0.5,
+    "id": "w1"
+  },
+  {
+    "text": "bonus",
+    "start": 0.5,
+    "end": 0.88,
+    "id": "w2"
+  },
+  {
+    "text": "background",
+    "start": 1.19,
+    "end": 1.77,
+    "id": "w3"
+  },
+  {
+    "text": "sub-agents.",
+    "start": 1.77,
+    "end": 2.7,
+    "id": "w4"
+  }
+]

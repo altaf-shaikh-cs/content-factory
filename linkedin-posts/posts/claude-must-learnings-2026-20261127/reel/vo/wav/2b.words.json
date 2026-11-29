@@ -1,0 +1,116 @@
+[
+  {
+    "text": "Paste",
+    "start": 0.04,
+    "end": 0.58,
+    "id": "w0"
+  },
+  {
+    "text": "a",
+    "start": 0.6,
+    "end": 0.72,
+    "id": "w1"
+  },
+  {
+    "text": "CSV",
+    "start": 0.72,
+    "end": 1.08,
+    "id": "w2"
+  },
+  {
+    "text": "of",
+    "start": 1.08,
+    "end": 1.32,
+    "id": "w3"
+  },
+  {
+    "text": "your",
+    "start": 1.32,
+    "end": 1.8,
+    "id": "w4"
+  },
+  {
+    "text": "CI",
+    "start": 1.8,
+    "end": 2.04,
+    "id": "w5"
+  },
+  {
+    "text": "builds,",
+    "start": 2.04,
+    "end": 3.02,
+    "id": "w6"
+  },
+  {
+    "text": "ask",
+    "start": 3.04,
+    "end": 3.27,
+    "id": "w7"
+  },
+  {
+    "text": "for",
+    "start": 3.42,
+    "end": 3.58,
+    "id": "w8"
+  },
+  {
+    "text": "a",
+    "start": 3.58,
+    "end": 3.67,
+    "id": "w9"
+  },
+  {
+    "text": "dashboard,",
+    "start": 3.67,
+    "end": 4.7,
+    "id": "w10"
+  },
+  {
+    "text": "and",
+    "start": 4.74,
+    "end": 4.93,
+    "id": "w11"
+  },
+  {
+    "text": "get",
+    "start": 4.93,
+    "end": 5.16,
+    "id": "w12"
+  },
+  {
+    "text": "one",
+    "start": 5.16,
+    "end": 5.39,
+    "id": "w13"
+  },
+  {
+    "text": "you",
+    "start": 5.39,
+    "end": 5.62,
+    "id": "w14"
+  },
+  {
+    "text": "can",
+    "start": 5.62,
+    "end": 5.84,
+    "id": "w15"
+  },
+  {
+    "text": "use",
+    "start": 5.85,
+    "end": 6.08,
+    "id": "w16"
+  },
+  {
+    "text": "and",
+    "start": 6.08,
+    "end": 6.31,
+    "id": "w17"
+  },
+  {
+    "text": "share.",
+    "start": 6.31,
+    "end": 6.96,
+    "id": "w18"
+  }
+]

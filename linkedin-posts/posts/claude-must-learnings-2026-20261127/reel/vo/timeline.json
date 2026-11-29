@@ -1,0 +1,1275 @@
+{
+ "voice": "am_michael",
+ "fps": 30,
+ "total": 95.859,
+ "beats": [
+  {
+   "id": "h1",
+   "start": 0.0,
+   "vo_start": 0.0,
+   "vo_end": 2.027,
+   "end": 2.477,
+   "label": false,
+   "text": "Claude is not a chat box.",
+   "words": [
+    {
+     "w": "Claude",
+     "start": 0.11,
+     "end": 0.48
+    },
+    {
+     "w": "is",
+     "start": 0.49,
+     "end": 0.64
+    },
+    {
+     "w": "not",
+     "start": 0.64,
+     "end": 0.89
+    },
+    {
+     "w": "a",
+     "start": 0.89,
+     "end": 1.01
+    },
+    {
+     "w": "chat",
+     "start": 1.01,
+     "end": 1.26
+    },
+    {
+     "w": "box.",
+     "start": 1.35,
+     "end": 1.8
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "start": 2.477,
+   "vo_start": 2.557,
+   "vo_end": 8.722,
+   "end": 9.422,
+   "label": false,
+   "text": "Here are five features, plus one bonus, to learn before 2026 ends.",
+   "words": [
+    {
+     "w": "Here",
+     "start": 2.737,
+     "end": 2.877
+    },
+    {
+     "w": "are",
+     "start": 2.877,
+     "end": 2.997
+    },
+    {
+     "w": "five",
+     "start": 3.157,
+     "end": 3.417
+    },
+    {
+     "w": "features,",
+     "start": 3.447,
+     "end": 4.097
+    },
+    {
+     "w": "plus",
+     "start": 4.407,
+     "end": 4.717
+    },
+    {
+     "w": "one",
+     "start": 4.717,
+     "end": 5.077
+    },
+    {
+     "w": "bonus,",
+     "start": 5.077,
+     "end": 5.857
+    },
+    {
+     "w": "to",
+     "start": 5.867,
+     "end": 6.037
+    },
+    {
+     "w": "learn",
+     "start": 6.037,
+     "end": 6.427
+    },
+    {
+     "w": "before",
+     "start": 6.537,
+     "end": 6.947
+    },
+    {
+     "w": "2026",
+     "start": 7.047,
+     "end": 8.147
+    },
+    {
+     "w": "ends.",
+     "start": 8.147,
+     "end": 8.557
+    }
+   ]
+  },
+  {
+   "id": "1a",
+   "start": 9.422,
+   "vo_start": 9.502,
+   "vo_end": 14.366,
+   "end": 14.816,
+   "label": true,
+   "text": "One: Claude Code puts your editor, terminal and browser in one window.",
+   "words": [
+    {
+     "w": "One:",
+     "start": 9.602,
+     "end": 9.782
+    },
+    {
+     "w": "Claude",
+     "start": 9.782,
+     "end": 10.342
+    },
+    {
+     "w": "Code",
+     "start": 10.342,
+     "end": 10.712
+    },
+    {
+     "w": "puts",
+     "start": 10.712,
+     "end": 11.082
+    },
+    {
+     "w": "your",
+     "start": 11.082,
+     "end": 11.452
+    },
+    {
+     "w": "editor,",
+     "start": 11.452,
+     "end": 12.082
+    },
+    {
+     "w": "terminal",
+     "start": 12.132,
+     "end": 12.762
+    },
+    {
+     "w": "and",
+     "start": 12.772,
+     "end": 12.942
+    },
+    {
+     "w": "browser",
+     "start": 12.942,
+     "end": 13.332
+    },
+    {
+     "w": "in",
+     "start": 13.352,
+     "end": 13.532
+    },
+    {
+     "w": "one",
+     "start": 13.532,
+     "end": 13.822
+    },
+    {
+     "w": "window.",
+     "start": 13.822,
+     "end": 14.302
+    }
+   ]
+  },
+  {
+   "id": "1b",
+   "start": 14.816,
+   "vo_start": 14.896,
+   "vo_end": 21.189,
+   "end": 21.889,
+   "label": false,
+   "text": "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again.",
+   "words": [
+    {
+     "w": "Ask",
+     "start": 15.026,
+     "end": 15.206
+    },
+    {
+     "w": "it",
+     "start": 15.206,
+     "end": 15.406
+    },
+    {
+     "w": "to",
+     "start": 15.406,
+     "end": 15.566
+    },
+    {
+     "w": "fix",
+     "start": 15.676,
+     "end": 15.916
+    },
+    {
+     "w": "a",
+     "start": 15.916,
+     "end": 16.126
+    },
+    {
+     "w": "failing",
+     "start": 16.126,
+     "end": 16.746
+    },
+    {
+     "w": "test,",
+     "start": 16.746,
+     "end": 16.946
+    },
+    {
+     "w": "and",
+     "start": 17.386,
+     "end": 17.506
+    },
+    {
+     "w": "it",
+     "start": 17.506,
+     "end": 17.716
+    },
+    {
+     "w": "runs",
+     "start": 17.716,
+     "end": 18.116
+    },
+    {
+     "w": "the",
+     "start": 18.146,
+     "end": 18.446
+    },
+    {
+     "w": "test,",
+     "start": 18.446,
+     "end": 19.016
+    },
+    {
+     "w": "edits",
+     "start": 19.016,
+     "end": 19.296
+    },
+    {
+     "w": "the",
+     "start": 19.376,
+     "end": 19.506
+    },
+    {
+     "w": "code,",
+     "start": 19.506,
+     "end": 19.896
+    },
+    {
+     "w": "and",
+     "start": 19.896,
+     "end": 20.106
+    },
+    {
+     "w": "runs",
+     "start": 20.106,
+     "end": 20.386
+    },
+    {
+     "w": "it",
+     "start": 20.386,
+     "end": 20.526
+    },
+    {
+     "w": "again.",
+     "start": 20.526,
+     "end": 21.186
+    }
+   ]
+  },
+  {
+   "id": "2a",
+   "start": 21.889,
+   "vo_start": 21.969,
+   "vo_end": 25.532,
+   "end": 25.982,
+   "label": true,
+   "text": "Two: Artifacts. Ask for a thing, not an answer.",
+   "words": [
+    {
+     "w": "Two:",
+     "start": 21.969,
+     "end": 22.239
+    },
+    {
+     "w": "Artifacts.",
+     "start": 22.239,
+     "end": 23.629
+    },
+    {
+     "w": "Ask",
+     "start": 23.629,
+     "end": 23.879
+    },
+    {
+     "w": "for",
+     "start": 23.879,
+     "end": 24.039
+    },
+    {
+     "w": "a",
+     "start": 24.039,
+     "end": 24.149
+    },
+    {
+     "w": "thing,",
+     "start": 24.149,
+     "end": 24.469
+    },
+    {
+     "w": "not",
+     "start": 24.469,
+     "end": 24.649
+    },
+    {
+     "w": "an",
+     "start": 24.699,
+     "end": 24.819
+    },
+    {
+     "w": "answer.",
+     "start": 24.819,
+     "end": 25.279
+    }
+   ]
+  },
+  {
+   "id": "2b",
+   "start": 25.982,
+   "vo_start": 26.062,
+   "vo_end": 32.889,
+   "end": 33.589,
+   "label": false,
+   "text": "Paste a CSV of your CI builds, ask for a dashboard, and get one you can use and share.",
+   "words": [
+    {
+     "w": "Paste",
+     "start": 26.102,
+     "end": 26.642
+    },
+    {
+     "w": "a",
+     "start": 26.662,
+     "end": 26.782
+    },
+    {
+     "w": "CSV",
+     "start": 26.782,
+     "end": 27.142
+    },
+    {
+     "w": "of",
+     "start": 27.142,
+     "end": 27.382
+    },
+    {
+     "w": "your",
+     "start": 27.382,
+     "end": 27.862
+    },
+    {
+     "w": "CI",
+     "start": 27.862,
+     "end": 28.102
+    },
+    {
+     "w": "builds,",
+     "start": 28.102,
+     "end": 29.082
+    },
+    {
+     "w": "ask",
+     "start": 29.102,
+     "end": 29.332
+    },
+    {
+     "w": "for",
+     "start": 29.482,
+     "end": 29.642
+    },
+    {
+     "w": "a",
+     "start": 29.642,
+     "end": 29.732
+    },
+    {
+     "w": "dashboard,",
+     "start": 29.732,
+     "end": 30.762
+    },
+    {
+     "w": "and",
+     "start": 30.802,
+     "end": 30.992
+    },
+    {
+     "w": "get",
+     "start": 30.992,
+     "end": 31.222
+    },
+    {
+     "w": "one",
+     "start": 31.222,
+     "end": 31.452
+    },
+    {
+     "w": "you",
+     "start": 31.452,
+     "end": 31.682
+    },
+    {
+     "w": "can",
+     "start": 31.682,
+     "end": 31.902
+    },
+    {
+     "w": "use",
+     "start": 31.912,
+     "end": 32.142
+    },
+    {
+     "w": "and",
+     "start": 32.142,
+     "end": 32.372
+    },
+    {
+     "w": "share.",
+     "start": 32.372,
+     "end": 33.022
+    }
+   ]
+  },
+  {
+   "id": "3a",
+   "start": 33.589,
+   "vo_start": 33.669,
+   "vo_end": 38.533,
+   "end": 38.983,
+   "label": true,
+   "text": "Three: Scheduled tasks. A prompt plus a trigger, running in the cloud.",
+   "words": [
+    {
+     "w": "Three:",
+     "start": 33.819,
+     "end": 34.229
+    },
+    {
+     "w": "Scheduled",
+     "start": 34.229,
+     "end": 35.239
+    },
+    {
+     "w": "tasks.",
+     "start": 35.239,
+     "end": 35.939
+    },
+    {
+     "w": "A",
+     "start": 35.939,
+     "end": 35.999
+    },
+    {
+     "w": "prompt",
+     "start": 35.999,
+     "end": 36.199
+    },
+    {
+     "w": "plus",
+     "start": 36.349,
+     "end": 36.549
+    },
+    {
+     "w": "a",
+     "start": 36.549,
+     "end": 36.639
+    },
+    {
+     "w": "trigger,",
+     "start": 36.639,
+     "end": 37.069
+    },
+    {
+     "w": "running",
+     "start": 37.189,
+     "end": 37.589
+    },
+    {
+     "w": "in",
+     "start": 37.589,
+     "end": 37.669
+    },
+    {
+     "w": "the",
+     "start": 37.669,
+     "end": 37.839
+    },
+    {
+     "w": "cloud.",
+     "start": 37.839,
+     "end": 38.469
+    }
+   ]
+  },
+  {
+   "id": "3b",
+   "start": 38.983,
+   "vo_start": 39.063,
+   "vo_end": 46.807,
+   "end": 47.507,
+   "label": false,
+   "text": "Schedule a PR review every morning at 9, and it's waiting at standup, even with the laptop closed.",
+   "words": [
+    {
+     "w": "Schedule",
+     "start": 39.113,
+     "end": 39.883
+    },
+    {
+     "w": "a",
+     "start": 39.903,
+     "end": 40.013
+    },
+    {
+     "w": "PR",
+     "start": 40.013,
+     "end": 40.223
+    },
+    {
+     "w": "review",
+     "start": 40.223,
+     "end": 40.863
+    },
+    {
+     "w": "every",
+     "start": 40.863,
+     "end": 41.393
+    },
+    {
+     "w": "morning",
+     "start": 41.393,
+     "end": 42.133
+    },
+    {
+     "w": "at",
+     "start": 42.133,
+     "end": 42.213
+    },
+    {
+     "w": "9,",
+     "start": 42.213,
+     "end": 42.883
+    },
+    {
+     "w": "and",
+     "start": 42.883,
+     "end": 43.073
+    },
+    {
+     "w": "it's",
+     "start": 43.073,
+     "end": 43.393
+    },
+    {
+     "w": "waiting",
+     "start": 43.393,
+     "end": 43.973
+    },
+    {
+     "w": "at",
+     "start": 43.973,
+     "end": 44.133
+    },
+    {
+     "w": "standup,",
+     "start": 44.133,
+     "end": 44.973
+    },
+    {
+     "w": "even",
+     "start": 44.973,
+     "end": 45.273
+    },
+    {
+     "w": "with",
+     "start": 45.273,
+     "end": 45.573
+    },
+    {
+     "w": "the",
+     "start": 45.573,
+     "end": 45.793
+    },
+    {
+     "w": "laptop",
+     "start": 45.793,
+     "end": 45.953
+    },
+    {
+     "w": "closed.",
+     "start": 46.613,
+     "end": 46.943
+    }
+   ]
+  },
+  {
+   "id": "4a",
+   "start": 47.507,
+   "vo_start": 47.587,
+   "vo_end": 51.661,
+   "end": 52.111,
+   "label": true,
+   "text": "Four: Connectors plug Claude into the tools you already use.",
+   "words": [
+    {
+     "w": "Four:",
+     "start": 47.747,
+     "end": 47.997
+    },
+    {
+     "w": "Connectors",
+     "start": 48.257,
+     "end": 48.807
+    },
+    {
+     "w": "plug",
+     "start": 48.897,
+     "end": 49.237
+    },
+    {
+     "w": "Claude",
+     "start": 49.237,
+     "end": 49.587
+    },
+    {
+     "w": "into",
+     "start": 49.587,
+     "end": 49.837
+    },
+    {
+     "w": "the",
+     "start": 49.907,
+     "end": 50.047
+    },
+    {
+     "w": "tools",
+     "start": 50.047,
+     "end": 50.367
+    },
+    {
+     "w": "you",
+     "start": 50.427,
+     "end": 50.657
+    },
+    {
+     "w": "already",
+     "start": 50.657,
+     "end": 51.277
+    },
+    {
+     "w": "use.",
+     "start": 51.287,
+     "end": 51.657
+    }
+   ]
+  },
+  {
+   "id": "4b",
+   "start": 52.111,
+   "vo_start": 52.191,
+   "vo_end": 58.229,
+   "end": 58.929,
+   "label": false,
+   "text": "It reads the ticket, makes the change, opens the PR, and moves the ticket to review.",
+   "words": [
+    {
+     "w": "It",
+     "start": 52.331,
+     "end": 52.341
+    },
+    {
+     "w": "reads",
+     "start": 52.341,
+     "end": 52.721
+    },
+    {
+     "w": "the",
+     "start": 52.721,
+     "end": 52.941
+    },
+    {
+     "w": "ticket,",
+     "start": 52.941,
+     "end": 53.591
+    },
+    {
+     "w": "makes",
+     "start": 53.661,
+     "end": 54.011
+    },
+    {
+     "w": "the",
+     "start": 54.071,
+     "end": 54.281
+    },
+    {
+     "w": "change,",
+     "start": 54.281,
+     "end": 54.981
+    },
+    {
+     "w": "opens",
+     "start": 55.101,
+     "end": 55.581
+    },
+    {
+     "w": "the",
+     "start": 55.581,
+     "end": 55.941
+    },
+    {
+     "w": "PR,",
+     "start": 55.941,
+     "end": 56.331
+    },
+    {
+     "w": "and",
+     "start": 56.331,
+     "end": 56.551
+    },
+    {
+     "w": "moves",
+     "start": 56.551,
+     "end": 56.891
+    },
+    {
+     "w": "the",
+     "start": 56.951,
+     "end": 57.141
+    },
+    {
+     "w": "ticket",
+     "start": 57.141,
+     "end": 57.581
+    },
+    {
+     "w": "to",
+     "start": 57.581,
+     "end": 57.721
+    },
+    {
+     "w": "review.",
+     "start": 57.721,
+     "end": 58.221
+    }
+   ]
+  },
+  {
+   "id": "5a",
+   "start": 58.929,
+   "vo_start": 59.009,
+   "vo_end": 64.406,
+   "end": 64.856,
+   "label": true,
+   "text": "Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set.",
+   "words": [
+    {
+     "w": "Five:",
+     "start": 59.159,
+     "end": 59.499
+    },
+    {
+     "w": "Plugins.",
+     "start": 59.639,
+     "end": 60.689
+    },
+    {
+     "w": "A",
+     "start": 60.709,
+     "end": 60.739
+    },
+    {
+     "w": "connector",
+     "start": 60.739,
+     "end": 61.269
+    },
+    {
+     "w": "gives",
+     "start": 61.269,
+     "end": 61.549
+    },
+    {
+     "w": "Claude",
+     "start": 61.619,
+     "end": 61.929
+    },
+    {
+     "w": "a",
+     "start": 61.929,
+     "end": 62.049
+    },
+    {
+     "w": "tool;",
+     "start": 62.049,
+     "end": 62.689
+    },
+    {
+     "w": "a",
+     "start": 62.749,
+     "end": 62.829
+    },
+    {
+     "w": "plugin",
+     "start": 62.829,
+     "end": 63.069
+    },
+    {
+     "w": "gives",
+     "start": 63.069,
+     "end": 63.329
+    },
+    {
+     "w": "it",
+     "start": 63.329,
+     "end": 63.489
+    },
+    {
+     "w": "a",
+     "start": 63.489,
+     "end": 63.569
+    },
+    {
+     "w": "skill",
+     "start": 63.569,
+     "end": 63.959
+    },
+    {
+     "w": "set.",
+     "start": 63.959,
+     "end": 64.289
+    }
+   ]
+  },
+  {
+   "id": "5b",
+   "start": 64.856,
+   "vo_start": 64.936,
+   "vo_end": 68.691,
+   "end": 69.391,
+   "label": false,
+   "text": "One install, and your whole team runs the same setup.",
+   "words": [
+    {
+     "w": "One",
+     "start": 65.076,
+     "end": 65.296
+    },
+    {
+     "w": "install,",
+     "start": 65.296,
+     "end": 66.276
+    },
+    {
+     "w": "and",
+     "start": 66.286,
+     "end": 66.456
+    },
+    {
+     "w": "your",
+     "start": 66.456,
+     "end": 66.696
+    },
+    {
+     "w": "whole",
+     "start": 66.696,
+     "end": 66.996
+    },
+    {
+     "w": "team",
+     "start": 66.996,
+     "end": 67.256
+    },
+    {
+     "w": "runs",
+     "start": 67.256,
+     "end": 67.606
+    },
+    {
+     "w": "the",
+     "start": 67.686,
+     "end": 67.886
+    },
+    {
+     "w": "same",
+     "start": 67.886,
+     "end": 68.246
+    },
+    {
+     "w": "setup.",
+     "start": 68.246,
+     "end": 68.686
+    }
+   ]
+  },
+  {
+   "id": "6a",
+   "start": 69.391,
+   "vo_start": 69.471,
+   "vo_end": 72.18,
+   "end": 72.63,
+   "label": true,
+   "text": "And the bonus: background subagents.",
+   "words": [
+    {
+     "w": "And",
+     "start": 69.601,
+     "end": 69.721
+    },
+    {
+     "w": "the",
+     "start": 69.721,
+     "end": 69.971
+    },
+    {
+     "w": "bonus:",
+     "start": 69.971,
+     "end": 70.351
+    },
+    {
+     "w": "background",
+     "start": 70.661,
+     "end": 71.241
+    },
+    {
+     "w": "subagents.",
+     "start": 71.241,
+     "end": 72.171
+    }
+   ]
+  },
+  {
+   "id": "6b",
+   "start": 72.63,
+   "vo_start": 72.71,
+   "vo_end": 77.382,
+   "end": 77.832,
+   "label": false,
+   "text": "Something breaks mid-feature? Hand it off to a subagent, and keep building.",
+   "words": [
+    {
+     "w": "Something",
+     "start": 72.77,
+     "end": 73.41
+    },
+    {
+     "w": "breaks",
+     "start": 73.41,
+     "end": 73.9
+    },
+    {
+     "w": "mid-feature?",
+     "start": 73.9,
+     "end": 74.79
+    },
+    {
+     "w": "Hand",
+     "start": 74.86,
+     "end": 75.06
+    },
+    {
+     "w": "it",
+     "start": 75.14,
+     "end": 75.22
+    },
+    {
+     "w": "off",
+     "start": 75.22,
+     "end": 75.44
+    },
+    {
+     "w": "to",
+     "start": 75.44,
+     "end": 75.58
+    },
+    {
+     "w": "a",
+     "start": 75.58,
+     "end": 75.66
+    },
+    {
+     "w": "subagent,",
+     "start": 75.66,
+     "end": 76.32
+    },
+    {
+     "w": "and",
+     "start": 76.32,
+     "end": 76.57
+    },
+    {
+     "w": "keep",
+     "start": 76.63,
+     "end": 76.77
+    },
+    {
+     "w": "building.",
+     "start": 76.94,
+     "end": 77.37
+    }
+   ]
+  },
+  {
+   "id": "6c",
+   "start": 77.832,
+   "vo_start": 77.912,
+   "vo_end": 83.651,
+   "end": 84.351,
+   "label": false,
+   "text": "It reads the CI log, finds what broke, reruns the tests, and reports back.",
+   "words": [
+    {
+     "w": "It",
+     "start": 78.032,
+     "end": 78.152
+    },
+    {
+     "w": "reads",
+     "start": 78.152,
+     "end": 78.702
+    },
+    {
+     "w": "the",
+     "start": 78.702,
+     "end": 79.042
+    },
+    {
+     "w": "CI",
+     "start": 79.042,
+     "end": 79.262
+    },
+    {
+     "w": "log,",
+     "start": 79.262,
+     "end": 79.602
+    },
+    {
+     "w": "finds",
+     "start": 80.012,
+     "end": 80.282
+    },
+    {
+     "w": "what",
+     "start": 80.282,
+     "end": 80.542
+    },
+    {
+     "w": "broke,",
+     "start": 80.642,
+     "end": 81.072
+    },
+    {
+     "w": "reruns",
+     "start": 81.302,
+     "end": 81.772
+    },
+    {
+     "w": "the",
+     "start": 81.772,
+     "end": 82.012
+    },
+    {
+     "w": "tests,",
+     "start": 82.052,
+     "end": 82.572
+    },
+    {
+     "w": "and",
+     "start": 82.572,
+     "end": 82.672
+    },
+    {
+     "w": "reports",
+     "start": 82.672,
+     "end": 83.252
+    },
+    {
+     "w": "back.",
+     "start": 83.252,
+     "end": 83.592
+    }
+   ]
+  },
+  {
+   "id": "o1",
+   "start": 84.351,
+   "vo_start": 84.431,
+   "vo_end": 86.82,
+   "end": 87.27,
+   "label": true,
+   "text": "Save this for your next Claude session.",
+   "words": [
+    {
+     "w": "Save",
+     "start": 84.531,
+     "end": 84.701
+    },
+    {
+     "w": "this",
+     "start": 84.701,
+     "end": 84.971
+    },
+    {
+     "w": "for",
+     "start": 84.971,
+     "end": 85.091
+    },
+    {
+     "w": "your",
+     "start": 85.191,
+     "end": 85.441
+    },
+    {
+     "w": "next",
+     "start": 85.441,
+     "end": 85.711
+    },
+    {
+     "w": "Claude",
+     "start": 85.711,
+     "end": 86.101
+    },
+    {
+     "w": "session.",
+     "start": 86.111,
+     "end": 86.691
+    }
+   ]
+  },
+  {
+   "id": "o2",
+   "start": 87.27,
+   "vo_start": 87.35,
+   "vo_end": 91.339,
+   "end": 91.789,
+   "label": false,
+   "text": "Send it to a dev who still uses Claude like a chat box.",
+   "words": [
+    {
+     "w": "Send",
+     "start": 87.44,
+     "end": 87.71
+    },
+    {
+     "w": "it",
+     "start": 87.71,
+     "end": 87.89
+    },
+    {
+     "w": "to",
+     "start": 87.89,
+     "end": 88.05
+    },
+    {
+     "w": "a",
+     "start": 88.1,
+     "end": 88.16
+    },
+    {
+     "w": "dev",
+     "start": 88.16,
+     "end": 88.36
+    },
+    {
+     "w": "who",
+     "start": 88.36,
+     "end": 88.74
+    },
+    {
+     "w": "still",
+     "start": 88.74,
+     "end": 89.15
+    },
+    {
+     "w": "uses",
+     "start": 89.15,
+     "end": 89.51
+    },
+    {
+     "w": "Claude",
+     "start": 89.51,
+     "end": 90.02
+    },
+    {
+     "w": "like",
+     "start": 90.06,
+     "end": 90.46
+    },
+    {
+     "w": "a",
+     "start": 90.46,
+     "end": 90.56
+    },
+    {
+     "w": "chat",
+     "start": 90.56,
+     "end": 90.94
+    },
+    {
+     "w": "box.",
+     "start": 90.94,
+     "end": 91.33
+    }
+   ]
+  },
+  {
+   "id": "o3",
+   "start": 91.789,
+   "vo_start": 91.869,
+   "vo_end": 94.259,
+   "end": 95.859,
+   "label": false,
+   "text": "And follow @teachmebro for more.",
+   "words": [
+    {
+     "w": "And",
+     "start": 92.029,
+     "end": 92.109
+    },
+    {
+     "w": "follow",
+     "start": 92.109,
+     "end": 92.599
+    },
+    {
+     "w": "@teachmebro",
+     "start": 92.599,
+     "end": 93.409
+    },
+    {
+     "w": "for",
+     "start": 93.409,
+     "end": 93.649
+    },
+    {
+     "w": "more.",
+     "start": 93.649,
+     "end": 94.019
+    }
+   ]
+  }
+ ]
+}
