@@ -286,8 +286,7 @@ y 1530 (its bottom UI) or past x 940 (the right-rail buttons).
 |---|---|---|
 | Logo | 292-356, from x 72 | the mark on its 64 px white tile plus "TeachMeBro" in set type, on every beat; never scales |
 | Header | 380-444 | the item number and name, born in place |
-| Visual | 470-1384, x 98-914 | the beat's scene; inset 26 px so the punch-in still lands inside x 72-940 |
-| Progress line | 1400, x 72-924 | below |
+| Visual | 470-1400, x 98-914 | the beat's scene; inset 26 px so the punch-in still lands inside x 72-940 |
 | Captions | 1424-1512 | below |
 
 **One text layer per b-beat.** Header plus captions is the most a b-beat stacks; an ask chip over a
@@ -324,19 +323,15 @@ bro` / `@teachmebro`).
 **Music and SFX.** A bed 20 dB under the voice while anyone speaks, 11 dB under at the hook, 7 dB under
 after the last line, 0.3 s ramps, gaps under 1.2 s kept ducked. SFX about 16 dB under the voice: a soft
 whoosh as each item's header is born, a key press on each ask's send arrow, a quiet pop on Save and
-Send, one soft click on the Follow press. Nothing on the progress markers, the clock or the recap. Two-pass loudnorm to -14 LUFS,
+Send, one soft click on the Follow press. Nothing on the clock. Two-pass loudnorm to -14 LUFS,
 -1 dBTP (`audio/mix.py`). Music is either the factory's own synth (`synth_audio.py bgm`) or a track
 with a clean licence; every layer goes in `reel/audio-credits.md` with its source URL and licence.
 
-**Progress line (default on every Reel).** `components/progress-line.js` + `.css`, horizontal.
-
-| | |
-|---|---|
-| Position | y 1400 (8 px bar, 1396-1404), x 72-924: under the visual, above the captions, clear of the rail, inside the 4:5 and 3:4 crops. Never at the top (the logo is there) |
-| Fill | linear, left to right, 0 to 100 % over the whole Reel; a 22 px white head dot |
-| Colours | `#FFFFFF` on a `#6527D6` track (`--pl-fill`, `--pl-track`, `--pl-head`) |
-| Markers | a 32 px icon at each item's label beat (5 items, then a diamond for the bonus), lit as the head passes |
-| Recap | the same icon strip lifts off the line onto the end card |
+**Progress line: optional, off by default for an explainer Reel.** Simpler wins: the voice already
+counts the items, and a line with markers and a recap is one more thing to read (Altaf, v3
+storyboard). `components/progress-line.js` + `.css` stay for a Reel that needs one (a long tutorial,
+a countdown): horizontal at y 1400, x 72-924, filling left to right, icon markers at each item and a
+recap strip on the end card. Wire it in only when the brief asks for it.
 
 **Outro (Instagram).** No new scene for the asks: Save and Send play over the last payoff, dimmed.
 1. **Save** with a reason: "Save this for your next Claude session."
@@ -349,7 +344,7 @@ No arrows, pointers or drawn Instagram buttons. No credit line ("Made with ...")
 the cover or the caption. No "comment KEYWORD" unless a DM automation exists. The Reel then loops back
 to the hook.
 
-**Review before the render.** Pilot one beat in 2-3 caption and line variants (`pilot.sh`, one sheet),
+**Review before the render.** Pilot one beat in 2-3 caption variants (`pilot.sh`, one sheet),
 pick one, then `node reel/storyboard-review.mjs`: a still per beat at its key hit from the real
 composition, the bands drawn over, a cue table (VO, caption, SFX, time) and Approve / Reject / Notes
 saving `review-v3.json`, plus a timeline sheet. Altaf approves it; the full Reel renders once after.
