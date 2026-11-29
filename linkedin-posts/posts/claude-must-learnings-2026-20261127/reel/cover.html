@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Claude is not a chat box - reel cover v1</title>
+<!-- The Reel cover: a still for the profile grid. Every word sits inside x 72-1008, y 300-1620, so the
+     3:4 grid crop (y 240-1680) loses nothing. Same palette, fonts and bubble as index.html. -->
+<style>
+  @font-face { font-family: "TFut"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"); }
+  @font-face { font-family: "TAvB"; src: local("AvenirNext-Bold"), local("Avenir Next Bold"); }
+  @font-face { font-family: "TAvD"; src: local("AvenirNext-DemiBold"), local("Avenir Next Demi Bold"); }
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #root {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background-color: #7C3AED;
+    /* deck-r6.py's grid cell: one 54 px square, its top and left edges stroked 1.5 px in the grid purple */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Cpath d='M54 0 H0 V54' fill='none' stroke='%238445EF' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-size: 54px 54px;
+  }
+  .abs { position: absolute; }
+  .ht { position: absolute; left: 72px; font-family: "TFut"; font-size: 184px; line-height: 166px; text-transform: uppercase; white-space: nowrap; }
+  #sub { left: 72px; top: 1176px; width: 936px; font-family: "TAvD"; font-size: 52px; line-height: 62px; text-wrap: balance; }
+  #band { left: 72px; top: 1344px; width: 936px; height: 264px; border-radius: 24px; background: #2E1065; }
+  .it { position: absolute; font-family: "TAvD"; font-size: 38px; line-height: 48px; white-space: nowrap; }
+  .it b { font-family: "TAvB"; font-weight: normal; color: #C4B5FD; display: inline-block; width: 62px; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="ht" style="top:340px">Claude is</div>
+  <div class="ht" style="top:504px">not a</div>
+  <div class="ht" style="top:668px">chat box.</div>
+
+  <div class="abs" style="left:320px;top:884px;width:440px;height:260px">
+    <svg aria-hidden="true" class="abs" style="left:0;top:0;transform:translate(-14px,6px) rotate(-5deg);transform-origin:30% 80%" width="440" height="260" viewBox="0 0 440 260">
+      <clipPath id="clipL"><polygon points="0,0 222,0 204,52 236,96 198,140 226,176 210,214 210,260 0,260" /></clipPath>
+      <g clip-path="url(#clipL)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" /><path d="M70 200 L70 258 L150 200 Z" fill="#fff" />
+        <circle cx="154" cy="107" r="15" fill="#7C3AED"/><circle cx="220" cy="107" r="15" fill="#7C3AED"/></g>
+    </svg>
+    <svg aria-hidden="true" class="abs" style="left:0;top:0;transform:translate(14px,-4px) rotate(5deg);transform-origin:70% 80%" width="440" height="260" viewBox="0 0 440 260">
+      <clipPath id="clipR"><polygon points="222,0 440,0 440,260 210,260 210,214 226,176 198,140 236,96 204,52" /></clipPath>
+      <g clip-path="url(#clipR)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" />
+        <circle cx="220" cy="107" r="15" fill="#7C3AED"/><circle cx="286" cy="107" r="15" fill="#7C3AED"/></g>
+    </svg>
+  </div>
+
+  <div id="sub" class="abs">6 features to learn before 2026 ends</div>
+
+  <div id="band" class="abs">
+    <div class="it" style="left:34px;top:34px"><b>01</b>Claude Code</div>
+    <div class="it" style="left:34px;top:108px"><b>02</b>Artifacts</div>
+    <div class="it" style="left:34px;top:182px"><b>03</b>Scheduled tasks</div>
+    <div class="it" style="left:432px;top:34px"><b>04</b>Connectors</div>
+    <div class="it" style="left:432px;top:108px"><b>05</b>Plugins</div>
+    <div class="it" style="left:432px;top:182px"><b>+1</b>Background subagents</div>
+  </div>
+</div>
+</body>
+</html>
