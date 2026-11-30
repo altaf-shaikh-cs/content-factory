@@ -13,6 +13,8 @@ Generates on-brand SVG images for any channel. Draws from a curated inspiration 
 
 **Carousels are not single images.** When the brief is a carousel (a LinkedIn document or an Instagram multi-image post), skip the style selection below and follow [`linkedin-posts/formats/carousel-playbook.md`](../../../linkedin-posts/formats/carousel-playbook.md): the TeachMeBro visual system (§7), platform specs (§8), the round-1 checklist (§10), and the `deck-r6.py` template (§11). Read it on every carousel, before the first slide.
 
+**A Reel made from a carousel** (logo band, captions, cover, motion) follows [`linkedin-posts/formats/carousel-playbook.md` §12](../../../linkedin-posts/formats/carousel-playbook.md), base v1, not the styles below.
+
 ---
 
 ## Project layout (reference)
