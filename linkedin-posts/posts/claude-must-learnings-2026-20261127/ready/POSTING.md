@@ -1,15 +1,36 @@
 # Posting notes: claude-must-learnings-2026 (for 2026-11-29, Sunday)
 
-**Update 2026-11-29:** LinkedIn posted by Altaf. Instagram takes a Reel instead of the 14 images:
-[../reel/exports/reel-v1.mp4](../reel/exports/reel-v1.mp4) (9:16, 38 s, silent, add trending audio in the app on the
-storyboard's 120 BPM beat map), cover [../reel/exports/cover-v1.png](../reel/exports/cover-v1.png), caption
-[instagram/caption.md](./instagram/caption.md) (Altaf's, with four open flags). The image steps below stay for reference.
+LinkedIn was posted by Altaf on 2026-11-29. **Instagram is a Reel**, approved by Altaf on 2026-11-30 ("Ready to
+post"). The 14 PNGs in `instagram/` are the superseded carousel pack; do not upload them.
+
+## Instagram Reel
+
+| File | What |
+|---|---|
+| [instagram/reel-claude-is-not-a-chat-box.mp4](./instagram/) | the Reel: 1080x1920 9:16, 30 fps, 2:58 (178.3 s, under Instagram's 3-minute Reel limit), voiceover and music mixed in at -14 LUFS. Local copy, gitignored; the tracked file is `../reel/exports/reel-v3b.mp4` |
+| [instagram/reel-cover.png](./instagram/) | the cover, 1080x1920; its title and six feature rows sit inside the 3:4 grid crop (y 300-1620). Local copy, gitignored |
+| [instagram/caption.md](./instagram/caption.md) | the caption, final (5 features plus 1 bonus; scheduled tasks "every morning at 9") |
+
+1. Move the .mp4 and the cover .png to the phone.
+2. Instagram > + > **Reel** > pick `reel-claude-is-not-a-chat-box.mp4`. Do not trim it, and add no filters or text:
+   the captions are burned in.
+3. **Audio:** none to add. The voice and the music bed are already in the file. The bed is original, made
+   by the factory's own synth, so it needs no licence and has no credit to show
+   ([../reel/audio-credits.md](../reel/audio-credits.md)). If you add trending audio anyway, keep the original
+   audio at full and the trending track very low, or the voice gets buried.
+4. **Cover:** Edit cover > Add from camera roll > `reel-cover.png`. In the **profile grid** preview (3:4), check
+   that the title "Claude is not a chat box" and the six feature rows are whole, with nothing cut at the top or bottom.
+5. **Caption:** paste everything between the two rules in `instagram/caption.md`.
+6. Keep "Share to feed" on. Optional alt text (Advanced settings > Accessibility): "A voiced explainer:
+   Claude is not a chat box. Five Claude features plus one bonus, each with an example: Claude Code,
+   Artifacts, Scheduled tasks, Connectors, Plugins, and background subagents."
+7. Share. Nothing here is scheduled or posted for you.
 
 Altaf posts both by hand. Nothing here is scheduled or published.
 
 | | LinkedIn | Instagram |
 |---|---|---|
-| Upload | [linkedin/Claude is not a chat box - 6 features to learn before 2026 ends.pdf](./linkedin/) (14 pages, logo palette) | [instagram/01-cover.png to 14-close.png](./instagram/) (1080x1350, classic #7C3AED palette) |
+| Upload | [linkedin/Claude is not a chat box - 6 features to learn before 2026 ends.pdf](./linkedin/) (14 pages, logo palette) | the Reel above |
 | Caption | [linkedin/caption.md](./linkedin/caption.md) | [instagram/caption.md](./instagram/caption.md) |
 | When (IST) | **Sunday 29 Nov, 9:00 to 10:00 AM** | **Sunday 29 Nov, 7:00 to 8:00 PM** |
 
@@ -30,10 +51,7 @@ hour you post, so the next import can answer it.
 1. **LinkedIn:** Start a post > Add a document > upload the PDF. When it asks for a document title, type
    "Claude is not a chat box - 6 features to learn before 2026 ends" (it is shown on the post). Paste
    the caption; keep or delete the `[[OPTIONAL ...]]` line, and make sure no brackets are left.
-2. **Instagram:** move the 14 PNGs to the phone in order (01 to 14). In the picker, select them in order
-   and tap the expand icon so the crop is 4:5 portrait, not square: the first image sets the ratio for all
-   14. Add alt text per image under Advanced settings > Accessibility if you want it on all slides; slide 1's
-   text is above. Paste the caption, same check on the optional line.
+2. **Instagram:** the Reel steps above.
 3. **After posting:** move this post from In Progress to published in `linkedin-posts/TODO.md`, and log
    it in the tracker at the next analytics import, judged on saves and capture rate (tracker rule 8:
    "Test carousel for real ... judge it on capture rate"). This is the account's first shipped carousel.
