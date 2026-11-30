@@ -97,21 +97,17 @@ def main():
     fade_out = np.clip((total - t) / FADE_OUT, 0, 1)
     bed = bed * (gain * fade_in * fade_out)[:, None].astype(np.float32)
 
-    # SFX: a soft whoosh into each new feature, a pop on each outro icon, a sparkle on the logo
+    # SFX: the composition's own cues (audio/cues.json, exported from index.html's REEL_CUES by
+    # audio/cues.mjs), so every sound lands on its key hit. "(quiet)" plays 6 dB lower.
     sfx = np.zeros((n, 2), np.float32)
     cues = []
-    for b in beats:
-        if b["label"] and not b["id"].startswith("o"):
-            cues.append(("whoosh-short.mp3", b["start"] - 0.08))
-        if b["id"] in ("o1", "o2"):
-            cues.append(("pop.mp3", b["start"] + 0.05))
-        if b["id"] == "o3":
-            cues.append(("sparkle.mp3", b["start"] + 0.05))
-    cues.append(("pop.mp3", beats[0]["vo_end"] - 0.1))   # the bubble cracks after the hook
-    for name, at in cues:
+    for c in json.load(open(os.path.join(HERE, "cues.json"))):
+        name = c["name"].replace("(quiet)", "").strip()
+        cues.append((name + ".mp3", c["t"], -6.0 if "(quiet)" in c["name"] else 0.0))
+    for name, at, trim in cues:
         clip = load(os.path.join(SFX_DIR, name))
         peak_db = 20 * np.log10(np.max(np.abs(clip)) + 1e-9)
-        place(sfx, clip, at, 10 ** ((vo_db + SFX_DB + 6 - peak_db) / 20))
+        place(sfx, clip, at, 10 ** ((vo_db + SFX_DB + 6 + trim - peak_db) / 20))
 
     mix = vo + bed + sfx
     raw = os.path.join(HERE, "mix-raw.wav")
