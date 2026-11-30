@@ -5,6 +5,8 @@ trigger: /video-gen-agent
 
 # /video-gen-agent
 
+**Not this agent:** a voiced Instagram Reel made from a carousel. That is [`linkedin-posts/formats/carousel-playbook.md` §12](../../../linkedin-posts/formats/carousel-playbook.md) (base v1): Kokoro voice, word captions, HyperFrames, a storyboard gate. This agent stays the silent 30-45 s explainer.
+
 Turns a finished post into a short explainer video. Animated text and charts on the factory's dark palette, silent, sized for a muted autoplay feed.
 
 **Project-side home:** `./agents/video-gen/`
