@@ -253,9 +253,99 @@ Every line here is something he caught in rounds 1 to 6.
 
 ## 12. Reels: the carousel as a voiced Reel
 
-When Instagram gets a Reel instead of the images, the carousel is the script's skeleton and the
-payoff devices are the visuals. Worked example: `posts/claude-must-learnings-2026-20261127/reel/`
-(v1 silent and too fast, v2 voice-led, v3 on one fixed frame; Altaf, 2026-11-29).
+**Base v1 (2026-11-30).** This section is the single source for making an Instagram Reel from a
+carousel, from zero to the quality of the approved worked example
+(`posts/claude-must-learnings-2026-20261127/reel/`, `exports/reel-v3b.mp4`: 29 beats, 178 s, Altaf
+"Ready to post"). Later iterations refine this flow; they don't restart it. Skills point here and
+never copy it.
+
+### The flow, in order
+
+1. **Coverage audit.** Write `reel/coverage-<v>.md` before the script, one table per slide. Each table
+   lists every detail the slide carries (use, example, chip, icon, payoff line, LEARN point, TRY IT
+   payoff) and the beat that carries it. Every detail goes into the Reel. It goes on screen, and it is
+   voiced where it carries meaning. The only exception is a row with a written reason. Add or extend
+   beats rather than drop a detail. Lists go on screen, and only their point is voiced, so the Reel
+   stays under Instagram's 3-minute limit. v3's first storyboard covered 32 of 112 details fully, and
+   Altaf rejected it ("you have skipped it").
+2. **Reference learning.** Watch YouTube references through the lab's `/watch` (transcript plus frame
+   sheets). Open Instagram references in the built-in browser with Altaf signed in, and watch each
+   one through, frame by frame. Keep only the picks that fit us, each with what it changes and why,
+   in `reel/inspiration-<v>.md`. Measure positions from frames (v3's caption band came from IG
+   DasapdCt6-A). Learning changes nothing in the Reel until Altaf has seen the picks.
+3. **Script and voice.** Write `reel/vo-script.md` and `vo/lines.json`, then run `vo/build-vo.py` to
+   get `vo/timeline.json` (Voiceover below). Every new line maps to a `04-fact-check.md` row, and the
+   fact-check gate applies.
+4. **One-beat pilot.** Render one beat in 2-3 variants (`pilot.sh`, one sheet). Pick one, and make it
+   the components' default.
+5. **Storyboard review gate.** `node reel/storyboard-review.mjs` builds `storyboard-<v>.html`: one still
+   per beat at its key hit (two where a beat changes state), taken from the real composition. Each
+   still has the safe-zone bands drawn over it, a cue table (VO, caption, SFX, time), and Approve /
+   Reject / Notes that save `review-<v>.json`. It also builds the timeline sheet. Use `--serve` to
+   serve it on :4173. Altaf reviews it, and his notes are applied and rebuilt in place. Nothing
+   renders in full before he says so.
+6. **Render once.** Make the bed at least as long as the Reel (`synth_audio.py bgm --duration`), run
+   `node audio/cues.mjs`, then `audio/mix.py`, then `V=<v> bash reel/render.sh`.
+7. **Check.** `render.sh` runs the probe (bands, overlaps, the 36 px floor, every exit; it stops the
+   render on a failure), ffprobe and ebur128 (target -14 LUFS), and adds a row to
+   `renders/render-log.tsv` (version, length, render seconds, date, guess). Look at a few frames
+   before saying it's done.
+8. **Posting pack.** Copy the approved render and its cover into `ready/instagram/` under clear names.
+   These copies are gitignored; the tracked file stays in `reel/exports/`. Add the final `caption.md`,
+   and the Reel steps in `ready/POSTING.md`: upload as a Reel, set the cover, check the 3:4 grid crop,
+   paste the caption, and the music note. Altaf posts it himself; nothing is ever posted from here.
+
+### Gates
+
+- **Fact-check gate.** Every spoken or shown claim maps to a `04-fact-check.md` row checked against
+  public docs. A feature is never given an undocumented trigger or ability. If Altaf's own wording
+  claims one, it is flagged back to him with the documented options, never shipped. The case: "PR
+  review runs on a Slack mention". Scheduled tasks fire on a schedule, an API call or a GitHub event,
+  so the Reel says "every morning at 9".
+- **Storyboard gate.** Altaf approves the storyboard before the full render. A review render he asks
+  for is not approval.
+- **No credit line, ever.** "Made with Claude Code" or anything like it never appears in the Reel, the
+  cover or the caption.
+
+### Altaf's taste rules
+
+- **Payoff over setup.** Show what the reader gets (a dashboard, a review waiting at standup), not
+  install steps or commands the tool runs for you.
+- **Glanceable.** Chips, tiles, meters and lanes, not paragraphs. If a line won't fit, it gets shorter;
+  the type never gets smaller.
+- **He decides the format.** Past numbers inform the call; they never overrule his.
+- **Longer is fine, rushed is not.** A 178 s Reel was approved. Each beat holds until its line
+  finishes, and a detail on screen for under about 2 s gets moved, not squeezed.
+- **Simpler wins.** If something only adds a thing to read (v3's progress line), it comes out.
+
+### Toolkit (paths relative to the worked example's `reel/`)
+
+| Path | What it does |
+|---|---|
+| `coverage-<v>.md` | the slide-by-slide audit: the input to the script |
+| `vo/lines.json`, `vo/build-vo.py` | voices each changed line with Kokoro, gets whisper word timings, writes `vo/timeline.json` |
+| `vo-script.md` | the script, each beat mapped to its slide and fact rows, plus the sound cues |
+| `capture/` (`ansi2html.py`, `README.md`) | the one real Claude Code screen, captured with `tmux capture-pane -e` from a demo repo with user settings skipped |
+| `prep.sh` | builds the generated assets (`assets/timeline.js`, the capture, the logo) from tracked sources |
+| `index.html` | the HyperFrames composition (WAAPI, paused, timeline-driven). It exposes `REEL_CUES`, `REEL_BANDS` and `REEL_CAPTIONS` |
+| `components/word-captions.js` | the phrase-karaoke caption box, with `holdOut` and `skip` |
+| `components/progress-line.js`, `.css` | the optional horizontal line with markers and a recap; off by default |
+| `cover.html` | the cover still, safe for the 3:4 crop |
+| `pilot.sh` | one beat in 2-3 variants, one sheet (`hyperframes compare`) |
+| `storyboard-review.mjs` | the storyboard page, `review-<v>.json`, and `exports/timeline-sheet-<v>.png`; `--serve` serves it on :4173 |
+| `shots.mjs`, `frames.sh` | stills straight from the composition, or key-hit grabs from a render, at 360 px |
+| `probe.mjs` | the band, overlap, floor and exit checks; `render.sh` stops on a failure |
+| `audio/cues.mjs` -> `audio/cues.json` | the SFX times, read from the composition's own cues |
+| `audio/mix.py` | voice, a ducked bed and the SFX, with two-pass loudnorm to -14 LUFS / -1 dBTP |
+| `.claude/skills/remotion-video/scripts/synth_audio.py bgm` | the original music bed, with no third-party rights (factory root) |
+| `render.sh` | runs prep, lint, probe, render, mux, the cover, ffprobe, loudness and the render-log row |
+| `audio-credits.md` | every sound, with its source and licence |
+
+**Next refinements (not done):** move the toolkit into one shared reel kit instead of a copy per post;
+measure reference style profiles; align music downbeats; write a delivery report; add a toolchain
+health check.
+
+### Defaults (locked by Altaf in v3)
 
 **Pacing rule.** One spoken sentence is one visual beat. The screen changes only when a new sentence
 starts and holds until it ends, plus a breath (0.45 s, or 0.6 s before a new item). Every key hit lands
@@ -287,13 +377,6 @@ half (v3: a 09:00 clock moves through one workday), so the items read as a story
 (ease-out-cubic) and releases over its last 6. The logo, header, line and captions never scale.
 
 **Exits.** Every element belongs to one beat (`data-own`) and is gone one frame after that beat ends.
-
-**Coverage first.** A Reel made from an existing carousel starts with a slide-by-slide coverage table
-(`reel/coverage-<v>.md`): every detail each slide carries (use, example, chip, icon, payoff line, LEARN
-point, TRY IT payoff) and the beat that carries it. Every detail goes into the Reel, on screen, and
-voiced where it carries meaning, unless a written reason on its row says why not. Add or extend beats
-rather than drop a detail; the Reel stays under Instagram's 3-minute limit by showing lists on screen
-and voicing only their point. v3's first storyboard covered 32 of 112 details fully, and Altaf rejected it.
 
 **Voiceover.** Write `reel/vo-script.md` in Altaf's voice: hook done in 2 s, items counted the way the
 carousel counts them ("five features, plus one bonus", never "6" over a 5 + 1 list), 140-160 words a
@@ -336,12 +419,6 @@ hidden, so the logo is never doubled. The Reel ends on the follow card, held to 
 close never brings back the hook's visual (Altaf, v3: the loop-back bubble read as a stray frame).
 No arrows, pointers or drawn Instagram buttons. No credit line ("Made with ...") anywhere: the Reel,
 the cover or the caption. No "comment KEYWORD" unless a DM automation exists.
-
-**Review before the render.** Pilot one beat in 2-3 caption variants (`pilot.sh`, one sheet),
-pick one, then `node reel/storyboard-review.mjs`: a still per beat at its key hit from the real
-composition, the bands drawn over, a cue table (VO, caption, SFX, time) and Approve / Reject / Notes
-saving `review-v3.json`, plus a timeline sheet. Altaf approves it; the full Reel renders once after.
-Every render appends version, length, render seconds and date to `renders/render-log.tsv`.
 
 **Specs.** 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, `+faststart`; words inside the frame
 bands above; the cover is a separate still with every word inside y 300-1620 (the 3:4 grid crop).
