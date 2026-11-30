@@ -400,3 +400,30 @@ because an open laptop under the caption "laptop closed" read as a contradiction
 5. "tool;" reads oddly as a caption; a full stop reads better.
 6. The caption numbers the bonus as 6 while the Reel says five plus one bonus.
 7. The highlight sometimes lands on filler words ("it", "a"); kept, because muted viewers use it to keep their place.
+
+## Reel, iteration 3 — 2026-11-29 to 2026-11-30: approved
+
+**Altaf's verdict on v3b (2026-11-30):** "Ready to post". He posts it himself.
+
+**How it got there:**
+1. **Locked before the build:** voice `am_michael`, captions placed as in his reference, a horizontal progress line, strict 9:16 bands, the TeachMeBro logo at the top, no credit line, and the Follow-button close.
+2. **Storyboard first:** a 3b pilot, then `reel/storyboard-v3.html` with Approve / Reject / Notes per beat.
+3. **His storyboard notes, in order:**
+   - Remove the progress line ("we are making things complex").
+   - Details from the carousel were dropped. `reel/coverage-v3.md` audited all 112 details: 32 were fully in the Reel, and 108 are in after the rebuild. The rebuild has 29 beats at 178.3 s.
+   - Move 1s's start steps into 1a.
+4. **On the first render (v3):** no loop-back bubble at the end, and the top logo hides while the follow card is on screen.
+5. **His calls:** 3b stays "every morning at 9", with no Slack-mention claim because it is not a documented trigger. 178 s as one Reel is approved.
+
+| | |
+|---|---|
+| Export | `reel/exports/reel-v3b.mp4`: H.264 High, 1080x1920, 30 fps, AAC 192k, 178.27 s, -14.2 LUFS, -0.8 dBFS peak |
+| Cover | `reel/exports/cover-v3b.png`, with 2026 EDITION and the six feature rows inside the 3:4 crop |
+| Checks | `probe.mjs --beats` PASS (29 beats, 28 exits, the bands, the 36 px floor); cover PASS; `renders/render-log.tsv` rows for v3 and v3b |
+| Posting pack | `ready/instagram/` (the Reel, its cover, `caption.md`), with the steps in `ready/POSTING.md` |
+
+**Rules promoted:**
+- Playbook §12 now holds the frame bands, the caption box, the optional progress line, one text layer per b-beat, the real capture, the punch-in, the exits, review before render, the coverage-first rule, and the close that ends on the follow card with the top logo hidden.
+- `instagram-reels/CLAUDE.md` rules 17 and 18.
+
+**Lesson:** when a Reel is made from a carousel, audit the carousel's coverage before writing the script. Storyboard v3 looked finished, but it was missing half the content, and only a slide-by-slide count showed it.
