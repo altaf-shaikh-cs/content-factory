@@ -809,27 +809,37 @@
   var a = B["1a"], b;
   header("hx1", a, B["1s"].end);
   vis("#v1a", a.start, a.end, 0.001);
+  // The four start steps light on "One: Claude Code." and stay up the whole beat; on "replaced" the Claude
+  // Code window replaces the editor; on "and I moved my day" the five past sessions move into its sidebar.
   (function () {
-    var ed = mk("#v1a", "win", "left:98px;top:560px;width:816px;height:700px;background:var(--raise)");
+    mk("#v1a", "lbl", "left:98px;top:500px", "Start");
+    var ST = [["desktop app", "one", 0], ["Code tab", "code", -0.1], ["open your repo folder", "code", 0.3], ["type what you want", "it", -0.2]];
+    ST.forEach(function (s, i) {
+      var r = mk("#v1a", "stp", "left:98px;top:" + (552 + i * 56) + "px", '<div class="b">' + (i + 1) + '</div><div class="t">' + s[0] + '</div><div class="on">' + (i + 1) + "</div>");
+      var t = W("1a", s[1]) + s[2];
+      A(r, [{ opacity: 0.35 }, { opacity: 1 }], t, 0.12, OUT);
+      A($(".on", r), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT);
+    });
+    var ed = mk("#v1a", "win", "left:98px;top:800px;width:816px;height:556px;background:var(--raise)");
     mk(ed, "bar", "", '<div class="nm">Editor</div>');
-    mk(ed, "abs", "left:32px;top:100px",
-      '<svg aria-hidden="true" width="700" height="560" viewBox="0 0 700 560"><g fill="#6527D6">' +
-      [[0, 300], [60, 420], [60, 360], [120, 380], [120, 460], [60, 260], [0, 120], [0, 340], [60, 400], [60, 300]].map(function (r, i) {
+    mk(ed, "abs", "left:32px;top:96px",
+      '<svg aria-hidden="true" width="700" height="420" viewBox="0 0 700 420"><g fill="#6527D6">' +
+      [[0, 300], [60, 420], [60, 360], [120, 380], [120, 460], [60, 260], [0, 120], [0, 340]].map(function (r, i) {
         return '<rect x="' + r[0] + '" y="' + (i * 54) + '" width="' + r[1] + '" height="22" rx="11"/>'; }).join("") + "</g></svg>");
-    var cw = mk("#v1a", "win", "left:98px;top:560px;width:816px;height:700px;background:var(--term)");
+    var cw = mk("#v1a", "win", "left:98px;top:800px;width:816px;height:556px;background:var(--term)");
     mk(cw, "bar", "", '<div class="nm" style="color:#fff">Claude Code</div>');
-    var L = mk(cw, "lines abs", "left:0;top:0;width:816px;height:700px");
-    var USES = ["Learn a new repo.", "Fix a failing test.", "Plan first.", "Ship it."];
-    var REP = W("1a", "replaced"), DAY = W("1a", "day");
+    mk(cw, "lbl", "left:32px;top:84px", "Past sessions, in the sidebar");
+    var REP = W("1a", "replaced"), MOVE_IN = W("1a", "and");
     A(ed, [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], a.start + 0.15, 0.3, OUT);
     A(cw, [{ opacity: 0, transform: "translateX(860px)" }, { opacity: 1, offset: 0.2 }, { opacity: 1, transform: "none" }], REP - 0.05, 0.5, FLY);
     A(ed, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(60px)" }], REP + 0.1, 0.4, IN);
-    USES.forEach(function (u, i) {
-      var r = mk(L, "mono", "top:" + (110 + i * 96) + "px", "<i>&gt;</i> " + u);
-      A(r, [{ opacity: 0, transform: "translate(120px,-40px)" }, { opacity: 1, transform: "none" }], DAY - 0.05 + i * 0.16, 0.3, FLY);
+    ["Fix signup test", "Add rate limiter", "Review open PRs", "Draft release notes", "Migrate config to YAML"].forEach(function (n, i) {
+      var r = mk(cw, "ses", "left:32px;top:" + (140 + i * 56) + "px", icon("history", 36, "#C4B5FD", 2.2) + "<span>" + n + "</span>");
+      A(r, [{ opacity: 0, transform: "translate(120px,-40px)" }, { opacity: 1, transform: "none" }], MOVE_IN - 0.05 + i * 0.09, 0.3, FLY);
     });
-    mk(L, "mono", "top:494px", '<i>&gt;</i> _');
-    key("1a", DAY + 0.3, 506, 910, "Claude Code replaces the editor; the day's four jobs move into it", false, W("1a", "it", 2) + 0.35);
+    var L = mk(cw, "lines abs", "left:0;top:0;width:816px;height:556px");
+    mk(L, "mono", "top:440px", '<i>&gt;</i> _');
+    key("1a", W("1a", "day") + 0.3, 506, 928, "the four start steps light, Claude Code replaces the editor, and the day's five past sessions move into its sidebar", false, W("1a", "it", 2) + 0.35);
   })();
 
   // ============ 1w "It's an agent in your repo: it reads, edits, runs and checks." ============
@@ -935,8 +945,8 @@
   })();
 
   // ============ 1s "The desktop app puts your terminal, browser and diffs in one window." ============
-  // Two states in one window: how to open it (the start steps, the past sessions in the sidebar), then its
-  // eight panes side by side and the close line. noPunch: the window uses the full safe width.
+  // One window, its eight panes side by side, then the close line (the start steps and the past sessions are
+  // in 1a). noPunch: the window uses the full safe width.
   a = B["1s"];
   vis("#v1s", a.start, a.end, 0.2, 0.15, 20);
   (function () {
@@ -944,41 +954,24 @@
     var win = mk("#v1s", "abs", "left:72px;top:540px;width:868px;height:856px;border-radius:24px;background:var(--frame)");
     mk(win, "abs", "left:24px;top:22px", '<svg aria-hidden="true" width="80" height="20" viewBox="0 0 80 20"><circle cx="10" cy="10" r="8" fill="#6527D6"/><circle cx="38" cy="10" r="8" fill="#6527D6"/><circle cx="66" cy="10" r="8" fill="#6527D6"/></svg>');
     var tab = mk(win, "abs", "left:370px;top:8px;height:48px;line-height:50px;padding:0 24px;border-radius:24px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px", "Code");
-    // state A: start steps and past sessions
-    var sa = mk("#v1s", "abs", "left:0;top:0;width:1080px;height:1920px;opacity:0");
-    mk(sa, "lbl", "left:104px;top:612px", "Start");
-    var ST = [["desktop app", "desktop", 0], ["Code tab", "app", -0.15], ["open your repo folder", "puts", -0.15], ["type what you want", "your", -0.2]];
-    ST.forEach(function (s, i) {
-      var r = mk(sa, "stp", "top:" + (664 + i * 60) + "px", '<div class="b">' + (i + 1) + '</div><div class="t">' + s[0] + '</div><div class="on">' + (i + 1) + "</div>");
-      var t = W("1s", s[1]) + s[2];
-      A(r, [{ opacity: 0.35 }, { opacity: 1 }], t, 0.12, OUT);
-      A($(".on", r), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT);
-    });
     A(tab, [{ transform: "none" }, { transform: "scale(1.12)", offset: 0.4 }, { transform: "none" }], W("1s", "app"), 0.3, OUT);
-    mk(sa, "lbl", "left:104px;top:924px", "Past sessions, in the sidebar");
-    ["Fix signup test", "Add rate limiter", "Review open PRs", "Draft release notes", "Migrate config to YAML"].forEach(function (n, i) {
-      mk(sa, "ses", "top:" + (976 + i * 56) + "px", icon("history", 36, "#C4B5FD", 2.2) + "<span>" + n + "</span>");
-    });
-    var SB = W("1s", "terminal") - 0.12;
-    vis(sa, a.start + 0.1, SB, 0.2, 0.12);
-    // state B: the eight panes, the three the voice names light on their words
+    // the eight panes open with the window, so every payoff is up for the whole beat; the three the voice
+    // names light on their words
     var P = [["Terminal", "run a command without leaving the session", 100, "terminal"],
              ["Browser", "your dev server loads in the pane", 100, "browser"],
              ["Diff", "review every change file by file", 100, "diffs"],
              ["Context", "how full the session is", 56], ["Model", "switch mid-session", 56],
              ["Background tasks", "subagents and long commands keep running", 100],
              ["Connectors", "managed from Customize", 56], ["Past sessions", "in the sidebar", 56]];
-    var y = 610, k = 0, ONEW = W("1s", "in");
-    P.forEach(function (p) {
+    var y = 610;
+    P.forEach(function (p, i) {
       var r = mk("#v1s", "pr", "top:" + y + "px;height:" + p[2] + "px", '<div class="n">' + p[0] + '</div><div class="p">' + p[1] + '</div><i class="lit"></i>');
       y += p[2] + 8;
-      var t = p[3] ? W("1s", p[3]) : ONEW - 0.2 + (k++) * 0.11;
-      A(r, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], t - 0.06, 0.22, OUT);
-      if (p[3]) { A($(".lit", r), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT); }
+      A(r, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], a.start + 0.25 + i * 0.08, 0.22, OUT);
+      if (p[3]) { var t = W("1s", p[3]); A($(".lit", r), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT); }
     });
     var cl = mk("#v1s", "wt", "left:72px;top:1302px;width:868px;text-align:center;color:var(--mute)", "Arrange the panes side by side.<br><b>One window gives you all of it.</b>");
     rise(cl, W("1s", "window") + 0.05, 0.28, 12);
-    cue("1s", SB - 0.2, "still", "state A", "the start steps and the past sessions");
     key("1s", W("1s", "window"), 506, 930, "the eight panes sit side by side in one window; the close line lands on \"window\"", true, a.end - 0.3);
   })();
 
