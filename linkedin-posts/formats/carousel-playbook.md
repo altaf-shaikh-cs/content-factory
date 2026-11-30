@@ -347,9 +347,11 @@ recap strip on the end card. Wire it in only when the brief asks for it.
 3. **Follow**, spoken once, on the final card: the logo and "Follow @teachmebro for more AI content".
    A Follow button is pressed (a small dip), flips to "Following ✓" with a soft click; one quiet
    finishing touch (v3: the logo settles with a soft glow).
+While the follow card is on screen, the top-band logo fades out (0.3 s as the card opens) and stays
+hidden, so the logo is never doubled. The Reel ends on the follow card, held to the last frame: the
+close never brings back the hook's visual (Altaf, v3: the loop-back bubble read as a stray frame).
 No arrows, pointers or drawn Instagram buttons. No credit line ("Made with ...") anywhere: the Reel,
-the cover or the caption. No "comment KEYWORD" unless a DM automation exists. The Reel then loops back
-to the hook.
+the cover or the caption. No "comment KEYWORD" unless a DM automation exists.
 
 **Review before the render.** Pilot one beat in 2-3 caption variants (`pilot.sh`, one sheet),
 pick one, then `node reel/storyboard-review.mjs`: a still per beat at its key hit from the real
