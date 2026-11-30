@@ -15,3 +15,6 @@ development.env
 # hyperframes build output
 snapshots/
 .hyperframes/
+
+# Reel copies staged for posting; the tracked render stays in the post's reel/exports/
+linkedin-posts/posts/**/ready/**/*.mp4
