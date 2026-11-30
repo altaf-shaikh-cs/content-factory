@@ -76,7 +76,7 @@ const onScreen = {
   "6c": "the ask folds away; the subagent lane rises with its task and ticks reads the CI log, finds the expired token, renews it, reruns the tests, Reports back: done. on their verbs; Before: stop, fix, lose the thread. / After: keep building. (After lights on \"reports\")",
   o1: "the payoff dims to 30 %; THAT'S THE LIST lands on \"That's\"; the Save tile pops over it and the bookmark fills (P5)",
   o2: "Save steps aside; the Send tile pops beside it (P5)",
-  o3: "the follow card: the mark, Follow @teachmebro for more AI content, and a Follow button pressed after the line (a small dip, then Following ✓); the mark settles with one soft ring; in the last 0.45 s the hook bubble rises into its frame-0 pose, so the loop restarts",
+  o3: "the follow card: the mark, Follow @teachmebro for more AI content, and a Follow button pressed after the line (a small dip, then Following ✓); the mark settles with one soft ring; the top-band logo fades out as the card opens; the Reel ends on this card",
 };
 const SKIPWHY = { h1: "none: the title types in on the voice's words", "2a": "none: the marker line carries the words", "6a": "none: the bonus header carries the words", o3: "none: the end card carries the words" };
 const HOLDWHY = { o1: "That's the list. is held out: the THAT'S THE LIST kicker carries it" };
