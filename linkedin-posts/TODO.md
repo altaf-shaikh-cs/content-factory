@@ -4,9 +4,7 @@ This is the LinkedIn channel's consumption ledger. Raw ideas live in `../raw-ide
 
 ## Queue (unprocessed for LinkedIn)
 
-_Empty. The two remaining PDFs in `../raw-ideas/` are reference captures of ideas already processed via their synthesized `.md` files (see Done), so they are not queue items._
-
-**Note on a drained queue:** when every source idea is consumed, the next move is a DERIVED idea, a pattern that runs across several ideas but is not written in any single one. Read the whole library at once, find the recurring structure, and register it as a new `raw-ideas/<NNN>-*.md` so other channels can consume it too. `007-five-rung-ai-automation-ladder.md` is the first of these.
+_Empty after this run. (The two PDFs in `../raw-ideas/` are reference captures already processed via their `.md` equivalents — see Done.)_
 
 ## In Progress
 
@@ -59,6 +57,7 @@ Also never seen in any export across three periods, presume unpublished: `superr
 - [x] 009-anthropic-multi-agent-research-system.md → [posts/anthropic-multi-agent-research-system-20260903/final-post.md](./posts/anthropic-multi-agent-research-system-20260903/final-post.md) — 2026-09-03 (Mode B: Altaf passed the source URL directly the same session the blog post was written, so the ship gate was overridden by the documented Mode B rule, not by agent judgment. Data/number-first won on a 3-angle run; the seven-week outage was grafted in from the story-first draft as first-person proof.)
 - [x] claude-autoclassifier.md → [posts/claude-auto-mode-authorization-20260826/final-post.md](./posts/claude-auto-mode-authorization-20260826/final-post.md) — 2026-08-26 (requested directly with the idea file, so Mode B; ship gate acknowledged and overridden by that direct request, see note below. Built from the Anthropic engineering write-up rather than the announcement coverage. A first draft this same day was rejected as a feature dump and discarded; the rebuild carries one idea, authorization is not transitive.)
 - [x] 008-andrew-ng-four-software-skills-2026.md → [posts/andrew-ng-four-software-skills-2026-20260820/final-post.md](./posts/andrew-ng-four-software-skills-2026-20260820/final-post.md) — 2026-08-20 (second carousel on the account; requested directly as a "multi slide post")
+- [x] 007-claude-code-auto-mode-classifier.md → [posts/claude-code-auto-mode-classifier-20260811/final-post.md](./posts/claude-code-auto-mode-classifier-20260811/final-post.md) — 2026-08-11
 - [x] _(off-pipeline)_ → [posts/parle-g-ai-meme-20260809/final-post.md](./posts/parle-g-ai-meme-20260809/final-post.md) — 2026-08-09. Not from `raw-ideas/`, made directly by Altaf. Logged because it is the account's highest-reaching post ever: 6,387 impressions, 4,113 reached, **0 followers gained**. Established the reach-vs-capture distinction now encoded in the tracker and both skills.
 - [x] 007-five-rung-ai-automation-ladder.md → [posts/five-rung-ai-automation-ladder-20260809/final-post.md](./posts/five-rung-ai-automation-ladder-20260809/final-post.md) — 2026-08-09 (DERIVED cross-idea, synthesized from 15 library ideas rather than sourced from one. First document carousel on the account, 8 slides + caption.)
 - [x] 25 Claude Code Tips from 11 Months of Intense Use _ r_ClaudeAI.pdf → [posts/25-claude-code-tips-20260809/final-post.md](./posts/25-claude-code-tips-20260809/final-post.md) — 2026-08-09
