@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Claude is not a chat box - reel cover v3</title>
+<!-- The Reel cover: a still for the profile grid and the Reels tab. Every word and shape sits inside the
+     reel's own safe box (x 72-940, y 292-1512), which is also inside the 3:4 grid crop (y 240-1680), so
+     neither crop nor Instagram's overlay loses anything. Same palette, fonts, logo lockup and chips as
+     index.html v3: the logo at the top with the 2026 EDITION kicker, the hook, the cracked bubble, and the six chips with a preview
+     of each payoff (P3), the sixth tagged BONUS, never 6. No credit line. -->
+<style>
+  @font-face { font-family: "TFut"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"); }
+  @font-face { font-family: "TAvB"; src: local("AvenirNext-Bold"), local("Avenir Next Bold"); }
+  @font-face { font-family: "TAvD"; src: local("AvenirNext-DemiBold"), local("Avenir Next Demi Bold"); }
+  @font-face { font-family: "TMonoB"; src: local("Menlo-Bold"), local("Menlo Bold"); }
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #root {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background-color: #7C3AED;
+    /* deck-r6.py's grid cell: one 54 px square, its top and left edges stroked 1.5 px in the grid purple */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Cpath d='M54 0 H0 V54' fill='none' stroke='%238445EF' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-size: 54px 54px;
+  }
+  .abs { position: absolute; }
+  svg { display: block; }
+  #logo { position: absolute; left: 72px; top: 300px; height: 64px; display: flex; align-items: center; gap: 16px; }
+  #logo .tile { position: relative; width: 64px; height: 64px; border-radius: 14px; background: #fff; overflow: hidden; }
+  #logo .tile img { position: absolute; left: 10px; top: 4px; height: 56px; width: auto; }
+  #logo .nm { font-family: "TAvB"; font-size: 40px; line-height: 64px; white-space: nowrap; }
+  /* the carousel cover's kicker, at the right end of the logo row: inside the 3:4 crop (y 240-1680) and the safe box */
+  #ed { position: absolute; left: 636px; top: 304px; height: 56px; line-height: 60px; padding: 0 18px; border-radius: 12px; background: #fff; color: #7C3AED;
+        font-family: "TFut"; font-size: 40px; letter-spacing: 0.04em; white-space: nowrap; }
+  .ht { position: absolute; left: 72px; font-family: "TFut"; font-size: 168px; line-height: 150px; height: 150px; text-transform: uppercase; white-space: nowrap; }
+  #sub { left: 72px; top: 888px; width: 868px; font-family: "TAvD"; font-size: 48px; line-height: 58px; }
+  .chip { position: absolute; left: 72px; width: 868px; height: 64px; border-radius: 32px; background: #2E1065; font-family: "TAvB"; font-size: 40px; white-space: nowrap; }
+  .chip .n { position: absolute; left: 8px; top: 6px; width: 52px; height: 52px; border-radius: 26px; background: #fff; color: #7C3AED; text-align: center; font-size: 36px; line-height: 54px; }
+  .chip .n.bonus { width: auto; padding: 0 14px; font-family: "TFut"; font-size: 38px; letter-spacing: 0.04em; line-height: 56px; }
+  .chip .t { position: absolute; left: 78px; top: 0; line-height: 66px; }
+  .chip .n.bonus + .t { left: 172px; }
+  .chip .pv { position: absolute; right: 6px; top: 6px; width: 120px; height: 52px; border-radius: 13px; background: #fff; color: #7C3AED; }
+  .chip .pv span { display: block; text-align: center; font-family: "TMonoB"; font-size: 36px; line-height: 54px; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="logo"><div class="tile"><img src="assets/teachmebro-mark.png" alt="" /></div><div class="nm">TeachMeBro</div></div>
+  <div id="ed">2026 EDITION</div>
+
+  <div class="ht" style="top:404px">Claude is</div>
+  <div class="ht" style="top:554px">not a</div>
+  <div class="ht" style="top:704px">chat box.</div>
+
+  <!-- the cracked bubble beside "NOT A": the hook's own object -->
+  <div class="abs" style="left:600px;top:562px;width:240px;height:142px">
+    <svg aria-hidden="true" class="abs" style="left:0;top:0;transform:translate(-10px,4px) rotate(-5deg);transform-origin:30% 80%" width="240" height="142" viewBox="0 0 440 260">
+      <clipPath id="clipL"><polygon points="0,0 222,0 204,52 236,96 198,140 226,176 210,214 210,260 0,260" /></clipPath>
+      <g clip-path="url(#clipL)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" /><path d="M70 200 L70 258 L150 200 Z" fill="#fff" />
+        <circle cx="154" cy="107" r="15" fill="#7C3AED"/><circle cx="220" cy="107" r="15" fill="#7C3AED"/></g>
+    </svg>
+    <svg aria-hidden="true" class="abs" style="left:0;top:0;transform:translate(10px,-3px) rotate(5deg);transform-origin:70% 80%" width="240" height="142" viewBox="0 0 440 260">
+      <clipPath id="clipR"><polygon points="222,0 440,0 440,260 210,260 210,214 226,176 198,140 236,96 204,52" /></clipPath>
+      <g clip-path="url(#clipR)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" />
+        <circle cx="220" cy="107" r="15" fill="#7C3AED"/><circle cx="286" cy="107" r="15" fill="#7C3AED"/></g>
+    </svg>
+  </div>
+
+  <div id="sub" class="abs"><span style="white-space:nowrap">5 features + 1 bonus</span> <span style="white-space:nowrap">to learn before 2026 ends</span></div>
+
+  <div class="chip" style="top:1036px"><span class="n">1</span><span class="t">Claude Code</span>
+    <div class="pv"><svg aria-hidden="true" width="120" height="52" viewBox="0 0 128 56"><rect x="14" y="8" width="100" height="40" rx="7" fill="none" stroke="#7C3AED" stroke-width="4"/><path d="M14 19 H114 M52 19 V48 M52 33 H114" stroke="#7C3AED" stroke-width="4"/></svg></div></div>
+  <div class="chip" style="top:1110px"><span class="n">2</span><span class="t">Artifacts</span>
+    <div class="pv"><svg aria-hidden="true" width="120" height="52" viewBox="0 0 128 56"><path d="M24 46 V30 M44 46 V20 M64 46 V34" stroke="#7C3AED" stroke-width="9" stroke-linecap="round"/><polyline points="80,42 92,30 102,35 114,14" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="chip" style="top:1184px"><span class="n">3</span><span class="t">Scheduled tasks</span>
+    <div class="pv"><span>09:00</span></div></div>
+  <div class="chip" style="top:1258px"><span class="n">4</span><span class="t">Connectors</span>
+    <div class="pv"><svg aria-hidden="true" width="120" height="52" viewBox="0 0 128 56"><circle cx="22" cy="28" r="9" fill="#7C3AED"/><circle cx="54" cy="28" r="9" fill="#7C3AED"/><circle cx="86" cy="28" r="9" fill="#7C3AED"/><path d="M31 28 H45 M63 28 H77" stroke="#7C3AED" stroke-width="4"/><path d="M99 29 l6 6 13 -13" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="chip" style="top:1332px"><span class="n">5</span><span class="t">Plugins</span>
+    <div class="pv"><svg aria-hidden="true" width="120" height="52" viewBox="0 0 128 56"><path d="M54 14 V10 a3 3 0 0 1 3-3 h14 a3 3 0 0 1 3 3 v4" fill="none" stroke="#7C3AED" stroke-width="4"/><rect x="34" y="14" width="60" height="36" rx="6" fill="#7C3AED"/><path d="M42 24 H86 M42 32 H86 M42 40 H72" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+  <div class="chip" style="top:1406px"><span class="n bonus">BONUS</span><span class="t">Background subagents</span>
+    <div class="pv"><svg aria-hidden="true" width="120" height="52" viewBox="0 0 128 56"><rect x="14" y="12" width="100" height="10" rx="5" fill="#7C3AED"/><rect x="14" y="34" width="72" height="10" rx="5" fill="#C4B5FD"/><path d="M93 39 l5 5 11 -11" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</div>
+</body>
+</html>

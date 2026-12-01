@@ -1,0 +1,22 @@
+/* progress-line: one continuous line that fills 0 -> 100 % over the whole reel, with optional item
+   markers. Geometry comes from progress-line.js; the look comes from these custom properties, so a reel
+   restyles it without JS. */
+.pl, .pl-strip {
+  --pl-track: #6527D6;   /* the line still to come */
+  --pl-fill: #FFFFFF;    /* the part already watched; also a lit marker's disc */
+  --pl-head: #FFFFFF;    /* the moving dot at the leading end */
+  --pl-mk: #4A2390;      /* a marker not yet reached */
+  --pl-mk-ic: #A27CF3;   /* its icon */
+  --pl-mk-lit: #7C3AED;  /* a lit marker's icon, on the white disc */
+}
+.pl { position: absolute; z-index: 60; pointer-events: none; }
+.pl-track { position: absolute; inset: 0; border-radius: 999px; background: var(--pl-track); overflow: hidden; }
+.pl-fill { position: absolute; inset: 0; border-radius: 999px; background: var(--pl-fill); }
+.pl-head { position: absolute; border-radius: 50%; background: var(--pl-head); z-index: 2; }
+.pl-mk { position: absolute; border-radius: 50%; background: var(--pl-mk); color: var(--pl-mk-ic); z-index: 1; }
+.pl-mk .pl-ic { position: absolute; inset: 18%; }
+.pl-mk .pl-ic svg { display: block; width: 100%; height: 100%; }
+.pl-mk-dia { border-radius: 0; background: transparent !important; }
+.pl-mk-dia .pl-ic { inset: 0; }
+.pl-strip .pl-mk { border-radius: 24%; }
+.pl-strip .pl-mk-dia { border-radius: 0; color: var(--pl-fill) !important; }

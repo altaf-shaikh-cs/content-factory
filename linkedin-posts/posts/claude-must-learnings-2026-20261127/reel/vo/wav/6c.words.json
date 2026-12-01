@@ -1,0 +1,104 @@
+[
+  {
+    "text": "It",
+    "start": 0.1,
+    "end": 0.22,
+    "id": "w0"
+  },
+  {
+    "text": "reads",
+    "start": 0.23,
+    "end": 0.81,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.81,
+    "end": 1.16,
+    "id": "w2"
+  },
+  {
+    "text": "CI",
+    "start": 1.16,
+    "end": 1.39,
+    "id": "w3"
+  },
+  {
+    "text": "log,",
+    "start": 1.39,
+    "end": 1.98,
+    "id": "w4"
+  },
+  {
+    "text": "finds",
+    "start": 2.17,
+    "end": 2.41,
+    "id": "w5"
+  },
+  {
+    "text": "the",
+    "start": 2.41,
+    "end": 2.66,
+    "id": "w6"
+  },
+  {
+    "text": "expired",
+    "start": 2.66,
+    "end": 3.2,
+    "id": "w7"
+  },
+  {
+    "text": "token,",
+    "start": 3.27,
+    "end": 3.8,
+    "id": "w8"
+  },
+  {
+    "text": "renews",
+    "start": 3.93,
+    "end": 4.43,
+    "id": "w9"
+  },
+  {
+    "text": "it,",
+    "start": 4.43,
+    "end": 4.84,
+    "id": "w10"
+  },
+  {
+    "text": "reruns",
+    "start": 4.94,
+    "end": 5.39,
+    "id": "w11"
+  },
+  {
+    "text": "the",
+    "start": 5.47,
+    "end": 5.73,
+    "id": "w12"
+  },
+  {
+    "text": "tests,",
+    "start": 5.73,
+    "end": 6.41,
+    "id": "w13"
+  },
+  {
+    "text": "and",
+    "start": 6.41,
+    "end": 6.53,
+    "id": "w14"
+  },
+  {
+    "text": "reports",
+    "start": 7.01,
+    "end": 7.41,
+    "id": "w15"
+  },
+  {
+    "text": "back.",
+    "start": 7.41,
+    "end": 8.14,
+    "id": "w16"
+  }
+]

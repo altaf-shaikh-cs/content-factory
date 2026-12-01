@@ -1,2 +1,20 @@
 .DS_Store
 *.png
+
+# video-gen
+node_modules/
+.frames/
+
+# secrets: plaintext env files never enter git; op:// reference files do
+.env
+.env.*
+development.env
+!.env*.op
+!.env.example
+
+# hyperframes build output
+snapshots/
+.hyperframes/
+
+# Reel copies staged for posting; the tracked render stays in the post's reel/exports/
+linkedin-posts/posts/**/ready/**/*.mp4

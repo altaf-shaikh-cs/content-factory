@@ -1,0 +1,74 @@
+[
+  {
+    "text": "three",
+    "start": 0.15,
+    "end": 0.56,
+    "id": "w0"
+  },
+  {
+    "text": "scheduled",
+    "start": 0.56,
+    "end": 1.57,
+    "id": "w1"
+  },
+  {
+    "text": "tasks,",
+    "start": 1.57,
+    "end": 2.27,
+    "id": "w2"
+  },
+  {
+    "text": "a",
+    "start": 2.27,
+    "end": 2.33,
+    "id": "w3"
+  },
+  {
+    "text": "prompt",
+    "start": 2.33,
+    "end": 2.53,
+    "id": "w4"
+  },
+  {
+    "text": "plus",
+    "start": 2.68,
+    "end": 2.88,
+    "id": "w5"
+  },
+  {
+    "text": "a",
+    "start": 2.88,
+    "end": 2.92,
+    "id": "w6"
+  },
+  {
+    "text": "trigger",
+    "start": 2.97,
+    "end": 3.4,
+    "id": "w7"
+  },
+  {
+    "text": "running",
+    "start": 3.52,
+    "end": 3.92,
+    "id": "w8"
+  },
+  {
+    "text": "in",
+    "start": 3.92,
+    "end": 4,
+    "id": "w9"
+  },
+  {
+    "text": "the",
+    "start": 4,
+    "end": 4.1,
+    "id": "w10"
+  },
+  {
+    "text": "cloud.",
+    "start": 4.17,
+    "end": 4.8,
+    "id": "w11"
+  }
+]
