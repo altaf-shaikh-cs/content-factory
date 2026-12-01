@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Follow",
+    "start": 0.22,
+    "end": 0.48,
+    "id": "w0"
+  },
+  {
+    "text": "TeachMeBro",
+    "start": 0.56,
+    "end": 1.48,
+    "id": "w1"
+  },
+  {
+    "text": "for",
+    "start": 1.48,
+    "end": 1.76,
+    "id": "w2"
+  },
+  {
+    "text": "more",
+    "start": 1.76,
+    "end": 2.13,
+    "id": "w3"
+  },
+  {
+    "text": "AI",
+    "start": 2.13,
+    "end": 2.31,
+    "id": "w4"
+  },
+  {
+    "text": "content.",
+    "start": 2.31,
+    "end": 3.06,
+    "id": "w5"
+  }
+]

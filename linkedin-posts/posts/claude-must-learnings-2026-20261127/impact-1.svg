@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img">
+<title>The must-learnings of 2026: checklist</title>
+<rect width="1080" height="1350" fill="#ECEAE4"/>
+<rect x="40" y="40" width="1000" height="1270" rx="28" fill="#FFFFFF" stroke="#D8D4CA" stroke-width="2"/>
+<text x="112.0" y="140.0" font-family="Avenir Next" font-size="36" font-weight="500" font-style="normal" fill="#45423C" text-anchor="start">Claude is more than a chat box</text>
+<text x="112.0" y="252.7" font-family="Avenir Next" font-size="78" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start" letter-spacing="-1">The must-learnings</text>
+<text x="112.0" y="335.4" font-family="Avenir Next" font-size="78" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start" letter-spacing="-1">of 2026</text>
+<rect x="113.5" y="380.3" width="43" height="43" rx="10" fill="none" stroke="#18181A" stroke-width="3"/>
+<text x="188.0" y="418.0" font-family="Avenir Next" font-size="42" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start">Claude Code</text>
+<text x="188.0" y="461.5" font-family="Avenir Next" font-size="33" font-weight="400" font-style="normal" fill="#45423C" text-anchor="start">Terminal, files and browser in one session</text>
+<line x1="188" y1="491.9" x2="968" y2="491.9" stroke="#E4E0D6" stroke-width="2"/>
+<rect x="113.5" y="512.7" width="43" height="43" rx="10" fill="none" stroke="#18181A" stroke-width="3"/>
+<text x="188.0" y="550.4" font-family="Avenir Next" font-size="42" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start">Artifacts</text>
+<text x="188.0" y="594.0" font-family="Avenir Next" font-size="33" font-weight="400" font-style="normal" fill="#45423C" text-anchor="start">Docs, diagrams and tools you keep and share</text>
+<line x1="188" y1="624.3" x2="968" y2="624.3" stroke="#E4E0D6" stroke-width="2"/>
+<rect x="113.5" y="645.2" width="43" height="43" rx="10" fill="none" stroke="#18181A" stroke-width="3"/>
+<text x="188.0" y="682.9" font-family="Avenir Next" font-size="42" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start">Scheduled tasks</text>
+<text x="188.0" y="726.4" font-family="Avenir Next" font-size="33" font-weight="400" font-style="normal" fill="#45423C" text-anchor="start">Runs on a schedule, an API call or a GitHub event</text>
+<line x1="188" y1="756.8" x2="968" y2="756.8" stroke="#E4E0D6" stroke-width="2"/>
+<rect x="113.5" y="777.6" width="43" height="43" rx="10" fill="none" stroke="#18181A" stroke-width="3"/>
+<text x="188.0" y="815.3" font-family="Avenir Next" font-size="42" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start">Connectors</text>
+<text x="188.0" y="858.9" font-family="Avenir Next" font-size="33" font-weight="400" font-style="normal" fill="#45423C" text-anchor="start">Claude inside the tools you already use</text>
+<line x1="188" y1="889.3" x2="968" y2="889.3" stroke="#E4E0D6" stroke-width="2"/>
+<rect x="113.5" y="910.1" width="43" height="43" rx="10" fill="none" stroke="#18181A" stroke-width="3"/>
+<text x="188.0" y="947.8" font-family="Avenir Next" font-size="42" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start">Plugins</text>
+<text x="188.0" y="991.3" font-family="Avenir Next" font-size="33" font-weight="400" font-style="normal" fill="#45423C" text-anchor="start">Your whole setup in one install</text>
+<line x1="112" y1="1021.7" x2="968" y2="1021.7" stroke="#CFCABF" stroke-width="2"/>
+<path d="M135.0 1021.7 V1067.0 Q135.0 1079.0 147.0 1079.0 H152.0" fill="none" stroke="#1F6B45" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<rect x="165.5" y="1056.0" width="43" height="43" rx="10" fill="none" stroke="#18181A" stroke-width="3"/>
+<text x="240.0" y="1093.7" font-family="Avenir Next" font-size="42" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start">Background subagents</text>
+<text x="968.0" y="1093.7" font-family="Avenir Next" font-size="30" font-weight="600" font-style="normal" fill="#1F6B45" text-anchor="end">Bonus</text>
+<text x="240.0" y="1137.2" font-family="Avenir Next" font-size="33" font-weight="400" font-style="normal" fill="#45423C" text-anchor="start">Long tasks run aside and report back</text>
+<line x1="112" y1="1190" x2="968" y2="1190" stroke="#E4E0D6" stroke-width="2"/>
+<text x="112.0" y="1260.0" font-family="Avenir Next" font-size="34" font-weight="600" font-style="normal" fill="#18181A" text-anchor="start">Save this</text>
+<text x="968.0" y="1260.0" font-family="Avenir Next" font-size="32" font-weight="600" font-style="normal" fill="#1F6B45" text-anchor="end">@teachmebro</text>
+<text x="741.8" y="1260.0" font-family="Avenir Next" font-size="32" font-weight="400" font-style="normal" fill="#18181A" text-anchor="end">Altaf Shaikh  ·</text>
+</svg>

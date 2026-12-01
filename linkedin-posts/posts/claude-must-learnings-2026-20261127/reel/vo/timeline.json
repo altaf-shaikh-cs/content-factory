@@ -1,0 +1,2301 @@
+{
+ "voice": "am_michael",
+ "fps": 30,
+ "total": 178.261,
+ "beats": [
+  {
+   "id": "h1",
+   "start": 0.0,
+   "vo_start": 0.0,
+   "vo_end": 2.027,
+   "end": 2.477,
+   "label": false,
+   "text": "Claude is not a chat box.",
+   "words": [
+    {
+     "w": "Claude",
+     "start": 0.11,
+     "end": 0.48
+    },
+    {
+     "w": "is",
+     "start": 0.49,
+     "end": 0.64
+    },
+    {
+     "w": "not",
+     "start": 0.64,
+     "end": 0.89
+    },
+    {
+     "w": "a",
+     "start": 0.89,
+     "end": 1.01
+    },
+    {
+     "w": "chat",
+     "start": 1.01,
+     "end": 1.26
+    },
+    {
+     "w": "box.",
+     "start": 1.35,
+     "end": 1.8
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "start": 2.477,
+   "vo_start": 2.557,
+   "vo_end": 8.082,
+   "end": 8.682,
+   "label": false,
+   "text": "Five features, plus one bonus, to learn before 2026 ends.",
+   "words": [
+    {
+     "w": "Five",
+     "start": 2.687,
+     "end": 2.937
+    },
+    {
+     "w": "features,",
+     "start": 3.087,
+     "end": 3.877
+    },
+    {
+     "w": "plus",
+     "start": 3.917,
+     "end": 4.327
+    },
+    {
+     "w": "one",
+     "start": 4.327,
+     "end": 4.647
+    },
+    {
+     "w": "bonus,",
+     "start": 4.657,
+     "end": 4.827
+    },
+    {
+     "w": "to",
+     "start": 5.287,
+     "end": 5.397
+    },
+    {
+     "w": "learn",
+     "start": 5.397,
+     "end": 5.797
+    },
+    {
+     "w": "before",
+     "start": 5.797,
+     "end": 6.097
+    },
+    {
+     "w": "2026",
+     "start": 6.177,
+     "end": 7.037
+    },
+    {
+     "w": "ends.",
+     "start": 7.037,
+     "end": 7.557
+    }
+   ]
+  },
+  {
+   "id": "1a",
+   "start": 8.682,
+   "vo_start": 8.762,
+   "vo_end": 13.775,
+   "end": 14.225,
+   "label": true,
+   "text": "One: Claude Code. It replaced my editor, and I moved my day into it.",
+   "words": [
+    {
+     "w": "One:",
+     "start": 8.872,
+     "end": 9.112
+    },
+    {
+     "w": "Claude",
+     "start": 9.112,
+     "end": 9.812
+    },
+    {
+     "w": "Code.",
+     "start": 9.812,
+     "end": 10.662
+    },
+    {
+     "w": "It",
+     "start": 10.702,
+     "end": 10.812
+    },
+    {
+     "w": "replaced",
+     "start": 10.812,
+     "end": 11.422
+    },
+    {
+     "w": "my",
+     "start": 11.422,
+     "end": 11.572
+    },
+    {
+     "w": "editor,",
+     "start": 11.572,
+     "end": 12.172
+    },
+    {
+     "w": "and",
+     "start": 12.172,
+     "end": 12.382
+    },
+    {
+     "w": "I",
+     "start": 12.382,
+     "end": 12.452
+    },
+    {
+     "w": "moved",
+     "start": 12.452,
+     "end": 12.792
+    },
+    {
+     "w": "my",
+     "start": 12.792,
+     "end": 12.932
+    },
+    {
+     "w": "day",
+     "start": 12.932,
+     "end": 13.162
+    },
+    {
+     "w": "into",
+     "start": 13.162,
+     "end": 13.482
+    },
+    {
+     "w": "it.",
+     "start": 13.482,
+     "end": 13.732
+    }
+   ]
+  },
+  {
+   "id": "1w",
+   "start": 14.225,
+   "vo_start": 14.305,
+   "vo_end": 18.977,
+   "end": 19.427,
+   "label": false,
+   "text": "It's an agent in your repo: it reads, edits, runs and checks.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 14.425,
+     "end": 14.675
+    },
+    {
+     "w": "an",
+     "start": 14.675,
+     "end": 14.865
+    },
+    {
+     "w": "agent",
+     "start": 14.865,
+     "end": 15.335
+    },
+    {
+     "w": "in",
+     "start": 15.335,
+     "end": 15.525
+    },
+    {
+     "w": "your",
+     "start": 15.525,
+     "end": 15.825
+    },
+    {
+     "w": "repo:",
+     "start": 15.825,
+     "end": 16.425
+    },
+    {
+     "w": "it",
+     "start": 16.425,
+     "end": 16.465
+    },
+    {
+     "w": "reads,",
+     "start": 16.465,
+     "end": 16.985
+    },
+    {
+     "w": "edits,",
+     "start": 17.015,
+     "end": 17.565
+    },
+    {
+     "w": "runs",
+     "start": 17.565,
+     "end": 17.895
+    },
+    {
+     "w": "and",
+     "start": 17.895,
+     "end": 18.315
+    },
+    {
+     "w": "checks.",
+     "start": 18.315,
+     "end": 19.025
+    }
+   ]
+  },
+  {
+   "id": "1u",
+   "start": 19.427,
+   "vo_start": 19.507,
+   "vo_end": 24.286,
+   "end": 24.736,
+   "label": false,
+   "text": "Learn a new repo, plan first with Shift+Tab, then ship it as a PR.",
+   "words": [
+    {
+     "w": "Learn",
+     "start": 19.667,
+     "end": 19.887
+    },
+    {
+     "w": "a",
+     "start": 19.887,
+     "end": 19.957
+    },
+    {
+     "w": "new",
+     "start": 19.957,
+     "end": 20.187
+    },
+    {
+     "w": "repo,",
+     "start": 20.187,
+     "end": 20.627
+    },
+    {
+     "w": "plan",
+     "start": 20.627,
+     "end": 20.667
+    },
+    {
+     "w": "first",
+     "start": 20.667,
+     "end": 20.707
+    },
+    {
+     "w": "with",
+     "start": 20.707,
+     "end": 20.747
+    },
+    {
+     "w": "Shift+Tab,",
+     "start": 20.747,
+     "end": 22.657
+    },
+    {
+     "w": "then",
+     "start": 22.657,
+     "end": 22.957
+    },
+    {
+     "w": "ship",
+     "start": 22.957,
+     "end": 23.407
+    },
+    {
+     "w": "it",
+     "start": 23.407,
+     "end": 23.567
+    },
+    {
+     "w": "as",
+     "start": 23.637,
+     "end": 23.847
+    },
+    {
+     "w": "a",
+     "start": 23.847,
+     "end": 23.957
+    },
+    {
+     "w": "PR.",
+     "start": 23.957,
+     "end": 24.227
+    }
+   ]
+  },
+  {
+   "id": "1b",
+   "start": 24.736,
+   "vo_start": 24.816,
+   "vo_end": 31.109,
+   "end": 31.559,
+   "label": false,
+   "text": "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again.",
+   "words": [
+    {
+     "w": "Ask",
+     "start": 24.946,
+     "end": 25.126
+    },
+    {
+     "w": "it",
+     "start": 25.126,
+     "end": 25.326
+    },
+    {
+     "w": "to",
+     "start": 25.326,
+     "end": 25.486
+    },
+    {
+     "w": "fix",
+     "start": 25.596,
+     "end": 25.836
+    },
+    {
+     "w": "a",
+     "start": 25.836,
+     "end": 26.046
+    },
+    {
+     "w": "failing",
+     "start": 26.046,
+     "end": 26.666
+    },
+    {
+     "w": "test,",
+     "start": 26.666,
+     "end": 26.866
+    },
+    {
+     "w": "and",
+     "start": 27.306,
+     "end": 27.426
+    },
+    {
+     "w": "it",
+     "start": 27.426,
+     "end": 27.636
+    },
+    {
+     "w": "runs",
+     "start": 27.636,
+     "end": 28.036
+    },
+    {
+     "w": "the",
+     "start": 28.066,
+     "end": 28.366
+    },
+    {
+     "w": "test,",
+     "start": 28.366,
+     "end": 28.936
+    },
+    {
+     "w": "edits",
+     "start": 28.936,
+     "end": 29.216
+    },
+    {
+     "w": "the",
+     "start": 29.296,
+     "end": 29.426
+    },
+    {
+     "w": "code,",
+     "start": 29.426,
+     "end": 29.816
+    },
+    {
+     "w": "and",
+     "start": 29.816,
+     "end": 30.026
+    },
+    {
+     "w": "runs",
+     "start": 30.026,
+     "end": 30.306
+    },
+    {
+     "w": "it",
+     "start": 30.306,
+     "end": 30.446
+    },
+    {
+     "w": "again.",
+     "start": 30.446,
+     "end": 31.106
+    }
+   ]
+  },
+  {
+   "id": "1s",
+   "start": 31.559,
+   "vo_start": 31.639,
+   "vo_end": 36.013,
+   "end": 36.613,
+   "label": false,
+   "text": "The desktop app puts your terminal, browser and diffs in one window.",
+   "words": [
+    {
+     "w": "The",
+     "start": 31.699,
+     "end": 31.849
+    },
+    {
+     "w": "desktop",
+     "start": 31.849,
+     "end": 32.219
+    },
+    {
+     "w": "app",
+     "start": 32.339,
+     "end": 32.499
+    },
+    {
+     "w": "puts",
+     "start": 32.609,
+     "end": 32.819
+    },
+    {
+     "w": "your",
+     "start": 32.829,
+     "end": 33.109
+    },
+    {
+     "w": "terminal,",
+     "start": 33.109,
+     "end": 33.829
+    },
+    {
+     "w": "browser",
+     "start": 33.949,
+     "end": 34.539
+    },
+    {
+     "w": "and",
+     "start": 34.539,
+     "end": 34.639
+    },
+    {
+     "w": "diffs",
+     "start": 34.639,
+     "end": 35.059
+    },
+    {
+     "w": "in",
+     "start": 35.059,
+     "end": 35.179
+    },
+    {
+     "w": "one",
+     "start": 35.179,
+     "end": 35.359
+    },
+    {
+     "w": "window.",
+     "start": 35.359,
+     "end": 35.809
+    }
+   ]
+  },
+  {
+   "id": "2a",
+   "start": 36.613,
+   "vo_start": 36.693,
+   "vo_end": 40.255,
+   "end": 40.705,
+   "label": true,
+   "text": "Two: Artifacts. Ask for a thing, not an answer.",
+   "words": [
+    {
+     "w": "Two:",
+     "start": 36.693,
+     "end": 36.963
+    },
+    {
+     "w": "Artifacts.",
+     "start": 36.963,
+     "end": 38.353
+    },
+    {
+     "w": "Ask",
+     "start": 38.353,
+     "end": 38.603
+    },
+    {
+     "w": "for",
+     "start": 38.603,
+     "end": 38.763
+    },
+    {
+     "w": "a",
+     "start": 38.763,
+     "end": 38.873
+    },
+    {
+     "w": "thing,",
+     "start": 38.873,
+     "end": 39.193
+    },
+    {
+     "w": "not",
+     "start": 39.193,
+     "end": 39.373
+    },
+    {
+     "w": "an",
+     "start": 39.423,
+     "end": 39.543
+    },
+    {
+     "w": "answer.",
+     "start": 39.543,
+     "end": 40.003
+    }
+   ]
+  },
+  {
+   "id": "2w",
+   "start": 40.705,
+   "vo_start": 40.785,
+   "vo_end": 48.508,
+   "end": 48.958,
+   "label": false,
+   "text": "Claude builds it beside the chat: a diagram, a dashboard, a regex tester, even an app that calls Claude.",
+   "words": [
+    {
+     "w": "Claude",
+     "start": 40.955,
+     "end": 41.235
+    },
+    {
+     "w": "builds",
+     "start": 41.275,
+     "end": 41.785
+    },
+    {
+     "w": "it",
+     "start": 41.785,
+     "end": 41.945
+    },
+    {
+     "w": "beside",
+     "start": 41.945,
+     "end": 42.405
+    },
+    {
+     "w": "the",
+     "start": 42.435,
+     "end": 42.685
+    },
+    {
+     "w": "chat:",
+     "start": 43.065,
+     "end": 43.215
+    },
+    {
+     "w": "a",
+     "start": 43.235,
+     "end": 43.305
+    },
+    {
+     "w": "diagram,",
+     "start": 43.305,
+     "end": 44.045
+    },
+    {
+     "w": "a",
+     "start": 44.115,
+     "end": 44.145
+    },
+    {
+     "w": "dashboard,",
+     "start": 44.145,
+     "end": 44.925
+    },
+    {
+     "w": "a",
+     "start": 45.105,
+     "end": 45.165
+    },
+    {
+     "w": "regex",
+     "start": 45.165,
+     "end": 45.815
+    },
+    {
+     "w": "tester,",
+     "start": 45.815,
+     "end": 46.465
+    },
+    {
+     "w": "even",
+     "start": 46.585,
+     "end": 46.785
+    },
+    {
+     "w": "an",
+     "start": 46.785,
+     "end": 46.945
+    },
+    {
+     "w": "app",
+     "start": 46.945,
+     "end": 47.205
+    },
+    {
+     "w": "that",
+     "start": 47.375,
+     "end": 47.525
+    },
+    {
+     "w": "calls",
+     "start": 47.525,
+     "end": 47.925
+    },
+    {
+     "w": "Claude.",
+     "start": 47.925,
+     "end": 48.425
+    }
+   ]
+  },
+  {
+   "id": "2b",
+   "start": 48.958,
+   "vo_start": 49.038,
+   "vo_end": 54.777,
+   "end": 55.227,
+   "label": false,
+   "text": "Paste a CSV of your CI builds, and get a dashboard you can filter and share.",
+   "words": [
+    {
+     "w": "Paste",
+     "start": 49.078,
+     "end": 49.688
+    },
+    {
+     "w": "a",
+     "start": 49.688,
+     "end": 49.818
+    },
+    {
+     "w": "CSV",
+     "start": 49.818,
+     "end": 50.208
+    },
+    {
+     "w": "of",
+     "start": 50.208,
+     "end": 50.468
+    },
+    {
+     "w": "your",
+     "start": 50.468,
+     "end": 50.988
+    },
+    {
+     "w": "CI",
+     "start": 50.988,
+     "end": 51.248
+    },
+    {
+     "w": "builds,",
+     "start": 51.248,
+     "end": 52.038
+    },
+    {
+     "w": "and",
+     "start": 52.078,
+     "end": 52.258
+    },
+    {
+     "w": "get",
+     "start": 52.258,
+     "end": 52.478
+    },
+    {
+     "w": "a",
+     "start": 52.478,
+     "end": 52.548
+    },
+    {
+     "w": "dashboard",
+     "start": 52.548,
+     "end": 53.198
+    },
+    {
+     "w": "you",
+     "start": 53.198,
+     "end": 53.418
+    },
+    {
+     "w": "can",
+     "start": 53.418,
+     "end": 53.618
+    },
+    {
+     "w": "filter",
+     "start": 53.638,
+     "end": 54.068
+    },
+    {
+     "w": "and",
+     "start": 54.068,
+     "end": 54.288
+    },
+    {
+     "w": "share.",
+     "start": 54.288,
+     "end": 54.898
+    }
+   ]
+  },
+  {
+   "id": "2g",
+   "start": 55.227,
+   "vo_start": 55.307,
+   "vo_end": 62.112,
+   "end": 62.712,
+   "label": false,
+   "text": "Artifacts start private. Share one that calls Claude, and it runs on each viewer's own plan.",
+   "words": [
+    {
+     "w": "Artifacts",
+     "start": 55.477,
+     "end": 56.157
+    },
+    {
+     "w": "start",
+     "start": 56.157,
+     "end": 56.627
+    },
+    {
+     "w": "private.",
+     "start": 56.627,
+     "end": 57.437
+    },
+    {
+     "w": "Share",
+     "start": 57.547,
+     "end": 57.757
+    },
+    {
+     "w": "one",
+     "start": 57.757,
+     "end": 57.947
+    },
+    {
+     "w": "that",
+     "start": 57.947,
+     "end": 58.187
+    },
+    {
+     "w": "calls",
+     "start": 58.287,
+     "end": 58.687
+    },
+    {
+     "w": "Claude,",
+     "start": 58.767,
+     "end": 59.447
+    },
+    {
+     "w": "and",
+     "start": 59.517,
+     "end": 59.657
+    },
+    {
+     "w": "it",
+     "start": 59.657,
+     "end": 59.797
+    },
+    {
+     "w": "runs",
+     "start": 59.797,
+     "end": 60.077
+    },
+    {
+     "w": "on",
+     "start": 60.077,
+     "end": 60.207
+    },
+    {
+     "w": "each",
+     "start": 60.207,
+     "end": 60.497
+    },
+    {
+     "w": "viewer's",
+     "start": 60.497,
+     "end": 61.057
+    },
+    {
+     "w": "own",
+     "start": 61.057,
+     "end": 61.307
+    },
+    {
+     "w": "plan.",
+     "start": 61.307,
+     "end": 62.107
+    }
+   ]
+  },
+  {
+   "id": "3a",
+   "start": 62.712,
+   "vo_start": 62.792,
+   "vo_end": 67.656,
+   "end": 68.106,
+   "label": true,
+   "text": "Three: Scheduled tasks. A prompt plus a trigger, running in the cloud.",
+   "words": [
+    {
+     "w": "Three:",
+     "start": 62.942,
+     "end": 63.352
+    },
+    {
+     "w": "Scheduled",
+     "start": 63.352,
+     "end": 64.362
+    },
+    {
+     "w": "tasks.",
+     "start": 64.362,
+     "end": 65.062
+    },
+    {
+     "w": "A",
+     "start": 65.062,
+     "end": 65.122
+    },
+    {
+     "w": "prompt",
+     "start": 65.122,
+     "end": 65.322
+    },
+    {
+     "w": "plus",
+     "start": 65.472,
+     "end": 65.672
+    },
+    {
+     "w": "a",
+     "start": 65.672,
+     "end": 65.762
+    },
+    {
+     "w": "trigger,",
+     "start": 65.762,
+     "end": 66.192
+    },
+    {
+     "w": "running",
+     "start": 66.312,
+     "end": 66.712
+    },
+    {
+     "w": "in",
+     "start": 66.712,
+     "end": 66.792
+    },
+    {
+     "w": "the",
+     "start": 66.792,
+     "end": 66.962
+    },
+    {
+     "w": "cloud.",
+     "start": 66.962,
+     "end": 67.592
+    }
+   ]
+  },
+  {
+   "id": "3w",
+   "start": 68.106,
+   "vo_start": 68.186,
+   "vo_end": 75.226,
+   "end": 75.676,
+   "label": false,
+   "text": "It fires on a schedule, an API call or a GitHub event, even with the laptop closed.",
+   "words": [
+    {
+     "w": "It",
+     "start": 68.326,
+     "end": 68.406
+    },
+    {
+     "w": "fires",
+     "start": 68.406,
+     "end": 68.956
+    },
+    {
+     "w": "on",
+     "start": 68.956,
+     "end": 69.176
+    },
+    {
+     "w": "a",
+     "start": 69.176,
+     "end": 69.316
+    },
+    {
+     "w": "schedule,",
+     "start": 69.316,
+     "end": 70.346
+    },
+    {
+     "w": "an",
+     "start": 70.446,
+     "end": 70.616
+    },
+    {
+     "w": "API",
+     "start": 70.696,
+     "end": 71.066
+    },
+    {
+     "w": "call",
+     "start": 71.066,
+     "end": 71.626
+    },
+    {
+     "w": "or",
+     "start": 71.626,
+     "end": 71.846
+    },
+    {
+     "w": "a",
+     "start": 71.846,
+     "end": 71.956
+    },
+    {
+     "w": "GitHub",
+     "start": 71.956,
+     "end": 72.616
+    },
+    {
+     "w": "event,",
+     "start": 72.616,
+     "end": 73.316
+    },
+    {
+     "w": "even",
+     "start": 73.316,
+     "end": 73.606
+    },
+    {
+     "w": "with",
+     "start": 73.606,
+     "end": 73.926
+    },
+    {
+     "w": "the",
+     "start": 73.926,
+     "end": 74.076
+    },
+    {
+     "w": "laptop",
+     "start": 74.186,
+     "end": 74.646
+    },
+    {
+     "w": "closed.",
+     "start": 74.646,
+     "end": 75.216
+    }
+   ]
+  },
+  {
+   "id": "3u",
+   "start": 75.676,
+   "vo_start": 75.756,
+   "vo_end": 82.113,
+   "end": 82.563,
+   "label": false,
+   "text": "Review PRs, triage new issues, draft release notes, or trigger it from your pipeline.",
+   "words": [
+    {
+     "w": "Review",
+     "start": 75.816,
+     "end": 76.496
+    },
+    {
+     "w": "PRs,",
+     "start": 76.496,
+     "end": 76.966
+    },
+    {
+     "w": "triage",
+     "start": 76.966,
+     "end": 77.796
+    },
+    {
+     "w": "new",
+     "start": 77.796,
+     "end": 78.046
+    },
+    {
+     "w": "issues,",
+     "start": 78.046,
+     "end": 78.756
+    },
+    {
+     "w": "draft",
+     "start": 78.796,
+     "end": 79.076
+    },
+    {
+     "w": "release",
+     "start": 79.216,
+     "end": 79.736
+    },
+    {
+     "w": "notes,",
+     "start": 79.736,
+     "end": 80.316
+    },
+    {
+     "w": "or",
+     "start": 80.376,
+     "end": 80.436
+    },
+    {
+     "w": "trigger",
+     "start": 80.436,
+     "end": 80.876
+    },
+    {
+     "w": "it",
+     "start": 80.876,
+     "end": 80.996
+    },
+    {
+     "w": "from",
+     "start": 80.996,
+     "end": 81.246
+    },
+    {
+     "w": "your",
+     "start": 81.246,
+     "end": 81.496
+    },
+    {
+     "w": "pipeline.",
+     "start": 81.496,
+     "end": 82.236
+    }
+   ]
+  },
+  {
+   "id": "3b",
+   "start": 82.563,
+   "vo_start": 82.643,
+   "vo_end": 88.083,
+   "end": 88.683,
+   "label": false,
+   "text": "Type /schedule, daily PR review at 9, and it's waiting at standup.",
+   "words": [
+    {
+     "w": "Type",
+     "start": 82.673,
+     "end": 82.963
+    },
+    {
+     "w": "/schedule,",
+     "start": 82.963,
+     "end": 84.203
+    },
+    {
+     "w": "daily",
+     "start": 84.263,
+     "end": 84.743
+    },
+    {
+     "w": "PR",
+     "start": 84.743,
+     "end": 84.953
+    },
+    {
+     "w": "review",
+     "start": 84.953,
+     "end": 85.603
+    },
+    {
+     "w": "at",
+     "start": 85.603,
+     "end": 85.813
+    },
+    {
+     "w": "9,",
+     "start": 85.813,
+     "end": 86.483
+    },
+    {
+     "w": "and",
+     "start": 86.513,
+     "end": 86.673
+    },
+    {
+     "w": "it's",
+     "start": 86.673,
+     "end": 86.913
+    },
+    {
+     "w": "waiting",
+     "start": 86.913,
+     "end": 87.273
+    },
+    {
+     "w": "at",
+     "start": 87.353,
+     "end": 87.473
+    },
+    {
+     "w": "standup.",
+     "start": 87.473,
+     "end": 88.203
+    }
+   ]
+  },
+  {
+   "id": "4a",
+   "start": 88.683,
+   "vo_start": 88.763,
+   "vo_end": 94.822,
+   "end": 95.272,
+   "label": true,
+   "text": "Four: Connectors. Each one is another Infinity Stone: Claude knows your whole stack.",
+   "words": [
+    {
+     "w": "Four:",
+     "start": 88.943,
+     "end": 89.243
+    },
+    {
+     "w": "Connectors.",
+     "start": 89.243,
+     "end": 90.483
+    },
+    {
+     "w": "Each",
+     "start": 90.523,
+     "end": 90.743
+    },
+    {
+     "w": "one",
+     "start": 90.793,
+     "end": 91.013
+    },
+    {
+     "w": "is",
+     "start": 91.013,
+     "end": 91.163
+    },
+    {
+     "w": "another",
+     "start": 91.163,
+     "end": 91.603
+    },
+    {
+     "w": "Infinity",
+     "start": 91.743,
+     "end": 92.303
+    },
+    {
+     "w": "Stone:",
+     "start": 92.303,
+     "end": 92.943
+    },
+    {
+     "w": "Claude",
+     "start": 93.123,
+     "end": 93.383
+    },
+    {
+     "w": "knows",
+     "start": 93.383,
+     "end": 93.743
+    },
+    {
+     "w": "your",
+     "start": 93.743,
+     "end": 93.993
+    },
+    {
+     "w": "whole",
+     "start": 94.013,
+     "end": 94.213
+    },
+    {
+     "w": "stack.",
+     "start": 94.703,
+     "end": 94.913
+    }
+   ]
+  },
+  {
+   "id": "4w",
+   "start": 95.272,
+   "vo_start": 95.352,
+   "vo_end": 99.768,
+   "end": 100.218,
+   "label": false,
+   "text": "They're MCP servers, so you stop re-explaining context.",
+   "words": [
+    {
+     "w": "They're",
+     "start": 95.352,
+     "end": 96.212
+    },
+    {
+     "w": "MCP",
+     "start": 96.212,
+     "end": 96.512
+    },
+    {
+     "w": "servers,",
+     "start": 96.512,
+     "end": 97.502
+    },
+    {
+     "w": "so",
+     "start": 97.502,
+     "end": 97.652
+    },
+    {
+     "w": "you",
+     "start": 97.652,
+     "end": 97.872
+    },
+    {
+     "w": "stop",
+     "start": 97.872,
+     "end": 98.172
+    },
+    {
+     "w": "re-explaining",
+     "start": 98.172,
+     "end": 99.142
+    },
+    {
+     "w": "context.",
+     "start": 99.142,
+     "end": 99.762
+    }
+   ]
+  },
+  {
+   "id": "4b",
+   "start": 100.218,
+   "vo_start": 100.298,
+   "vo_end": 109.621,
+   "end": 110.221,
+   "label": false,
+   "text": "Ask it to fix the login-timeout ticket: it reads it, changes the code, opens the PR, and moves the ticket to In Review.",
+   "words": [
+    {
+     "w": "Ask",
+     "start": 100.448,
+     "end": 100.578
+    },
+    {
+     "w": "it",
+     "start": 100.578,
+     "end": 100.718
+    },
+    {
+     "w": "to",
+     "start": 100.778,
+     "end": 100.938
+    },
+    {
+     "w": "fix",
+     "start": 100.938,
+     "end": 101.218
+    },
+    {
+     "w": "the",
+     "start": 101.218,
+     "end": 101.498
+    },
+    {
+     "w": "login-timeout",
+     "start": 101.498,
+     "end": 102.688
+    },
+    {
+     "w": "ticket:",
+     "start": 102.688,
+     "end": 103.378
+    },
+    {
+     "w": "it",
+     "start": 103.528,
+     "end": 103.578
+    },
+    {
+     "w": "reads",
+     "start": 103.578,
+     "end": 104.078
+    },
+    {
+     "w": "it,",
+     "start": 104.078,
+     "end": 104.458
+    },
+    {
+     "w": "changes",
+     "start": 104.528,
+     "end": 105.138
+    },
+    {
+     "w": "the",
+     "start": 105.138,
+     "end": 105.408
+    },
+    {
+     "w": "code,",
+     "start": 105.408,
+     "end": 105.948
+    },
+    {
+     "w": "opens",
+     "start": 106.608,
+     "end": 106.738
+    },
+    {
+     "w": "the",
+     "start": 106.738,
+     "end": 107.128
+    },
+    {
+     "w": "PR,",
+     "start": 107.138,
+     "end": 107.488
+    },
+    {
+     "w": "and",
+     "start": 107.488,
+     "end": 107.698
+    },
+    {
+     "w": "moves",
+     "start": 107.698,
+     "end": 108.058
+    },
+    {
+     "w": "the",
+     "start": 108.058,
+     "end": 108.298
+    },
+    {
+     "w": "ticket",
+     "start": 108.298,
+     "end": 108.778
+    },
+    {
+     "w": "to",
+     "start": 108.778,
+     "end": 108.958
+    },
+    {
+     "w": "In",
+     "start": 108.958,
+     "end": 109.098
+    },
+    {
+     "w": "Review.",
+     "start": 109.238,
+     "end": 109.648
+    }
+   ]
+  },
+  {
+   "id": "5a",
+   "start": 110.221,
+   "vo_start": 110.301,
+   "vo_end": 115.698,
+   "end": 116.148,
+   "label": true,
+   "text": "Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set.",
+   "words": [
+    {
+     "w": "Five:",
+     "start": 110.451,
+     "end": 110.791
+    },
+    {
+     "w": "Plugins.",
+     "start": 110.931,
+     "end": 111.981
+    },
+    {
+     "w": "A",
+     "start": 112.001,
+     "end": 112.031
+    },
+    {
+     "w": "connector",
+     "start": 112.031,
+     "end": 112.561
+    },
+    {
+     "w": "gives",
+     "start": 112.561,
+     "end": 112.841
+    },
+    {
+     "w": "Claude",
+     "start": 112.911,
+     "end": 113.221
+    },
+    {
+     "w": "a",
+     "start": 113.221,
+     "end": 113.341
+    },
+    {
+     "w": "tool;",
+     "start": 113.341,
+     "end": 113.981
+    },
+    {
+     "w": "a",
+     "start": 114.041,
+     "end": 114.121
+    },
+    {
+     "w": "plugin",
+     "start": 114.121,
+     "end": 114.361
+    },
+    {
+     "w": "gives",
+     "start": 114.361,
+     "end": 114.621
+    },
+    {
+     "w": "it",
+     "start": 114.621,
+     "end": 114.781
+    },
+    {
+     "w": "a",
+     "start": 114.781,
+     "end": 114.861
+    },
+    {
+     "w": "skill",
+     "start": 114.861,
+     "end": 115.251
+    },
+    {
+     "w": "set.",
+     "start": 115.251,
+     "end": 115.581
+    }
+   ]
+  },
+  {
+   "id": "5w",
+   "start": 116.148,
+   "vo_start": 116.228,
+   "vo_end": 123.396,
+   "end": 123.846,
+   "label": false,
+   "text": "Commands, skills, subagents, hooks and MCP servers, packed by someone who already solved it.",
+   "words": [
+    {
+     "w": "Commands,",
+     "start": 116.228,
+     "end": 116.948
+    },
+    {
+     "w": "skills,",
+     "start": 116.948,
+     "end": 117.808
+    },
+    {
+     "w": "subagents,",
+     "start": 117.838,
+     "end": 118.768
+    },
+    {
+     "w": "hooks",
+     "start": 118.898,
+     "end": 119.428
+    },
+    {
+     "w": "and",
+     "start": 119.428,
+     "end": 119.738
+    },
+    {
+     "w": "MCP",
+     "start": 119.738,
+     "end": 120.068
+    },
+    {
+     "w": "servers,",
+     "start": 120.068,
+     "end": 121.108
+    },
+    {
+     "w": "packed",
+     "start": 121.138,
+     "end": 121.498
+    },
+    {
+     "w": "by",
+     "start": 121.498,
+     "end": 121.628
+    },
+    {
+     "w": "someone",
+     "start": 121.628,
+     "end": 122.088
+    },
+    {
+     "w": "who",
+     "start": 122.088,
+     "end": 122.208
+    },
+    {
+     "w": "already",
+     "start": 122.288,
+     "end": 122.748
+    },
+    {
+     "w": "solved",
+     "start": 122.748,
+     "end": 123.128
+    },
+    {
+     "w": "it.",
+     "start": 123.148,
+     "end": 123.428
+    }
+   ]
+  },
+  {
+   "id": "5b",
+   "start": 123.846,
+   "vo_start": 123.926,
+   "vo_end": 127.681,
+   "end": 128.131,
+   "label": false,
+   "text": "One install, and your whole team runs the same setup.",
+   "words": [
+    {
+     "w": "One",
+     "start": 124.066,
+     "end": 124.286
+    },
+    {
+     "w": "install,",
+     "start": 124.286,
+     "end": 125.266
+    },
+    {
+     "w": "and",
+     "start": 125.276,
+     "end": 125.446
+    },
+    {
+     "w": "your",
+     "start": 125.446,
+     "end": 125.686
+    },
+    {
+     "w": "whole",
+     "start": 125.686,
+     "end": 125.986
+    },
+    {
+     "w": "team",
+     "start": 125.986,
+     "end": 126.246
+    },
+    {
+     "w": "runs",
+     "start": 126.246,
+     "end": 126.596
+    },
+    {
+     "w": "the",
+     "start": 126.676,
+     "end": 126.876
+    },
+    {
+     "w": "same",
+     "start": 126.876,
+     "end": 127.236
+    },
+    {
+     "w": "setup.",
+     "start": 127.236,
+     "end": 127.676
+    }
+   ]
+  },
+  {
+   "id": "5t",
+   "start": 128.131,
+   "vo_start": 128.211,
+   "vo_end": 138.92,
+   "end": 139.52,
+   "label": false,
+   "text": "Install pr-review-toolkit, ask for a review before the PR, and it checks test coverage, hunts silent failures, and hands you one list to fix.",
+   "words": [
+    {
+     "w": "Install",
+     "start": 128.331,
+     "end": 128.951
+    },
+    {
+     "w": "pr-review-toolkit,",
+     "start": 128.961,
+     "end": 130.781
+    },
+    {
+     "w": "ask",
+     "start": 130.781,
+     "end": 131.011
+    },
+    {
+     "w": "for",
+     "start": 131.011,
+     "end": 131.241
+    },
+    {
+     "w": "a",
+     "start": 131.241,
+     "end": 131.311
+    },
+    {
+     "w": "review",
+     "start": 131.311,
+     "end": 131.811
+    },
+    {
+     "w": "before",
+     "start": 131.811,
+     "end": 132.131
+    },
+    {
+     "w": "the",
+     "start": 132.131,
+     "end": 132.771
+    },
+    {
+     "w": "PR,",
+     "start": 132.771,
+     "end": 133.321
+    },
+    {
+     "w": "and",
+     "start": 133.431,
+     "end": 133.491
+    },
+    {
+     "w": "it",
+     "start": 133.491,
+     "end": 133.641
+    },
+    {
+     "w": "checks",
+     "start": 133.641,
+     "end": 133.921
+    },
+    {
+     "w": "test",
+     "start": 133.991,
+     "end": 134.211
+    },
+    {
+     "w": "coverage,",
+     "start": 134.211,
+     "end": 135.251
+    },
+    {
+     "w": "hunts",
+     "start": 135.371,
+     "end": 135.621
+    },
+    {
+     "w": "silent",
+     "start": 135.621,
+     "end": 135.991
+    },
+    {
+     "w": "failures,",
+     "start": 136.101,
+     "end": 136.791
+    },
+    {
+     "w": "and",
+     "start": 136.791,
+     "end": 137.011
+    },
+    {
+     "w": "hands",
+     "start": 137.011,
+     "end": 137.381
+    },
+    {
+     "w": "you",
+     "start": 137.381,
+     "end": 137.631
+    },
+    {
+     "w": "one",
+     "start": 137.811,
+     "end": 137.821
+    },
+    {
+     "w": "list",
+     "start": 137.821,
+     "end": 138.061
+    },
+    {
+     "w": "to",
+     "start": 138.201,
+     "end": 138.261
+    },
+    {
+     "w": "fix.",
+     "start": 138.261,
+     "end": 138.771
+    }
+   ]
+  },
+  {
+   "id": "6a",
+   "start": 139.52,
+   "vo_start": 139.6,
+   "vo_end": 142.309,
+   "end": 142.759,
+   "label": true,
+   "text": "And the bonus: background subagents.",
+   "words": [
+    {
+     "w": "And",
+     "start": 139.73,
+     "end": 139.85
+    },
+    {
+     "w": "the",
+     "start": 139.85,
+     "end": 140.1
+    },
+    {
+     "w": "bonus:",
+     "start": 140.1,
+     "end": 140.48
+    },
+    {
+     "w": "background",
+     "start": 140.79,
+     "end": 141.37
+    },
+    {
+     "w": "subagents.",
+     "start": 141.37,
+     "end": 142.3
+    }
+   ]
+  },
+  {
+   "id": "6w",
+   "start": 142.759,
+   "vo_start": 142.839,
+   "vo_end": 150.647,
+   "end": 151.097,
+   "label": false,
+   "text": "A token expires, CI goes red, a test flakes? Hand it off to a subagent, and keep your train of thought.",
+   "words": [
+    {
+     "w": "A",
+     "start": 142.929,
+     "end": 142.999
+    },
+    {
+     "w": "token",
+     "start": 142.999,
+     "end": 143.419
+    },
+    {
+     "w": "expires,",
+     "start": 143.419,
+     "end": 144.269
+    },
+    {
+     "w": "CI",
+     "start": 144.509,
+     "end": 144.589
+    },
+    {
+     "w": "goes",
+     "start": 144.589,
+     "end": 145.139
+    },
+    {
+     "w": "red,",
+     "start": 145.139,
+     "end": 145.829
+    },
+    {
+     "w": "a",
+     "start": 145.829,
+     "end": 146.234
+    },
+    {
+     "w": "test",
+     "start": 146.234,
+     "end": 146.639
+    },
+    {
+     "w": "flakes?",
+     "start": 146.639,
+     "end": 147.439
+    },
+    {
+     "w": "Hand",
+     "start": 147.599,
+     "end": 147.739
+    },
+    {
+     "w": "it",
+     "start": 147.739,
+     "end": 147.879
+    },
+    {
+     "w": "off",
+     "start": 147.939,
+     "end": 148.109
+    },
+    {
+     "w": "to",
+     "start": 148.109,
+     "end": 148.259
+    },
+    {
+     "w": "a",
+     "start": 148.259,
+     "end": 148.359
+    },
+    {
+     "w": "subagent,",
+     "start": 148.359,
+     "end": 148.869
+    },
+    {
+     "w": "and",
+     "start": 149.119,
+     "end": 149.189
+    },
+    {
+     "w": "keep",
+     "start": 149.189,
+     "end": 149.389
+    },
+    {
+     "w": "your",
+     "start": 149.389,
+     "end": 149.589
+    },
+    {
+     "w": "train",
+     "start": 149.589,
+     "end": 149.829
+    },
+    {
+     "w": "of",
+     "start": 149.829,
+     "end": 149.929
+    },
+    {
+     "w": "thought.",
+     "start": 149.929,
+     "end": 150.429
+    }
+   ]
+  },
+  {
+   "id": "6b",
+   "start": 151.097,
+   "vo_start": 151.177,
+   "vo_end": 155.785,
+   "end": 156.235,
+   "label": false,
+   "text": "Ask Claude Code to fix it in the background while you stay on the feature.",
+   "words": [
+    {
+     "w": "Ask",
+     "start": 151.307,
+     "end": 151.427
+    },
+    {
+     "w": "Claude",
+     "start": 151.427,
+     "end": 151.937
+    },
+    {
+     "w": "Code",
+     "start": 151.937,
+     "end": 152.277
+    },
+    {
+     "w": "to",
+     "start": 152.277,
+     "end": 152.447
+    },
+    {
+     "w": "fix",
+     "start": 152.447,
+     "end": 152.697
+    },
+    {
+     "w": "it",
+     "start": 152.697,
+     "end": 152.867
+    },
+    {
+     "w": "in",
+     "start": 152.867,
+     "end": 153.037
+    },
+    {
+     "w": "the",
+     "start": 153.037,
+     "end": 153.287
+    },
+    {
+     "w": "background",
+     "start": 153.287,
+     "end": 153.967
+    },
+    {
+     "w": "while",
+     "start": 154.377,
+     "end": 154.447
+    },
+    {
+     "w": "you",
+     "start": 154.447,
+     "end": 154.597
+    },
+    {
+     "w": "stay",
+     "start": 154.607,
+     "end": 154.817
+    },
+    {
+     "w": "on",
+     "start": 154.817,
+     "end": 154.917
+    },
+    {
+     "w": "the",
+     "start": 154.917,
+     "end": 155.097
+    },
+    {
+     "w": "feature.",
+     "start": 155.097,
+     "end": 155.757
+    }
+   ]
+  },
+  {
+   "id": "6c",
+   "start": 156.235,
+   "vo_start": 156.315,
+   "vo_end": 163.59,
+   "end": 164.19,
+   "label": false,
+   "text": "It reads the CI log, finds the expired token, renews it, reruns the tests, and reports back.",
+   "words": [
+    {
+     "w": "It",
+     "start": 156.415,
+     "end": 156.535
+    },
+    {
+     "w": "reads",
+     "start": 156.545,
+     "end": 157.125
+    },
+    {
+     "w": "the",
+     "start": 157.125,
+     "end": 157.475
+    },
+    {
+     "w": "CI",
+     "start": 157.475,
+     "end": 157.705
+    },
+    {
+     "w": "log,",
+     "start": 157.705,
+     "end": 158.295
+    },
+    {
+     "w": "finds",
+     "start": 158.485,
+     "end": 158.725
+    },
+    {
+     "w": "the",
+     "start": 158.725,
+     "end": 158.975
+    },
+    {
+     "w": "expired",
+     "start": 158.975,
+     "end": 159.515
+    },
+    {
+     "w": "token,",
+     "start": 159.585,
+     "end": 160.115
+    },
+    {
+     "w": "renews",
+     "start": 160.245,
+     "end": 160.745
+    },
+    {
+     "w": "it,",
+     "start": 160.745,
+     "end": 161.155
+    },
+    {
+     "w": "reruns",
+     "start": 161.255,
+     "end": 161.705
+    },
+    {
+     "w": "the",
+     "start": 161.785,
+     "end": 162.045
+    },
+    {
+     "w": "tests,",
+     "start": 162.045,
+     "end": 162.725
+    },
+    {
+     "w": "and",
+     "start": 162.725,
+     "end": 162.845
+    },
+    {
+     "w": "reports",
+     "start": 163.325,
+     "end": 163.725
+    },
+    {
+     "w": "back.",
+     "start": 163.725,
+     "end": 164.455
+    }
+   ]
+  },
+  {
+   "id": "o1",
+   "start": 164.19,
+   "vo_start": 164.27,
+   "vo_end": 167.747,
+   "end": 168.197,
+   "label": true,
+   "text": "That's the list. Save this for your next Claude session.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 164.34,
+     "end": 164.71
+    },
+    {
+     "w": "the",
+     "start": 164.71,
+     "end": 164.92
+    },
+    {
+     "w": "list.",
+     "start": 164.92,
+     "end": 165.47
+    },
+    {
+     "w": "Save",
+     "start": 165.57,
+     "end": 165.71
+    },
+    {
+     "w": "this",
+     "start": 165.71,
+     "end": 165.95
+    },
+    {
+     "w": "for",
+     "start": 165.95,
+     "end": 166.12
+    },
+    {
+     "w": "your",
+     "start": 166.2,
+     "end": 166.37
+    },
+    {
+     "w": "next",
+     "start": 166.37,
+     "end": 166.59
+    },
+    {
+     "w": "Claude",
+     "start": 166.59,
+     "end": 166.91
+    },
+    {
+     "w": "session.",
+     "start": 166.91,
+     "end": 167.54
+    }
+   ]
+  },
+  {
+   "id": "o2",
+   "start": 168.197,
+   "vo_start": 168.277,
+   "vo_end": 172.395,
+   "end": 172.845,
+   "label": false,
+   "text": "Send it to the friend who still pastes stack traces into chat.",
+   "words": [
+    {
+     "w": "Send",
+     "start": 168.367,
+     "end": 168.607
+    },
+    {
+     "w": "it",
+     "start": 168.607,
+     "end": 168.767
+    },
+    {
+     "w": "to",
+     "start": 168.767,
+     "end": 169.007
+    },
+    {
+     "w": "the",
+     "start": 169.007,
+     "end": 169.177
+    },
+    {
+     "w": "friend",
+     "start": 169.177,
+     "end": 169.387
+    },
+    {
+     "w": "who",
+     "start": 169.807,
+     "end": 169.907
+    },
+    {
+     "w": "still",
+     "start": 169.907,
+     "end": 170.227
+    },
+    {
+     "w": "pastes",
+     "start": 170.227,
+     "end": 170.637
+    },
+    {
+     "w": "stack",
+     "start": 170.637,
+     "end": 170.917
+    },
+    {
+     "w": "traces",
+     "start": 171.037,
+     "end": 171.517
+    },
+    {
+     "w": "into",
+     "start": 171.517,
+     "end": 171.817
+    },
+    {
+     "w": "chat.",
+     "start": 171.817,
+     "end": 172.147
+    }
+   ]
+  },
+  {
+   "id": "o3",
+   "start": 172.845,
+   "vo_start": 172.925,
+   "vo_end": 176.061,
+   "end": 178.261,
+   "label": false,
+   "text": "Follow @teachmebro for more AI content.",
+   "words": [
+    {
+     "w": "Follow",
+     "start": 173.145,
+     "end": 173.405
+    },
+    {
+     "w": "@teachmebro",
+     "start": 173.405,
+     "end": 174.405
+    },
+    {
+     "w": "for",
+     "start": 174.405,
+     "end": 174.685
+    },
+    {
+     "w": "more",
+     "start": 174.685,
+     "end": 175.055
+    },
+    {
+     "w": "AI",
+     "start": 175.055,
+     "end": 175.235
+    },
+    {
+     "w": "content.",
+     "start": 175.235,
+     "end": 175.985
+    }
+   ]
+  }
+ ]
+}

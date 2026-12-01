@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Claude is not a chat box - reel v3</title>
+<!--
+  Reel iteration 3. One spoken sentence = one visual beat (vo-script.md); every key hit is keyed to a word's
+  start in vo/timeline.json (assets/timeline.js, written by prep.sh), so a re-voiced take re-times the reel
+  with no edit here. HyperFrames composition on the WAAPI adapter: every motion is element.animate() with a
+  finite duration, an absolute delay, paused. No CDN, no clock, no random. Fonts: macOS system faces.
+
+  The frame (inspiration-r3.md, "The frame layout spec"), one fixed layout on every beat:
+    logo     y 292-356  the mark on its white tile + "TeachMeBro", never scales, never moves
+    header   y 380-444  the item's header, born at its final size; the running-day clock at its right end
+    visual   y 470-1400 the beat's visual: the only layer that punches in (1.00 -> 1.06 on the key hit)
+             no progress line (Altaf, storyboard v3 notes): components/progress-line.js is kept, not wired in
+    caption  y 1424-1512 the caption box (components/word-captions.js), phrase karaoke
+  Nothing sits at y 0-260 or below 1530 (Instagram's UI) or right of x 940 (the rail).
+  Every element is owned by its beat (data-own) and is gone one frame after that beat ends (probe.mjs checks).
+  window.REEL_CUES lists every key hit and SFX time; storyboard-review.mjs and the audio mix read it.
+-->
+<style>
+  @font-face { font-family: "TFut"; src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"); }
+  @font-face { font-family: "TAvB"; src: local("AvenirNext-Bold"), local("Avenir Next Bold"); }
+  @font-face { font-family: "TAvD"; src: local("AvenirNext-DemiBold"), local("Avenir Next Demi Bold"); }
+  @font-face { font-family: "TMono"; src: local("Menlo-Regular"), local("Menlo Regular"); }
+  @font-face { font-family: "TMonoB"; src: local("Menlo-Bold"), local("Menlo Bold"); }
+
+  :root {
+    --bg: #7C3AED; --grid: #8445EF; --frame: #2E1065; --hair: #4A2390; --raise: #3D1A7A;
+    --mute: #C4B5FD; --track: #6527D6; --past: #A27CF3; --term: #1E0846; --soft: #EDE7FF;
+    --ink: #2E1065; --cmute: #6D5BA8; --cap: #1E1E1E;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  #root {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background-color: var(--bg);
+    /* deck-r6.py's grid cell: one 54 px square, its top and left edges stroked 1.5 px in the grid purple */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Cpath d='M54 0 H0 V54' fill='none' stroke='%238445EF' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-size: 54px 54px;
+    font-family: "TAvD", sans-serif;
+  }
+  .abs { position: absolute; }
+  svg { display: block; }
+  .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .grp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+
+  /* logo: the mark on its white tile + set type; fixed on every beat */
+  #logo { position: absolute; left: 72px; top: 292px; height: 64px; display: flex; align-items: center; gap: 16px; z-index: 70; }
+  #logo .tile { position: relative; width: 64px; height: 64px; border-radius: 14px; background: #fff; overflow: hidden; }
+  #logo .tile img { position: absolute; left: 10px; top: 4px; height: 56px; width: auto; }
+  #logo .nm { font-family: "TAvB"; font-size: 40px; line-height: 64px; white-space: nowrap; }
+
+  /* header: born at its final size, one row */
+  .hd { position: absolute; left: 72px; top: 380px; height: 64px; display: flex; align-items: center; gap: 16px; opacity: 0; }
+  .hd .pill { height: 60px; line-height: 64px; padding: 0 16px; border-radius: 12px; background: #fff; color: var(--bg);
+              font-family: "TFut"; font-size: 48px; letter-spacing: 0.02em; transform-origin: 0 50%; }
+  .hd .nm { font-family: "TFut"; font-size: 54px; line-height: 60px; text-transform: uppercase; white-space: nowrap; }
+  #hx3 .nm { font-size: 50px; }   /* clears the clock chip at x 800 */
+  #hx6 .nm { font-size: 45px; }   /* the longest name: clears the clock chip at x 800 */
+  .hd .prev { height: 48px; line-height: 50px; padding: 0 18px; border-radius: 24px; background: var(--frame); color: var(--mute); font-family: "TAvD"; font-size: 36px; }
+  #clk { position: absolute; left: 800px; top: 386px; width: 140px; height: 52px; border-radius: 26px; background: var(--frame); opacity: 0; }
+  #clk .t { position: absolute; left: 10px; top: 0; height: 52px; font-family: "TMonoB"; font-size: 40px; line-height: 52px; white-space: nowrap; color: #fff; }
+
+  /* hook */
+  .ht { position: absolute; left: 0; font-family: "TFut"; font-size: 176px; line-height: 158px; height: 158px;
+        text-transform: uppercase; white-space: nowrap; transform-origin: 0 50%; }
+  .chip { position: absolute; left: 98px; width: 816px; height: 72px; border-radius: 36px; background: var(--frame); color: #fff;
+          font-family: "TAvB"; font-size: 44px; white-space: nowrap; transform-origin: 0 50%; }
+  .chip .n { position: absolute; left: 8px; top: 8px; width: 56px; height: 56px; border-radius: 28px; background: #fff; color: var(--bg); text-align: center;
+             font-family: "TAvB"; font-size: 36px; line-height: 58px; }
+  .chip .n.bonus { width: auto; padding: 0 16px; font-family: "TFut"; font-size: 40px; letter-spacing: 0.04em; line-height: 60px; }
+  .chip .t { position: absolute; left: 84px; top: 0; line-height: 74px; }
+  .chip .n.bonus + .t { left: 178px; }
+  .chip .pv { position: absolute; right: 8px; top: 8px; width: 128px; height: 56px; border-radius: 14px; background: #fff; color: var(--bg); }
+  .chip .pv span { display: block; text-align: center; font-family: "TMonoB"; font-size: 36px; line-height: 58px; }
+  .chip .lit { position: absolute; inset: 0; border-radius: 36px; background: #fff; opacity: 0; }
+  .slot6 { position: absolute; left: 98px; width: 816px; height: 72px; border-radius: 36px; box-sizing: border-box; border: 4px dashed var(--mute); }
+  .dot { position: absolute; width: 30px; height: 30px; border-radius: 15px; background: var(--bg); }
+
+  /* shared pieces */
+  .ph { position: absolute; left: 24px; top: 14px; font-family: "TAvD"; font-size: 36px; line-height: 48px; color: var(--mute); }
+  .mono { font-family: "TMono"; font-size: 36px; line-height: 48px; white-space: pre; }
+  .monob { font-family: "TMonoB"; font-size: 36px; line-height: 48px; white-space: pre; }
+  .type { display: inline-block; white-space: pre; }
+  .ask { position: absolute; left: 98px; width: 816px; height: 100px; border-radius: 24px; background: var(--frame); }
+  .ask .mono { position: absolute; left: 32px; top: 26px; font-size: 38px; }
+  .send { position: absolute; right: 22px; top: 22px; width: 56px; height: 56px; border-radius: 28px; background: #fff; }
+  .send svg { margin: 12px; }
+  .ring { position: absolute; inset: -10px; border-radius: 50%; box-sizing: border-box; border: 5px solid #fff; opacity: 0; }
+  .tag { position: absolute; height: 50px; line-height: 52px; padding: 0 18px; border-radius: 25px;
+         background: var(--frame); color: var(--mute); font-family: "TAvD"; font-size: 36px; transform-origin: 100% 50%; white-space: nowrap; }
+  .mk { position: absolute; left: 98px; font-family: "TAvB"; font-size: 76px; line-height: 100px; white-space: nowrap; }
+  .mk span { background: #fff; color: var(--bg); padding: 2px 18px; border-radius: 6px; }
+
+  /* the real Claude Code screen (capture/claude-code-1b.ansi), framed by a camera */
+  #cap { position: absolute; left: 98px; top: 506px; width: 816px; height: 840px; border-radius: 24px; background: var(--cap); overflow: hidden; }
+  #cap-bar { position: absolute; left: 0; top: 0; width: 816px; height: 72px; background: var(--frame); }
+  #cap-vp { position: absolute; left: 0; top: 72px; width: 816px; height: 768px; overflow: hidden; }
+  #cap-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #cap-cam pre { margin: 0; padding: 28px 32px; font: 20px/29px "TMono", Menlo, monospace; color: #e5e5e5; white-space: pre; }
+  #cap-mask { position: absolute; left: 0; top: 0; width: 2400px; height: 3000px; background: var(--cap); }
+  #cap-hl { position: absolute; border: 3px solid #fff; border-radius: 8px; opacity: 0; }
+  #cap-key { position: absolute; width: 60px; height: 60px; border-radius: 14px; background: #fff; }
+  #cap-key svg { margin: 12px; }
+
+  /* odometer digits */
+  .dg { display: inline-block; overflow: hidden; vertical-align: top; }
+  .dg .col { display: block; }
+  .dg .col div { text-align: center; }
+
+  .kpi { position: absolute; top: 88px; width: 240px; height: 130px; border-radius: 16px; background: var(--soft); transform-origin: 50% 50%; }
+  .kpi .lab { position: absolute; left: 20px; top: 12px; font-family: "TAvD"; font-size: 36px; line-height: 44px; color: var(--cmute); }
+  .kpi .val { position: absolute; left: 20px; top: 58px; height: 64px; font-family: "TAvB"; font-size: 60px; line-height: 64px; color: var(--ink); white-space: nowrap; }
+  .kpi .val .unit { font-size: 36px; }
+  .brow { position: absolute; left: 24px; width: 768px; height: 44px; }
+  .brow .bl { position: absolute; left: 0; top: 0; font-family: "TMonoB"; font-size: 36px; line-height: 44px; color: var(--ink); }
+  .brow .bar { position: absolute; left: 330px; top: 9px; height: 26px; border-radius: 13px; background: var(--mute); transform-origin: 0 50%; }
+
+  .slot { position: absolute; left: 28px; width: 760px; height: 76px; border-radius: 16px; box-sizing: border-box; border: 3px dashed var(--hair); }
+  .conn { position: absolute; left: 28px; width: 760px; height: 76px; border-radius: 16px; background: var(--raise); transform-origin: 100% 50%; }
+  .conn svg { position: absolute; left: 22px; top: 20px; }
+  .conn b { position: absolute; left: 82px; top: 0; font-family: "TAvB"; font-weight: normal; font-size: 40px; line-height: 78px; }
+
+  .krow { position: absolute; left: 24px; width: 652px; height: 66px; border-radius: 14px; background: var(--soft); }
+  .krow .ic { position: absolute; left: 14px; top: 13px; width: 40px; height: 40px; border-radius: 10px; background: var(--bg); }
+  .krow b { position: absolute; left: 72px; top: 0; font-family: "TAvB"; font-weight: normal; font-size: 40px; line-height: 68px; color: var(--ink); }
+  .krow .tk { position: absolute; right: 14px; top: 13px; transform-origin: 50% 50%; }
+
+  .chain { position: absolute; left: 98px; width: 816px; height: 104px; }
+  .chain .bd { position: absolute; left: 0; top: 20px; width: 64px; height: 64px; border-radius: 32px; box-sizing: border-box; border: 4px solid var(--mute);
+               background: var(--bg); color: var(--mute); text-align: center; font-family: "TAvB"; font-size: 36px; line-height: 58px; }
+  .chain .bd i { position: absolute; inset: -4px; border-radius: 32px; background: #fff; color: var(--bg); font-style: normal; line-height: 64px; opacity: 0; }
+  .chain .tx { position: absolute; left: 92px; top: 20px; font-family: "TAvB"; font-size: 42px; line-height: 64px; white-space: nowrap; }
+  .chain .tl { position: absolute; right: 0; top: 26px; height: 52px; line-height: 54px; padding: 0 18px; border-radius: 26px;
+               background: var(--frame); color: var(--mute); font-family: "TAvB"; font-size: 36px; white-space: nowrap; transform-origin: 100% 50%; }
+  .chain .tl i { position: absolute; inset: 0; border-radius: 26px; background: #fff; color: var(--bg); font-style: normal; padding: 0 18px; opacity: 0; }
+
+  .seat { position: absolute; width: 150px; height: 150px; border-radius: 75px; background: var(--frame); }
+  .seat svg.p { position: absolute; left: 39px; top: 32px; }
+  .mini { position: absolute; width: 84px; height: 66px; }
+
+  .step { position: absolute; left: 24px; height: 56px; }
+  .step .tk { position: absolute; left: 0; top: 8px; }
+  .step span { position: absolute; left: 60px; top: 0; font-family: "TAvD"; font-size: 40px; line-height: 56px; white-space: nowrap; }
+  .step span.done { font-family: "TAvB"; background: #fff; color: var(--bg); padding: 0 16px; border-radius: 12px; }
+
+  /* close */
+  .otile { position: absolute; width: 220px; height: 220px; border-radius: 48px; background: #fff; transform-origin: 50% 50%; }
+  #e-tile { position: absolute; left: 420px; top: 560px; width: 240px; height: 240px; border-radius: 52px; background: #fff; overflow: hidden; transform-origin: 50% 50%; }
+  #e-tile img { position: absolute; left: 31px; top: 12px; height: 216px; width: auto; }
+  #e-halo { position: absolute; left: 420px; top: 560px; width: 240px; height: 240px; border-radius: 52px; box-sizing: border-box; border: 6px solid #fff; opacity: 0; transform-origin: 50% 50%; }
+  .e-line { position: absolute; left: 72px; width: 868px; text-align: center; font-family: "TAvB"; font-size: 60px; line-height: 72px; white-space: nowrap; }
+  #e-btn { position: absolute; left: 330px; top: 1046px; width: 420px; height: 104px; border-radius: 52px; transform-origin: 50% 50%; }
+  #e-btn .f, #e-btn .g { position: absolute; inset: 0; border-radius: 52px; text-align: center; font-family: "TAvB"; font-size: 52px; line-height: 106px; white-space: nowrap; }
+  #e-btn .f { background: #fff; color: var(--bg); }
+  #e-btn .g { background: var(--frame); color: #fff; box-sizing: border-box; border: 4px solid var(--mute); line-height: 98px; opacity: 0; }
+
+  /* ---- v3 coverage rebuild: the carousel's details, each in its beat (coverage-v3.md) ---- */
+  .hsub { position: absolute; left: 516px; font-family: "TAvD"; font-size: 40px; line-height: 48px; white-space: nowrap; }
+  .edchip { position: absolute; height: 56px; line-height: 60px; padding: 0 18px; border-radius: 12px; background: #fff; color: var(--bg);
+            font-family: "TFut"; font-size: 40px; letter-spacing: 0.04em; white-space: nowrap; transform-origin: 0 50%; }
+  .cue { position: absolute; height: 52px; display: flex; align-items: center; gap: 12px; font-family: "TAvD"; font-size: 36px; line-height: 52px; color: var(--mute); white-space: nowrap; }
+  .lbl { position: absolute; font-family: "TAvD"; font-size: 36px; line-height: 44px; color: var(--mute); white-space: nowrap; }
+  .wt { position: absolute; font-family: "TAvD"; font-size: 36px; line-height: 44px; color: #fff; }
+  .wt b, .slimc b, .foot b { font-family: "TAvB"; font-weight: normal; color: #fff; }
+  .hl { position: absolute; left: 98px; font-family: "TAvB"; font-size: 44px; line-height: 60px; white-space: nowrap; }
+  .hl span.m { background: #fff; color: var(--bg); padding: 0 12px; border-radius: 6px; }
+  .mkl { position: absolute; left: 98px; font-family: "TAvB"; font-size: 44px; line-height: 64px; white-space: nowrap; }
+  .mkl span { background: #fff; color: var(--bg); padding: 2px 14px; border-radius: 6px; }
+  .win { position: absolute; border-radius: 24px; overflow: hidden; }
+  .win .bar { position: absolute; left: 0; top: 0; right: 0; height: 64px; background: var(--frame); }
+  .win .bar .nm { position: absolute; left: 24px; top: 0; font-family: "TAvB"; font-size: 36px; line-height: 64px; color: var(--mute); white-space: nowrap; }
+  .lines .mono { position: absolute; left: 32px; font-size: 38px; line-height: 52px; color: #fff; }
+  .lines .mono i { font-style: normal; color: var(--mute); }
+
+  .file { position: absolute; left: 24px; width: 600px; height: 64px; border-radius: 14px; background: var(--raise); }
+  .file .monob { position: absolute; left: 24px; top: 8px; }
+  .verb { position: absolute; width: 400px; height: 96px; border-radius: 20px; background: var(--frame); }
+  .verb svg { position: absolute; left: 24px; top: 24px; }
+  .verb .t { position: absolute; left: 88px; top: 0; font-family: "TAvB"; font-size: 44px; line-height: 96px; white-space: nowrap; }
+  .verb .on { position: absolute; inset: 0; border-radius: 20px; background: #fff; opacity: 0; }
+  .verb .on svg { position: absolute; left: 24px; top: 24px; }
+  .verb .on .t { color: var(--bg); }
+
+  .use { position: absolute; left: 98px; width: 816px; border-radius: 24px; background: var(--frame); }
+  .use .ib { position: absolute; left: 24px; top: 32px; width: 80px; height: 80px; border-radius: 20px; background: #fff; }
+  .use .ib svg { margin: 16px; }
+  .use .lb { position: absolute; left: 28px; top: 22px; font-family: "TAvB"; font-size: 44px; line-height: 56px; white-space: nowrap; }
+  .use .dt { position: absolute; left: 28px; top: 88px; font-family: "TAvD"; font-size: 36px; line-height: 48px; color: var(--mute); white-space: nowrap; }
+  .use.i .lb, .use.i .dt { left: 128px; }
+  .use .lb { font-size: 40px; }
+  .mc { font-family: "TMonoB"; background: #fff; color: var(--bg); padding: 0 10px; border-radius: 8px; }
+  .kc { position: absolute; height: 58px; line-height: 60px; padding: 0 18px; border-radius: 12px; background: #fff; color: var(--bg);
+        font-family: "TAvB"; font-size: 36px; box-shadow: 0 6px 0 var(--mute); white-space: nowrap; }
+  .kplus { position: absolute; font-family: "TAvB"; font-size: 40px; line-height: 58px; color: var(--mute); }
+
+  /* 1s: one window, its panes side by side */
+  .pr { position: absolute; left: 92px; width: 828px; border-radius: 14px; background: var(--raise); }
+  .pr .n { position: absolute; left: 20px; top: 6px; width: 310px; font-family: "TAvB"; font-size: 36px; line-height: 44px; white-space: nowrap; }
+  .pr .p { position: absolute; left: 344px; top: 6px; width: 468px; font-family: "TAvD"; font-size: 36px; line-height: 44px; color: var(--mute); text-wrap: balance; }
+  .pr .lit { position: absolute; inset: 0; border-radius: 14px; box-sizing: border-box; border: 4px solid #fff; opacity: 0; }
+  .stp { position: absolute; left: 104px; height: 52px; }
+  .stp .b { position: absolute; left: 0; top: 4px; width: 44px; height: 44px; border-radius: 22px; background: var(--mute); color: var(--frame); text-align: center; font-family: "TAvB"; font-size: 36px; line-height: 46px; }
+  .stp .t { position: absolute; left: 64px; top: 0; font-family: "TAvD"; font-size: 36px; line-height: 52px; white-space: nowrap; }
+  .stp .on { position: absolute; left: 0; top: 4px; width: 44px; height: 44px; border-radius: 22px; background: #fff; color: var(--bg); text-align: center; font-family: "TAvB"; font-size: 36px; line-height: 46px; opacity: 0; }
+  .ses { position: absolute; left: 104px; height: 48px; }
+  .ses svg { position: absolute; left: 0; top: 6px; }
+  .ses span { position: absolute; left: 56px; top: 0; font-family: "TAvD"; font-size: 36px; line-height: 48px; white-space: nowrap; }
+
+  /* 2w: what you can make */
+  .tile { position: absolute; width: 264px; height: 164px; border-radius: 20px; background: #fff; color: var(--ink); transform-origin: 50% 50%; }
+  .tile svg { position: absolute; left: 20px; top: 18px; }
+  .tile .t { position: absolute; left: 20px; top: 82px; width: 230px; font-family: "TAvB"; font-size: 36px; line-height: 40px; }
+  .tile.wide { width: 816px; height: 100px; }
+  .tile.wide .t { left: 96px; top: 0; width: auto; line-height: 100px; white-space: nowrap; }
+
+  /* 2g, 4b, 5t, 6c: the slim before/after line and the footnote */
+  .slimc { position: absolute; left: 98px; width: 816px; border-radius: 20px; background: var(--frame); box-sizing: border-box; padding: 14px 24px;
+           font-family: "TAvD"; font-size: 36px; line-height: 44px; color: var(--mute); text-wrap: balance; }
+  .slimc .af { color: #fff; }
+  .foot { position: absolute; left: 98px; width: 816px; box-sizing: border-box; padding-left: 56px; font-family: "TAvD"; font-size: 36px; line-height: 44px; color: var(--mute); text-wrap: balance; }
+  .foot svg { position: absolute; left: 0; top: 4px; }
+
+  /* 3w, 3u */
+  .trg { position: absolute; top: 540px; width: 264px; height: 96px; border-radius: 20px; background: var(--raise); transform-origin: 50% 50%; }
+  .trg svg { position: absolute; left: 22px; top: 26px; }
+  .trg .t { position: absolute; left: 82px; top: 0; font-family: "TAvB"; font-size: 40px; line-height: 96px; white-space: nowrap; }
+  .trg .on { position: absolute; inset: 0; border-radius: 20px; box-sizing: border-box; border: 4px solid #fff; opacity: 0; }
+
+  /* 4a, 4w */
+  .sock { position: absolute; width: 96px; height: 96px; border-radius: 48px; box-sizing: border-box; border: 4px dashed var(--mute); }
+  .sock i { position: absolute; inset: -4px; border-radius: 48px; background: #fff; opacity: 0; }
+  .sock i svg { margin: 26px; }
+  .cr { position: absolute; left: 72px; width: 868px; height: 68px; border-radius: 16px; background: var(--raise); }
+  .cr svg { position: absolute; left: 18px; top: 17px; }
+  .cr b { position: absolute; left: 72px; top: 0; font-family: "TAvB"; font-weight: normal; font-size: 36px; line-height: 74px; white-space: nowrap; }
+  .cr span { position: absolute; left: 330px; top: 0; font-family: "TAvD"; font-size: 36px; line-height: 74px; color: var(--mute); white-space: nowrap; }
+  .cell { position: absolute; top: 0; width: 80px; height: 64px; border-radius: 10px; background: #fff; transform-origin: 0 50%; }
+
+  /* 5w, 5t */
+  .ab { position: absolute; left: 24px; width: 768px; height: 96px; border-radius: 16px; background: var(--soft); }
+  .ab .ic { position: absolute; left: 16px; top: 20px; width: 56px; height: 56px; border-radius: 14px; background: var(--bg); }
+  .ab .ic svg { margin: 12px; }
+  .ab b { position: absolute; left: 92px; top: 4px; font-family: "TAvB"; font-weight: normal; font-size: 40px; line-height: 48px; color: var(--ink); white-space: nowrap; }
+  .ab span { position: absolute; left: 92px; top: 48px; font-family: "TAvD"; font-size: 36px; line-height: 44px; color: var(--cmute); white-space: nowrap; }
+  .ab .tk { position: absolute; right: 18px; top: 28px; }
+  .chk { position: absolute; left: 98px; height: 52px; }
+  .chk .tk { position: absolute; left: 0; top: 6px; }
+  .chk span { position: absolute; left: 60px; top: 0; font-family: "TAvD"; font-size: 36px; line-height: 52px; white-space: nowrap; }
+  .chk span.done { font-family: "TAvB"; background: #fff; color: var(--bg); padding: 0 14px; border-radius: 10px; }
+
+  /* 6w */
+  .ich { position: absolute; height: 64px; border-radius: 32px; background: #fff; color: var(--ink); white-space: nowrap; }
+  .ich svg { position: absolute; left: 18px; top: 16px; }
+  .ich span { position: absolute; left: 60px; top: 0; font-family: "TAvB"; font-size: 36px; line-height: 64px; }
+  .askt { position: absolute; left: 32px; top: 22px; font-family: "TAvD"; font-size: 36px; line-height: 46px; color: #fff; }
+  .askt .ln { display: table; white-space: pre; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920" data-duration="178.261" data-fps="30">
+
+  <!-- the scene layer: every beat's visual, the only layer that punches in -->
+  <div id="scene" class="layer" data-band="visual" style="z-index:10">
+
+  <!-- ============ hook: h1 + h2 ============ -->
+  <div class="grp" id="hook" style="opacity:1" data-own="h1-h3">
+    <div id="h-out" class="layer">
+      <div id="h-title" class="abs" style="left:72px;top:500px;width:868px;height:474px;transform-origin:0 0">
+        <div class="ht" id="ht1" style="top:0">Claude is</div>
+        <div class="ht" id="ht2" style="top:158px">not a</div>
+        <div class="ht" id="ht3" style="top:316px">chat box.</div>
+      </div>
+      <div class="slot6" id="h-slot6" style="top:1212px"></div>
+      <div class="chip" id="hc2" style="top:892px"><i class="lit"></i><span class="n">2</span><span class="t">Artifacts</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><path d="M24 46 V30 M44 46 V20 M64 46 V34" stroke="#7C3AED" stroke-width="9" stroke-linecap="round"/><polyline points="80,42 92,30 102,35 114,14" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="chip" id="hc3" style="top:972px"><i class="lit"></i><span class="n">3</span><span class="t">Scheduled tasks</span>
+        <div class="pv"><span>09:00</span></div></div>
+      <div class="chip" id="hc4" style="top:1052px"><i class="lit"></i><span class="n">4</span><span class="t">Connectors</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><circle cx="22" cy="28" r="9" fill="#7C3AED"/><circle cx="54" cy="28" r="9" fill="#7C3AED"/><circle cx="86" cy="28" r="9" fill="#7C3AED"/><path d="M31 28 H45 M63 28 H77" stroke="#7C3AED" stroke-width="4"/><path d="M99 29 l6 6 13 -13" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="chip" id="hc5" style="top:1132px"><i class="lit"></i><span class="n">5</span><span class="t">Plugins</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><path d="M54 14 V10 a3 3 0 0 1 3-3 h14 a3 3 0 0 1 3 3 v4" fill="none" stroke="#7C3AED" stroke-width="4"/><rect x="34" y="14" width="60" height="36" rx="6" fill="#7C3AED"/><path d="M42 24 H86 M42 32 H86 M42 40 H72" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+      <div class="chip" id="hc6" style="top:1212px"><i class="lit"></i><span class="n bonus">BONUS</span><span class="t">Background subagents</span>
+        <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><rect x="14" y="12" width="100" height="10" rx="5" fill="#7C3AED"/><rect x="14" y="34" width="72" height="10" rx="5" fill="#C4B5FD"/><path d="M93 39 l5 5 11 -11" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <!-- h2: the cover's details (coverage-v3 01): the 2026 EDITION kicker, the 5 + 1 subline, a save-for-later cue -->
+      <div class="edchip" id="h-ed" style="left:516px;top:508px">2026 EDITION</div>
+      <div class="hsub" id="h-s1" style="top:580px">5 features + 1 bonus</div>
+      <div class="hsub" id="h-s2" style="top:628px;color:var(--mute)">to learn before</div>
+      <div class="hsub" id="h-s3" style="top:676px;color:var(--mute)">2026 ends</div>
+      <div class="cue" id="h-save" style="left:516px;top:740px"><svg aria-hidden="true" width="30" height="36" viewBox="0 0 24 28"><path d="M5 3 H19 V25 L12 19.5 L5 25 Z" fill="none" stroke="#C4B5FD" stroke-width="2.6" stroke-linejoin="round"/></svg>save for later</div>
+    </div>
+    <div class="abs" style="left:320px;top:1010px;width:440px;height:260px;transform:scale(1.15);transform-origin:50% 45%"><div id="h-bub" class="abs" style="left:0;top:0;width:440px;height:260px">
+      <svg aria-hidden="true" id="h-left" class="abs" style="left:0;top:0" width="440" height="260" viewBox="0 0 440 260">
+        <clipPath id="clipL"><polygon points="0,0 222,0 204,52 236,96 198,140 226,176 210,214 210,260 0,260" /></clipPath>
+        <g clip-path="url(#clipL)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" /><path d="M70 200 L70 258 L150 200 Z" fill="#fff" /></g>
+      </svg>
+      <svg aria-hidden="true" id="h-right" class="abs" style="left:0;top:0" width="440" height="260" viewBox="0 0 440 260">
+        <clipPath id="clipR"><polygon points="222,0 440,0 440,260 210,260 210,214 226,176 198,140 236,96 204,52" /></clipPath>
+        <g clip-path="url(#clipR)"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" /></g>
+      </svg>
+      <svg aria-hidden="true" id="h-whole" class="abs" style="left:0;top:0" width="440" height="260" viewBox="0 0 440 260"><rect x="0" y="0" width="440" height="214" rx="56" fill="#fff" /><path d="M70 200 L70 258 L150 200 Z" fill="#fff" /></svg>
+      <div id="h-dots" class="abs" style="left:0;top:0;width:440px;height:214px">
+        <div class="dot" id="hd1" style="left:139px;top:92px"></div>
+        <div class="dot" id="hd2" style="left:205px;top:92px"></div>
+        <div class="dot" id="hd3" style="left:271px;top:92px"></div>
+      </div>
+      <svg aria-hidden="true" id="h-crack" class="abs" style="left:0;top:0" width="440" height="260" viewBox="0 0 440 260">
+        <path id="h-crack-p" d="M222 0 L204 52 L236 96 L198 140 L226 176 L210 214" pathLength="1" stroke-dasharray="1" fill="none" stroke="#7C3AED" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+      </svg>
+    </div></div>
+    <div class="chip" id="hc1" style="top:812px" data-band="transit"><i class="lit"></i><span class="n">1</span><span class="t">Claude Code</span>
+      <div class="pv"><svg aria-hidden="true" width="128" height="56" viewBox="0 0 128 56"><rect x="14" y="8" width="100" height="40" rx="7" fill="none" stroke="#7C3AED" stroke-width="4"/><path d="M14 19 H114 M52 19 V48 M52 33 H114" stroke="#7C3AED" stroke-width="4"/></svg></div></div>
+  </div>
+
+  <!-- ============ 1a: the editor is replaced; the day moves in ============ -->
+  <div class="grp" id="v1a" data-own="1a"></div>
+
+  <!-- ============ 1w: an agent in your repo ============ -->
+  <div class="grp" id="v1w" data-own="1w"></div>
+
+  <!-- ============ 1u: three uses ============ -->
+  <div class="grp" id="v1u" data-own="1u"></div>
+
+  <!-- ============ 1b: the real Claude Code screen ============ -->
+  <div class="grp" id="v1b" data-own="1b">
+    <div id="cap" data-probe="footage">
+      <div id="cap-bar"><div class="tag" style="left:20px;top:11px;background:var(--raise)">Real Claude Code session</div></div>
+      <div id="cap-vp">
+        <div id="cap-cam"><pre id="cap-pre"></pre><div id="cap-mask"></div><div id="cap-hl"></div></div>
+        <div class="abs" style="right:0;top:0;width:110px;height:768px;background:linear-gradient(90deg, rgba(30,30,30,0), #1E1E1E 85%)"></div>
+        <div id="cap-key"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 V12 a2 2 0 0 1 -2 2 H6 M10 10 L6 14 L10 18"/></svg><div class="ring" style="border-radius:20px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1s: one window, its panes side by side ============ -->
+  <div class="grp" id="v1s" data-own="1s"></div>
+
+  <!-- ============ 2a: a thing, not an answer ============ -->
+  <div class="grp" id="v2a" data-own="2a">
+    <div class="mk" id="mk1" style="top:520px"><span>Ask for a thing,</span></div>
+    <div class="mk" id="mk2" style="top:636px"><span>not an answer.</span></div>
+    <div id="thing" class="abs" style="left:98px;top:810px;width:396px;height:340px;border-radius:24px;background:#fff;transform-origin:50% 60%">
+      <div class="abs" style="left:24px;top:24px;width:108px;height:74px;border-radius:12px;background:var(--soft)"></div>
+      <div class="abs" style="left:144px;top:24px;width:108px;height:74px;border-radius:12px;background:var(--soft)"></div>
+      <div class="abs" style="left:264px;top:24px;width:108px;height:74px;border-radius:12px;background:var(--soft)"></div>
+      <svg aria-hidden="true" class="abs" style="left:24px;top:120px" width="348" height="103" viewBox="0 0 372 110"><polyline points="4,96 60,80 116,70 172,48 228,36 284,52 340,20 368,14" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="abs" style="left:24px;top:252px;width:250px;height:22px;border-radius:11px;background:var(--bg)"></div>
+      <div class="abs" style="left:24px;top:290px;width:170px;height:22px;border-radius:11px;background:var(--mute)"></div>
+    </div>
+    <div id="answer" class="abs" style="left:518px;top:810px;width:396px;height:340px;border-radius:24px;background:var(--frame)">
+      <div class="abs" style="left:28px;top:36px;width:340px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:80px;width:310px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:124px;width:340px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:168px;width:280px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:212px;width:330px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <div class="abs" style="left:28px;top:256px;width:210px;height:16px;border-radius:8px;background:var(--hair)"></div>
+      <svg aria-hidden="true" class="abs" style="left:0;top:0" width="396" height="340" viewBox="0 0 396 340"><path id="strike" d="M20 44 H376 M20 88 H346 M20 132 H376 M20 176 H316 M20 220 H366 M20 264 H246" pathLength="1" stroke-dasharray="1" fill="none" stroke="#C4B5FD" stroke-width="7" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <!-- ============ 2w: what you can make ============ -->
+  <div class="grp" id="v2w" data-own="2w"></div>
+
+  <!-- ============ 2b: the ask, then the dashboard ============ -->
+  <div class="grp" id="v2b" data-own="2b"></div>
+
+  <!-- ============ 2g: private, shared, each viewer's own plan ============ -->
+  <div class="grp" id="v2g" data-own="2g"></div>
+
+  <!-- ============ 3a: a prompt plus a trigger, in the cloud ============ -->
+  <div class="grp" id="v3a" data-own="3a">
+    <svg aria-hidden="true" id="cloud" class="abs" style="left:184px;top:560px;transform-origin:50% 60%" width="712" height="330" viewBox="0 0 712 330">
+      <g fill="#3D1A7A"><circle cx="214" cy="196" r="112"/><circle cx="360" cy="138" r="136"/><circle cx="516" cy="188" r="116"/><rect x="96" y="190" width="540" height="134" rx="67"/></g>
+    </svg>
+    <div id="pc" class="abs" style="left:230px;top:1010px;width:620px;height:150px;border-radius:24px;background:#fff;color:var(--ink);transform-origin:50% 50%">
+      <div class="abs" style="left:28px;top:18px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--cmute)">Prompt</div>
+      <div class="mono abs" style="left:28px;top:76px;color:var(--ink)">Review the open PRs</div>
+      <div id="trig" class="abs" style="left:504px;top:-34px;width:104px;height:104px;border-radius:52px;background:var(--bg);border:6px solid #fff;box-sizing:border-box;transform-origin:50% 50%">
+        <svg aria-hidden="true" class="abs" style="left:20px;top:20px" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5 V12 L15.5 14"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 3w: three triggers, the laptop closed ============ -->
+  <div class="grp" id="v3w" data-own="3w"></div>
+
+  <!-- ============ 3u: four uses, each with its trigger ============ -->
+  <div class="grp" id="v3u" data-own="3u"></div>
+
+  <!-- ============ 3b: the ask, the click path, one morning ============ -->
+  <div class="grp" id="v3b" data-own="3b">
+    <div class="ask" id="a3" style="top:500px"><div class="mono" style="font-size:36px"><span class="type" id="a3-t">/schedule daily PR review at 9am</span></div>
+      <div class="send" id="a3-send"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ring"></div></div></div>
+    <div class="wt" id="orclick" style="left:98px;top:618px;white-space:nowrap;color:var(--mute)"><b>Or click:</b> claude.ai/code/routines &gt; New task</div>
+    <div id="mc" class="abs" style="left:98px;top:690px;width:816px;height:600px;transform-origin:50% 50%;border-radius:24px;background:#fff;color:var(--ink)">
+      <div class="abs" style="left:28px;top:24px;font-family:TAvB;font-size:36px;line-height:44px;letter-spacing:0.12em;color:var(--cmute)">ONE MORNING</div>
+      <div class="abs" style="right:28px;top:24px;height:44px;display:flex;align-items:center;gap:12px;font-family:TAvD;font-size:36px;line-height:44px">
+        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2E1065" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 V9 a4 4 0 0 1 4-4 h12 M16 1 l4 4 -4 4 M20 13 v2 a4 4 0 0 1 -4 4 H4 M8 23 l-4-4 4-4"/></svg>every day</div>
+      <div id="clock" class="abs" style="left:183px;top:76px;height:170px;font-family:TMonoB;font-size:150px;line-height:170px;white-space:nowrap"></div>
+      <div class="abs" style="left:28px;top:270px;width:366px;height:300px;border-radius:18px;background:var(--soft)">
+        <svg aria-hidden="true" class="abs" style="left:24px;top:28px" width="150" height="100" viewBox="0 0 150 100">
+          <g id="lid" style="transform-origin:75px 88px;transform:scaleY(.2)"><rect x="15" y="6" width="120" height="82" rx="8" fill="#2E1065"/><rect x="23" y="14" width="104" height="66" rx="4" fill="#7C3AED"/></g>
+          <rect x="0" y="88" width="150" height="12" rx="6" fill="#2E1065"/>
+        </svg>
+        <div id="closed" class="abs" style="left:10px;top:146px;height:56px;padding:0 14px;border-radius:12px;font-family:TAvB;font-size:40px;line-height:58px;transform-origin:0 50%;background:#7C3AED;color:#fff">closed</div>
+        <div id="opened" class="abs" style="left:10px;top:146px;height:56px;padding:0 14px;border-radius:12px;font-family:TAvB;font-size:40px;line-height:58px;transform-origin:0 50%;background:#7C3AED;color:#fff;opacity:0">open</div>
+        <div class="abs" style="left:24px;top:214px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--cmute)">your laptop</div>
+      </div>
+      <div id="cbox" class="abs" style="left:422px;top:270px;width:366px;height:300px;border-radius:18px;background:var(--bg);color:#fff;transform-origin:50% 50%">
+        <svg aria-hidden="true" class="abs" style="left:24px;top:28px" width="110" height="72" viewBox="0 0 110 72"><path d="M28 70 H86 a22 22 0 0 0 2-44 a30 30 0 0 0 -57-6 a24 24 0 0 0 -3 50 Z" fill="#fff"/></svg>
+        <div class="abs" style="left:24px;top:150px;font-family:TAvB;font-size:40px;line-height:48px;white-space:nowrap">PR review runs</div>
+        <div id="ready" class="abs" style="left:24px;top:214px;height:56px;padding:0 16px 0 10px;border-radius:12px;background:#fff;color:var(--bg);display:flex;align-items:center;gap:10px;font-family:TAvB;font-size:36px;white-space:nowrap;transform-origin:0 50%">
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7C3AED"/><path d="M11 20.5 L17.5 27 L29.5 14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>review waiting</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 4a: sockets around Claude light up ============ -->
+  <div class="grp" id="v4a" data-own="4a"></div>
+
+  <!-- ============ 4w: seven tools and their payoffs; the meter fills ============ -->
+  <div class="grp" id="v4w" data-own="4w"></div>
+
+  <!-- ============ 4b: ticket to In Review ============ -->
+  <div class="grp" id="v4b" data-own="4b"></div>
+
+  <!-- ============ 5a: a tool, then a kit ============ -->
+  <div class="grp" id="v5a" data-own="5a">
+    <div id="kit" class="abs" style="left:190px;top:560px;width:700px;height:458px;transform-origin:50% 100%">
+      <div class="abs" style="left:270px;top:0;width:160px;height:60px;box-sizing:border-box;border:12px solid #fff;border-bottom:none;border-radius:28px 28px 0 0"></div>
+      <div id="kit-body" class="abs" style="left:0;top:40px;width:700px;height:418px;border-radius:24px;background:#fff"></div>
+    </div>
+    <div id="base" class="abs" style="left:98px;top:1060px;width:816px;height:96px;border-radius:24px;background:var(--frame)">
+      <div class="abs" style="left:32px;top:0;font-family:TAvB;font-size:44px;line-height:96px">Claude</div>
+      <div class="abs" style="left:220px;top:14px;width:270px;height:68px;border-radius:14px;box-sizing:border-box;border:3px dashed var(--hair)"></div>
+    </div>
+    <div id="cc" class="abs" style="left:318px;top:770px;width:270px;height:68px;border-radius:14px;background:var(--raise);transform-origin:50% 50%">
+      <svg aria-hidden="true" class="abs" style="left:18px;top:16px" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#C4B5FD" stroke-width="5"/><circle cx="18" cy="18" r="5" fill="#fff"/></svg>
+      <div class="abs" style="left:68px;top:0;font-family:TAvB;font-size:40px;line-height:68px">GitHub</div>
+    </div>
+  </div>
+
+  <!-- ============ 5w: the kit, five abilities and their payoffs ============ -->
+  <div class="grp" id="v5w" data-own="5w"></div>
+
+  <!-- ============ 5b: one install, the whole team ============ -->
+  <div class="grp" id="v5b" data-own="5b">
+    <div id="kit2" class="abs" style="left:296px;top:500px;width:420px;height:390px;transform-origin:50% 50%">
+      <div class="abs" style="left:150px;top:0;width:120px;height:50px;box-sizing:border-box;border:10px solid #fff;border-bottom:none;border-radius:24px 24px 0 0"></div>
+      <div id="kit2-body" class="abs" style="left:0;top:34px;width:420px;height:356px;border-radius:22px;background:#fff"></div>
+      <div id="kit2-ok" class="abs" style="left:366px;top:0;width:88px;height:88px;border-radius:44px;background:var(--frame);border:6px solid #fff;box-sizing:border-box;transform-origin:50% 50%">
+        <svg aria-hidden="true" class="abs" style="left:16px;top:16px" width="44" height="44" viewBox="0 0 40 40"><path d="M9 20.5 L17 28 L31 13" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div id="seats" class="abs" style="left:0;top:950px;width:1080px;height:260px"></div>
+  </div>
+
+  <!-- ============ 5t: pr-review-toolkit, the review, one list ============ -->
+  <div class="grp" id="v5t" data-own="5t"></div>
+
+  <!-- ============ 6a: the bonus, two lanes preview ============ -->
+  <div class="grp" id="v6a" data-own="6a">
+    <div id="l6a1" class="abs" style="left:98px;top:600px;width:816px;height:160px;border-radius:24px;background:var(--frame)">
+      <div class="abs" style="left:24px;top:22px;height:52px;line-height:54px;padding:0 18px;border-radius:12px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px">YOU</div>
+      <div class="abs" style="left:24px;top:108px;width:768px;height:18px;border-radius:9px;background:var(--hair)"></div>
+      <div id="run6a" class="abs" style="left:24px;top:108px;width:768px;height:18px;border-radius:9px;background:#fff;transform-origin:0 50%"></div>
+    </div>
+    <div id="l6a2" class="abs" style="left:98px;top:800px;width:816px;height:180px;border-radius:24px;background:var(--frame)">
+      <div class="abs" style="left:24px;top:30px;height:52px;line-height:54px;padding:0 18px;border-radius:12px;background:var(--mute);color:var(--frame);font-family:TAvB;font-size:36px">SUBAGENT</div>
+      <svg aria-hidden="true" class="abs" style="left:24px;top:110px" width="560" height="40" viewBox="0 0 560 40"><g fill="#6527D6"><rect x="0" y="10" width="160" height="20" rx="10"/><rect x="180" y="10" width="220" height="20" rx="10"/><rect x="420" y="10" width="120" height="20" rx="10"/></g></svg>
+    </div>
+  </div>
+
+  <!-- ============ 6w: what breaks, handed off ============ -->
+  <div class="grp" id="v6w" data-own="6w"></div>
+
+  <!-- ============ 6b-6c: two lanes; dimmed under Save and Send ============ -->
+  <div class="grp" id="v6" data-own="6b-o2">
+    <div id="lane1" class="abs" style="left:98px;top:490px;width:816px;height:160px;border-radius:24px;background:var(--frame)">
+      <div id="you" class="abs" style="left:24px;top:22px;height:52px;line-height:54px;padding:0 18px;border-radius:12px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px;transform-origin:0 50%">YOU</div>
+      <div class="abs" style="left:150px;top:22px;font-family:TAvD;font-size:38px;line-height:52px;white-space:nowrap">Building the checkout feature...</div>
+      <div class="abs" style="left:24px;top:108px;width:768px;height:18px;border-radius:9px;background:var(--hair)"></div>
+      <div id="run" class="abs" style="left:24px;top:108px;width:768px;height:18px;border-radius:9px;background:#fff;transform-origin:0 50%"></div>
+    </div>
+    <div id="lane2" class="abs" style="left:98px;top:980px;width:816px;height:180px;border-radius:24px;background:var(--frame);overflow:hidden">
+      <div class="abs" style="left:24px;top:22px;height:52px;line-height:54px;padding:0 18px;border-radius:12px;background:var(--mute);color:var(--frame);font-family:TAvB;font-size:36px">SUBAGENT</div>
+      <div id="l2task" class="abs" style="left:24px;top:88px;height:64px;padding:0 20px;border-radius:14px;background:var(--raise);font-family:TAvB;font-size:36px;line-height:64px;white-space:nowrap;opacity:0">CI went red: auth token expired.</div>
+      <div id="l2steps" class="abs" style="left:0;top:0;width:816px;height:500px"></div>
+    </div>
+    <div id="ci" class="abs" style="left:126px;top:672px;width:760px;height:80px;border-radius:18px;background:#fff;color:var(--ink);opacity:0">
+      <svg aria-hidden="true" class="abs" style="left:20px;top:20px" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7C3AED"/><path d="M20 10 V23" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="30" r="3" fill="#fff"/></svg>
+      <div class="abs" style="left:76px;top:0;font-family:TAvB;font-size:38px;line-height:80px;white-space:nowrap">CI went red: auth token expired.</div>
+    </div>
+    <div class="ask" id="a6" style="top:774px;height:184px;opacity:0"><div class="askt"><span class="ln">Use a subagent to handle this</span><span class="ln">in the background.</span><span class="ln">I&#8217;m staying on the feature.</span></div>
+      <div class="send" id="a6-send" style="top:auto;bottom:22px"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ring"></div></div></div>
+  </div>
+
+  <!-- ============ the close: o3's follow card ============ -->
+  <div class="grp" id="vend" data-own="o3">
+    <div id="e-halo"></div>
+    <div id="e-tile"><img src="assets/teachmebro-mark.png" alt="TeachMeBro" /></div>
+    <div class="e-line" id="e-l1" style="top:850px">Follow @teachmebro</div>
+    <div class="e-line" id="e-l2" style="top:922px">for more AI content</div>
+    <div id="e-btn"><div class="f">Follow</div><div class="g">Following &#10003;</div></div>
+  </div>
+  </div><!-- /scene -->
+
+  <!-- Save and Send over the dimmed payoff: above the scene, never punched -->
+  <div id="over" class="layer" data-band="visual" style="z-index:20">
+    <div class="grp" id="vsave" data-own="o1-o2">
+      <div class="edchip" id="kick" style="left:340px;top:600px;height:76px;line-height:82px;font-size:56px;transform-origin:50% 50%">THAT'S THE LIST</div>
+      <div class="otile" id="ts" style="left:430px;top:820px">
+        <svg aria-hidden="true" class="abs" style="left:55px;top:45px" width="110" height="130" viewBox="0 0 24 28">
+          <path d="M5 3 H19 V25 L12 19.5 L5 25 Z" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round"/>
+          <path id="bm-f" d="M5 3 H19 V25 L12 19.5 L5 25 Z" fill="#7C3AED" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" style="transform-origin:12px 14px"/>
+        </svg>
+      </div>
+    </div>
+    <div class="grp" id="vsend" data-own="o2">
+      <div class="otile" id="td" style="left:570px;top:820px">
+        <svg aria-hidden="true" id="plane" class="abs" style="left:48px;top:52px" width="120" height="120" viewBox="0 0 24 24">
+          <path d="M22 2.5 L2.5 10 L10.5 13.5 L14 21.5 Z" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M22 2.5 L10.5 13.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- headers and the running-day clock: never punched -->
+  <div id="hdr" class="layer" data-band="header" style="z-index:30">
+    <div class="hd" id="hx1" data-own="1a-1s"><div class="pill">01</div><div class="nm">Claude Code</div></div>
+    <div class="hd" id="hx2" data-own="2a-2g"><div class="pill">02</div><div class="nm">Artifacts</div></div>
+    <div class="hd" id="hx3" data-own="3a-3b"><div class="pill">03</div><div class="nm">Scheduled tasks</div><div class="prev">Preview</div></div>
+    <div class="hd" id="hx4" data-own="4a-4b"><div class="pill">04</div><div class="nm">Connectors</div></div>
+    <div class="hd" id="hx5" data-own="5a-5t"><div class="pill">05</div><div class="nm">Plugins</div></div>
+    <div class="hd" id="hx6" data-own="6a-o2"><div class="pill">BONUS</div><div class="nm">Background subagents</div></div>
+    <div id="clk" data-own="3b-o2"><div class="t" id="clk-t"></div></div>
+  </div>
+  <!-- P2: the Subagents tile lifts out of 5t's toolkit (a kit of review agents) and becomes the bonus header -->
+  <div id="p2" class="abs" data-band="transit" data-own="6a" style="left:72px;top:382px;width:372px;height:50px;border-radius:12px;background:var(--soft);opacity:0;z-index:31;transform-origin:0 0">
+    <div class="abs" style="left:12px;top:11px;width:28px;height:28px;border-radius:8px;background:var(--bg)"></div>
+    <div class="abs" style="left:56px;top:0;font-family:TAvB;font-size:36px;line-height:50px;color:var(--ink)">Subagents</div>
+  </div>
+
+  <!-- the logo: on every beat, never scales -->
+  <div id="logo" data-band="logo"><div class="tile"><img src="assets/teachmebro-mark.png" alt="" /></div><div class="nm">TeachMeBro</div></div>
+</div>
+
+<script src="assets/timeline.js"></script>
+<script src="assets/capture-1b.js"></script>
+<script src="components/word-captions.js"></script>
+<script>
+(function () {
+  // ---- motion vocabulary: enter ease-out, leave ease-in, snap for the key hit
+  var OUT = "cubic-bezier(.2,.8,.2,1)";
+  var IN = "cubic-bezier(.55,0,.85,.25)";
+  var SNAP = "cubic-bezier(.3,1.45,.55,1)";
+  var FLY = "cubic-bezier(.22,1.18,.5,1)";
+  var MOVE = "cubic-bezier(.6,0,.25,1)";
+  var CUBIC = "cubic-bezier(.33,1,.68,1)"; // ease-out-cubic, the punch-in
+  var F = 1 / 30;
+  var $ = function (s, r) { return typeof s === "string" ? (r || document).querySelector(s) : s; };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = $("#root");
+
+  // the pilot variants (exports/pilot-3b-v3.png); A won and is the default
+  var VARIANT = (function () { try { return new URLSearchParams(location.search).get("v"); } catch (e) { return null; } })() || window.REEL_VARIANT || "A";
+
+  // ---- the voice clock: every time below is a beat edge or a word's start in vo/timeline.json
+  var TL = window.REEL_TIMELINE, B = {};
+  TL.beats.forEach(function (b) { B[b.id] = b; });
+  if (!B.h2) B.h2 = B.h3; // timeline.json names the second hook beat h3
+  function norm(s) { return s.toLowerCase().replace(/[^a-z0-9@']/g, ""); }
+  function W(id, word, nth) {
+    var b = B[id], n = nth || 1;
+    for (var i = 0; i < b.words.length; i++) if (norm(b.words[i].w) === norm(word) && --n === 0) return b.words[i].start;
+    throw new Error("timeline: no '" + word + "' in beat " + id);
+  }
+
+  // ---- cues: every key hit and SFX, read by storyboard-review.mjs, probe.mjs and the phase-2 mix
+  var CUES = [];
+  function cue(beat, t, kind, name, what) { CUES.push({ beat: beat, t: Math.round(t * 1000) / 1000, kind: kind, name: name, what: what }); }
+
+  // A(el, keyframes, start s, duration s, easing). First animation of a property on an element fills
+  // both ways; later ones fill forwards only, so they never back-fill over the earlier state.
+  var seen = {}, uid = 0;
+  function A(el, kf, start, dur, ease) {
+    el = $(el);
+    if (!el.__u) el.__u = ++uid;
+    var props = {};
+    kf.forEach(function (k) { Object.keys(k).forEach(function (p) { if (p !== "offset" && p !== "easing") props[p] = 1; }); });
+    var again = Object.keys(props).some(function (p) { return seen[el.__u + p]; });
+    Object.keys(props).forEach(function (p) { seen[el.__u + p] = 1; });
+    var a = el.animate(kf, { duration: Math.max(1, dur * 1000), delay: start * 1000, easing: ease || OUT,
+                              fill: again ? "forwards" : "both", iterations: 1 });
+    a.pause();
+    return a;
+  }
+  // N: an animation that holds nothing outside its interval (fill none)
+  function N(el, kf, start, dur, ease) {
+    var a = $(el).animate(kf, { duration: Math.max(1, dur * 1000), delay: start * 1000, easing: ease || "linear", fill: "none", iterations: 1 });
+    a.pause(); return a;
+  }
+  // vis: shown only inside [t0, t1] (fill none), fading in over fin and out over fout; gone by t1
+  function vis(el, t0, t1, fin, fout, dy) {
+    el = $(el);
+    var d = t1 - t0, i = Math.min(0.45, (fin == null ? 0.2 : fin) / d), o = Math.min(0.45, (fout == null ? 0.15 : fout) / d);
+    N(el, [
+      { opacity: 0, transform: "translateY(" + (dy || 0) + "px)", easing: OUT },
+      { opacity: 1, transform: "translateY(0)", offset: i },
+      { opacity: 1, transform: "translateY(0)", offset: 1 - o, easing: IN },
+      { opacity: 0, transform: "translateY(0)" }], t0, d);
+  }
+  function show(el, t) { A(el, [{ opacity: 0 }, { opacity: 1 }], t, 0.001, "linear"); }
+  function hide(el, t, d) { A(el, [{ opacity: 1 }, { opacity: 0 }], t, d || 0.001, IN); }
+  function type(el, t, d) {
+    el = $(el);
+    var n = el.textContent.length;
+    A(el, [{ clipPath: "inset(-6px 100% -6px 0)" }, { clipPath: "inset(-6px 0% -6px 0)" }], t, d, "steps(" + n + ", end)");
+  }
+  function pop(el, t, d, from) {
+    A(el, [{ opacity: 0, transform: "scale(" + (from || 0.6) + ")" }, { opacity: 1, transform: "scale(1)" }], t, d || 0.28, SNAP);
+  }
+  function rise(el, t, d, dy) {
+    A(el, [{ opacity: 0, transform: "translateY(" + (dy || 24) + "px)" }, { opacity: 1, transform: "translateY(0)" }], t, d || 0.28, OUT);
+  }
+  function bump(el, t, s) {
+    A(el, [{ transform: "scale(1)" }, { transform: "scale(" + (s || 1.06) + ")", offset: 0.35 }, { transform: "scale(1)" }], t, 0.32, OUT);
+  }
+  function press(el, t, s) { // a dip that does not claim the transform for later moves
+    N(el, [{ transform: "scale(1)" }, { transform: "scale(" + (s || 0.88) + ")", offset: 0.4 }, { transform: "scale(1)" }], t, 0.28, OUT);
+  }
+  // P7: the press on the ask's send control, then a working pulse until the result lands
+  function sendPress(beat, btn, ring, t, until) {
+    press(btn, t);
+    var d = until - (t + 0.12);
+    N(ring, [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "scale(1)", offset: 0.2 }, { opacity: 0.25, transform: "scale(1.12)", offset: 0.55 },
+             { opacity: 1, transform: "scale(1)", offset: 0.75 }, { opacity: 0, transform: "scale(1.15)" }], t + 0.12, d, "ease-in-out");
+    cue(beat, t, "sfx", "key-press", "the press on the send control (P7); working pulse to " + until.toFixed(2) + " s");
+  }
+  // the punch-in: the scene layer only, 1.00 -> 1.06 over 6 frames on the key hit, released over the
+  // last 6 frames of the beat. Logo, header, line and captions sit outside it and never scale.
+  function key(beat, t, ox, oy, what, noPunch, still) {
+    var b = B[beat], end = b.end;
+    cue(beat, t, "key", "key hit", what);
+    if (still != null) CUES[CUES.length - 1].still = Math.round(still * 1000) / 1000; // the storyboard's still, when key + 0.25 s is mid-move
+    if (noPunch || VARIANT === "nopunch") return;
+    var d = end - t, r = 6 * F, o = "" + ox + "px " + oy + "px";
+    if (d < 2 * r + 0.05) return;
+    N("#scene", [{ transform: "scale(1)", transformOrigin: o, easing: CUBIC }, { transform: "scale(1.06)", transformOrigin: o, offset: r / d },
+                 { transform: "scale(1.06)", transformOrigin: o, offset: 1 - r / d, easing: IN }, { transform: "scale(1)", transformOrigin: o }], t, d);
+  }
+  // header: born at its final size when the item's first beat starts; the whoosh lands here
+  function header(id, a, until, born) {
+    var t = born == null ? a.start + 0.04 : born;
+    vis("#" + id, t, until, 0.18, 0.15);
+    A("#" + id + " .pill", [{ transform: "scale(1.18)" }, { transform: "scale(1)" }], t, 0.2, OUT);
+    cue(a.id, t, "sfx", "whoosh-short", "the header is born");
+  }
+
+  // odometer
+  function reel(parent, digits, size) {
+    var dg = document.createElement("span"); dg.className = "dg"; dg.style.height = size + "px";
+    var col = document.createElement("span"); col.className = "col";
+    digits.forEach(function (d) { var r = document.createElement("div"); r.textContent = d; r.style.height = size + "px"; r.style.lineHeight = size + "px"; col.appendChild(r); });
+    dg.appendChild(col); parent.appendChild(dg);
+    return col;
+  }
+  function staticChar(parent, ch, size) {
+    var s = document.createElement("span"); s.className = "dg"; s.style.height = size + "px"; s.style.lineHeight = size + "px";
+    s.textContent = ch; parent.appendChild(s); return s;
+  }
+  function steps(col, size, seq, start, end, roll) {
+    var total = end - start, kf = [{ offset: 0, transform: "translateY(" + (-seq[0][1] * size) + "px)", easing: "linear" }];
+    for (var i = 1; i < seq.length; i++) {
+      var t = seq[i][0], prev = seq[i - 1][1], idx = seq[i][1];
+      kf.push({ offset: (t - roll - start) / total, transform: "translateY(" + (-prev * size) + "px)", easing: OUT });
+      kf.push({ offset: Math.min(1, (t - start) / total), transform: "translateY(" + (-idx * size) + "px)", easing: "linear" });
+    }
+    if (kf[kf.length - 1].offset < 1) kf.push({ offset: 1, transform: kf[kf.length - 1].transform });
+    A(col, kf, start, total, "linear");
+  }
+  var TICK = '<svg aria-hidden="true" class="tk" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#7C3AED"/><path d="M11 20.5 L17.5 27 L29.5 14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var TICKW = '<svg aria-hidden="true" class="tk" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M11 20.5 L17.5 27 L29.5 14" fill="none" stroke="#2E1065" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var KIT = ["Commands", "Skills", "Subagents", "Hooks", "MCP servers"];
+
+  // ---- builders for the beats whose pieces are lists (coverage-v3.md): one helper, plain divs
+  function mk(parent, cls, css, html) {
+    var d = document.createElement("div");
+    if (cls) d.className = cls;
+    if (css) d.style.cssText = css;
+    if (html != null) d.innerHTML = html;
+    $(parent).appendChild(d);
+    return d;
+  }
+  // icons: 24-unit strokes, drawn in the colour given
+  var IC = {
+    clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5 V12 L15.5 14"/>',
+    api: '<path d="M8 4 C5 4 5 7 5 9 C5 11 3 12 3 12 C3 12 5 13 5 15 C5 17 5 20 8 20 M16 4 C19 4 19 7 19 9 C19 11 21 12 21 12 C21 12 19 13 19 15 C19 17 19 20 16 20"/>',
+    branch: '<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5 V16.5 M18 10.5 C18 15 9 13 6.5 16.8"/>',
+    issue: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.6"/>',
+    tag: '<path d="M3 12 V4 a1 1 0 0 1 1-1 H12 L21 12 L12 21 Z"/><circle cx="7.5" cy="7.5" r="1.6"/>',
+    term: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M6.5 9.5 L9.5 12.5 L6.5 15.5 M12 16 H17"/>',
+    read: '<path d="M2.5 12 C5 7 8.5 5 12 5 C15.5 5 19 7 21.5 12 C19 17 15.5 19 12 19 C8.5 19 5 17 2.5 12 Z"/><circle cx="12" cy="12" r="3"/>',
+    edit: '<path d="M4 20 L4.8 15.6 L15.8 4.6 a2 2 0 0 1 2.8 0 L19.4 5.4 a2 2 0 0 1 0 2.8 L8.4 19.2 Z M13.8 6.6 L17.4 10.2"/>',
+    run: '<path d="M7 4.5 V19.5 L19.5 12 Z"/>',
+    check: '<path d="M4.5 12.5 L10 18 L19.5 6.5"/>',
+    folder: '<path d="M3 6.5 a1.5 1.5 0 0 1 1.5-1.5 H9.5 L11.5 7.5 H19.5 a1.5 1.5 0 0 1 1.5 1.5 V18 a1.5 1.5 0 0 1 -1.5 1.5 H4.5 A1.5 1.5 0 0 1 3 18 Z"/>',
+    history: '<path d="M3.5 12 A8.5 8.5 0 1 0 6 6"/><path d="M3 3.5 V8 H7.5 M12 7.5 V12 L15 14"/>',
+    doc: '<path d="M6 2.5 H14.5 L19 7 V21.5 H6 Z M14 2.5 V7.5 H19 M9 12 H16 M9 16 H16"/>',
+    mail: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6 L12 13 L21 6"/>',
+    chat: '<path d="M4 5 H20 V16 H11 L6.5 20 V16 H4 Z"/>',
+    alert: '<path d="M12 3 L22 20 H2 Z M12 10 V14"/><circle cx="12" cy="17" r="0.6"/>',
+    video: '<rect x="2.5" y="5.5" width="13.5" height="13" rx="2"/><path d="M16 10 L21.5 7 V17 L16 14"/>',
+    slash: '<path d="M15 3.5 L9 20.5"/>',
+    book: '<path d="M4 4.5 H10 a2 2 0 0 1 2 2 V20 a1.5 1.5 0 0 0 -1.5-1.5 H4 Z M20 4.5 H14 a2 2 0 0 0 -2 2 V20 a1.5 1.5 0 0 1 1.5-1.5 H20 Z"/>',
+    agents: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 19 a5.5 5.5 0 0 1 11 0 M11 19 a5.5 5.5 0 0 1 11 0"/>',
+    repeat: '<path d="M4 11 V9 a4 4 0 0 1 4-4 H20 M16 1 L20 5 L16 9 M20 13 V15 a4 4 0 0 1 -4 4 H4 M8 23 L4 19 L8 15"/>',
+    plug: '<path d="M9 3 V8 M15 3 V8 M6 8 H18 V12 a6 6 0 0 1 -12 0 Z M12 18 V22"/>',
+    down: '<path d="M12 4 V19 M6 13 L12 19 L18 13"/>',
+    info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 11 V17"/><circle cx="12" cy="7.5" r="0.6"/>',
+    lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5 V7.5 a4 4 0 0 1 8 0 V10.5"/>',
+    spark: '<path d="M12 2.5 L14 10 L21.5 12 L14 14 L12 21.5 L10 14 L2.5 12 L10 10 Z"/>',
+    share: '<path d="M12 15 V3 M7 8 L12 3 L17 8 M5 13 V20 H19 V13"/>',
+    code: '<path d="M8 6.5 L2.5 12 L8 17.5 M16 6.5 L21.5 12 L16 17.5"/>',
+  };
+  function icon(name, size, color, sw, fill) {
+    return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + (fill || "none") + '" stroke="' + color +
+      '" stroke-width="' + (sw || 2.4) + '" stroke-linecap="round" stroke-linejoin="round">' + IC[name] + "</svg>";
+  }
+  // the slim before / after line (one card, the After lights when the payoff lands)
+  function slim(parent, top, before, after) {
+    var c = mk(parent, "slimc", "top:" + top + "px");
+    mk(c, "bf", "", "<b>Before:</b> " + before);
+    var a = mk(c, "af", "", "<b>After:</b> " + after);
+    return { card: c, after: a };
+  }
+  function foot(parent, top, text) {
+    return mk(parent, "foot", "top:" + top + "px", icon("info", 36, "#C4B5FD", 2.4) + text);
+  }
+  // a long ask set as explicit lines, typed line by line over [t0, t1]
+  function typeLines(spans, t0, t1) {
+    var n = spans.reduce(function (s, e) { return s + e.textContent.length; }, 0), t = t0;
+    spans.forEach(function (e) { var d = (t1 - t0) * e.textContent.length / n; type(e, t, d); t += d; });
+  }
+
+  // ============ hook: h1 "Claude is not a chat box." ============
+  var h1 = B.h1, h2 = B.h2;
+  hide("#hook", h2.end - 0.001, 0.001); // on screen from frame 0
+  A("#ht1", [{ transform: "scale(1.16)" }, { transform: "scale(1)" }], 0, 0.22, OUT);
+  A("#ht2", [{ opacity: 0, transform: "scale(1.3)" }, { opacity: 1, transform: "scale(1)" }], W("h1", "not") - 0.04, 0.22, OUT);
+  A("#ht3", [{ opacity: 0, transform: "scale(1.2)" }, { opacity: 1, transform: "scale(1)" }], W("h1", "chat") - 0.04, 0.24, SNAP);
+  key("h1", W("h1", "chat"), 540, 900, "the title slams in on \"chat box\"", true);
+  A("#h-bub", [{ transform: "translateY(70px) scale(.85)" }, { transform: "none" }], 0, 0.35, SNAP);
+  ["#hd1", "#hd2", "#hd3"].forEach(function (d, i) {
+    var a = $(d).animate([{ transform: "translateY(0)" }, { transform: "translateY(-14px)", offset: 0.5 }, { transform: "translateY(0)" }],
+      { duration: 320, delay: 320 + i * 90, easing: "ease-in-out", fill: "both", iterations: 5 });
+    a.pause();
+  });
+  var CRACK = h1.end - 0.1;
+  cue("h1", CRACK, "sfx", "pop", "the bubble cracks");
+  A("#h-crack-p", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], CRACK - 0.2, 0.2, IN);
+  hide("#h-dots", CRACK - 0.04, 0.04);
+  hide("#h-crack", CRACK + 0.02, 0.06);
+  hide("#h-whole", CRACK - 0.01);
+  A("#h-left", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(-160px,80px) rotate(-20deg)" }], CRACK, 0.45, IN);
+  A("#h-right", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(160px,80px) rotate(20deg)" }], CRACK, 0.45, IN);
+
+  // ============ h2 "Five features, plus one bonus, to learn before 2026 ends." ============
+  A("#h-title", [{ transform: "none" }, { transform: "translateX(26px) scale(.5)" }], h2.start, 0.45, MOVE);
+  var FIVE = W("h2", "five");
+  ["#hc1", "#hc2", "#hc3", "#hc4", "#hc5"].forEach(function (c, i) {
+    var top = 812 + i * 80, dy = 1140 - (top + 36);
+    A(c, [{ opacity: 0, transform: "translate(0," + dy + "px) scale(.3)" }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: "none" }],
+      FIVE - 0.2 + i * 0.1, 0.4, OUT);
+  });
+  rise("#h-slot6", W("h2", "plus"), 0.25, 12);
+  A("#hc6", [{ opacity: 0, transform: "scale(1.2) rotate(-2deg)" }, { opacity: 1, transform: "none" }], W("h2", "bonus"), 0.3, SNAP);
+  key("h3", W("h2", "bonus"), 506, 892, "the BONUS chip lands in the dashed slot", false, W("h2", "ends") + 0.3);
+  hide("#h-slot6", W("h2", "bonus") + 0.1, 0.05);
+  // the cover's details: the subline counts 5 + 1 on the voice, the 2026 EDITION kicker on "2026", the save cue last
+  rise("#h-s1", FIVE + 0.1, 0.28, 16);
+  rise("#h-s2", W("h2", "learn"), 0.28, 16);
+  rise("#h-s3", W("h2", "2026"), 0.28, 16);
+  A("#h-ed", [{ opacity: 0, transform: "scale(1.25)" }, { opacity: 1, transform: "none" }], W("h2", "2026"), 0.26, SNAP);
+  rise("#h-save", W("h2", "ends") - 0.3, 0.3, 12);
+  // P3: the previews light in one wave on "learn"; chip 1 lights on "ends." and rises into the 01 header
+  ["#hc1", "#hc2", "#hc3", "#hc4", "#hc5", "#hc6"].forEach(function (c, i) {
+    N($(".pv", $(c)), [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.4 }, { transform: "scale(1)" }], W("h2", "learn") + i * 0.08, 0.36, OUT);
+  });
+  var ENDS = W("h2", "ends");
+  A($(".lit", $("#hc1")), [{ opacity: 0 }, { opacity: 1 }], ENDS, 0.14, OUT);
+  A($(".t", $("#hc1")), [{ color: "#FFFFFF" }, { color: "#7C3AED" }], ENDS, 0.14, OUT);
+  A($(".n", $("#hc1")), [{ backgroundColor: "#FFFFFF", color: "#7C3AED" }, { backgroundColor: "#7C3AED", color: "#FFFFFF" }], ENDS, 0.14, OUT);
+  A("#h-out", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(40px)" }], h2.end - 0.5, 0.22, "linear");
+  A("#hc1", [{ transform: "none" }, { transform: "translateY(-432px)" }], h2.end - 0.4, 0.4, MOVE);
+
+  // ============ 1a "One: Claude Code. It replaced my editor, and I moved my day into it." ============
+  var a = B["1a"], b;
+  header("hx1", a, B["1s"].end);
+  vis("#v1a", a.start, a.end, 0.001);
+  // The four start steps light on "One: Claude Code." and stay up the whole beat; on "replaced" the Claude
+  // Code window replaces the editor; on "and I moved my day" the five past sessions move into its sidebar.
+  (function () {
+    mk("#v1a", "lbl", "left:98px;top:500px", "Start");
+    var ST = [["desktop app", "one", 0], ["Code tab", "code", -0.1], ["open your repo folder", "code", 0.3], ["type what you want", "it", -0.2]];
+    ST.forEach(function (s, i) {
+      var r = mk("#v1a", "stp", "left:98px;top:" + (552 + i * 56) + "px", '<div class="b">' + (i + 1) + '</div><div class="t">' + s[0] + '</div><div class="on">' + (i + 1) + "</div>");
+      var t = W("1a", s[1]) + s[2];
+      A(r, [{ opacity: 0.35 }, { opacity: 1 }], t, 0.12, OUT);
+      A($(".on", r), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT);
+    });
+    var ed = mk("#v1a", "win", "left:98px;top:800px;width:816px;height:556px;background:var(--raise)");
+    mk(ed, "bar", "", '<div class="nm">Editor</div>');
+    mk(ed, "abs", "left:32px;top:96px",
+      '<svg aria-hidden="true" width="700" height="420" viewBox="0 0 700 420"><g fill="#6527D6">' +
+      [[0, 300], [60, 420], [60, 360], [120, 380], [120, 460], [60, 260], [0, 120], [0, 340]].map(function (r, i) {
+        return '<rect x="' + r[0] + '" y="' + (i * 54) + '" width="' + r[1] + '" height="22" rx="11"/>'; }).join("") + "</g></svg>");
+    var cw = mk("#v1a", "win", "left:98px;top:800px;width:816px;height:556px;background:var(--term)");
+    mk(cw, "bar", "", '<div class="nm" style="color:#fff">Claude Code</div>');
+    mk(cw, "lbl", "left:32px;top:84px", "Past sessions, in the sidebar");
+    var REP = W("1a", "replaced"), MOVE_IN = W("1a", "and");
+    A(ed, [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], a.start + 0.15, 0.3, OUT);
+    A(cw, [{ opacity: 0, transform: "translateX(860px)" }, { opacity: 1, offset: 0.2 }, { opacity: 1, transform: "none" }], REP - 0.05, 0.5, FLY);
+    A(ed, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(60px)" }], REP + 0.1, 0.4, IN);
+    ["Fix signup test", "Add rate limiter", "Review open PRs", "Draft release notes", "Migrate config to YAML"].forEach(function (n, i) {
+      var r = mk(cw, "ses", "left:32px;top:" + (140 + i * 56) + "px", icon("history", 36, "#C4B5FD", 2.2) + "<span>" + n + "</span>");
+      A(r, [{ opacity: 0, transform: "translate(120px,-40px)" }, { opacity: 1, transform: "none" }], MOVE_IN - 0.05 + i * 0.09, 0.3, FLY);
+    });
+    var L = mk(cw, "lines abs", "left:0;top:0;width:816px;height:556px");
+    mk(L, "mono", "top:440px", '<i>&gt;</i> _');
+    key("1a", W("1a", "day") + 0.3, 506, 928, "the four start steps light, Claude Code replaces the editor, and the day's five past sessions move into its sidebar", false, W("1a", "it", 2) + 0.35);
+  })();
+
+  // ============ 1w "It's an agent in your repo: it reads, edits, runs and checks." ============
+  a = B["1w"];
+  vis("#v1w", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var repo = mk("#v1w", "abs", "left:98px;top:500px;width:816px;height:420px;border-radius:24px;background:var(--frame)");
+    mk(repo, "abs", "left:24px;top:18px;height:52px;display:flex;align-items:center;gap:14px;font-family:TAvB;font-size:36px;line-height:52px;white-space:nowrap", icon("folder", 40, "#C4B5FD", 2.4) + "your repo");
+    var FILES = ["src/cart.js", "test/cart.test.js", "package.json", "README.md"];
+    var rows = FILES.map(function (f, i) { return mk(repo, "file", "top:" + (90 + i * 80) + "px", '<div class="monob">' + f + "</div>"); });
+    var ag = mk(repo, "abs", "left:650px;top:90px;width:132px;height:64px;border-radius:32px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px;line-height:66px;text-align:center", "agent");
+    A(ag, [{ opacity: 0, transform: "scale(.5)" }, { opacity: 1, transform: "none" }], W("1w", "agent"), 0.3, SNAP);
+    var V = [["read", "reads", 0], ["edit", "edits", 0], ["run", "runs", 1], ["check", "checks", 1]];
+    V.forEach(function (v, i) {
+      var c = mk("#v1w", "verb", "left:" + (98 + (i % 2) * 416) + "px;top:" + (960 + Math.floor(i / 2) * 112) + "px",
+        icon(v[0], 48, "#C4B5FD", 2.6) + '<div class="t">' + v[1] + '</div><div class="on">' + icon(v[0], 48, "#7C3AED", 2.6) + '<div class="t">' + v[1] + "</div></div>");
+      var t = W("1w", v[1]);
+      A(c, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], a.start + 0.35 + i * 0.06, 0.25, OUT);
+      A($(".on", c), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT);
+      bump(c, t, 1.06);
+      if (i > 0) A(ag, [{ transform: "translateY(" + (V[i - 1][2] * 80) + "px)" }, { transform: "translateY(" + (v[2] * 80) + "px)" }], t - 0.1, 0.25, MOVE);
+      A(rows[v[2]], [{ backgroundColor: "#3D1A7A" }, { backgroundColor: "#6527D6" }], t, 0.15, OUT);
+    });
+    A(rows[0], [{ backgroundColor: "#6527D6" }, { backgroundColor: "#3D1A7A" }], W("1w", "runs"), 0.15, OUT);
+    key("1w", W("1w", "checks"), 506, 860, "the agent works the repo; reads, edits, runs and checks light on their words");
+  })();
+
+  // ============ 1u "Learn a new repo, plan first with Shift+Tab, then ship it as a PR." ============
+  a = B["1u"];
+  vis("#v1u", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var U = [["Learn a new repo.", "Ask how a request flows.", "learn"],
+             ["Plan first.", "Shift+Tab: a plan, no edits.", "plan"],
+             ["Ship it.", 'Ask it to commit, then <span class="mc">“create a pr”</span>.', "ship"]];
+    U.forEach(function (u, i) {
+      var c = mk("#v1u", "use", "top:" + (510 + i * 224) + "px;height:200px", '<div class="lb" style="font-size:48px;line-height:60px;top:30px">' + u[0] + '</div><div class="dt" style="font-size:40px;line-height:52px;top:110px">' + u[1] + "</div>");
+      A(c, [{ opacity: 0, transform: "translateX(-40px)" }, { opacity: 1, transform: "none" }], W("1u", u[2]) - 0.05, 0.28, OUT);
+      if (i === 1) {
+        var k1 = mk(c, "kc", "left:520px;top:32px", "Shift"), pl = mk(c, "kplus", "left:646px;top:32px", "+"), k2 = mk(c, "kc", "left:684px;top:32px", "Tab");
+        var SH = W("1u", "shifttab");
+        press(k1, SH + 0.05, 0.86); press(k2, SH + 0.2, 0.86);
+        A(k1, [{ opacity: 0 }, { opacity: 1 }], SH - 0.1, 0.15, OUT);
+        A(pl, [{ opacity: 0 }, { opacity: 1 }], SH - 0.1, 0.15, OUT);
+        A(k2, [{ opacity: 0 }, { opacity: 1 }], SH - 0.1, 0.15, OUT);
+      }
+      if (i === 2) A($(".mc", c), [{ opacity: 0.35 }, { opacity: 1 }], W("1u", "pr"), 0.15, OUT);
+    });
+    key("1u", W("1u", "pr"), 506, 840, "three uses land on their verbs; \"create a pr\" lights on \"PR\"");
+  })();
+
+  // ============ 1b "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again." ============
+  // The real screen: capture/claude-code-1b.ansi as Claude Code drew it. A camera frames the lines the
+  // verbs name; nothing in it is redrawn. Geometry is the capture's own monospace grid.
+  b = B["1b"];
+  vis("#v1b", b.start, b.end, 0.2, 0.15, 20);
+  (function () {
+    var pre = $("#cap-pre"); pre.innerHTML = window.CAPTURE_1B || "";
+    var LINES = pre.textContent.split("\n"), CW = 20 * 0.6021, LH = 29, PX = 32, PY = 28, VW = 816, VH = 768;
+    function line(s) { for (var i = 0; i < LINES.length; i++) if (LINES[i].indexOf(s) >= 0) return i; throw new Error("capture: no line with " + s); }
+    function col(l, s) { return LINES[l].indexOf(s); }
+    function frame(l0, l1, c0, c1, sMax, align) {
+      var x0 = PX + c0 * CW - 8, x1 = PX + c1 * CW + 8, y0 = PY + l0 * LH - 6, y1 = PY + (l1 + 1) * LH + 6;
+      var s = Math.min(sMax || 2.4, (VW - 72) / (x1 - x0), (VH - 72) / (y1 - y0));
+      var tx = align === "tl" ? 36 - s * x0 : VW / 2 - s * (x0 + x1) / 2, ty = align === "tl" ? 56 - s * y0 : VH / 2 - s * (y0 + y1) / 2;
+      return { s: s, tx: tx, ty: ty, css: "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(3) + ")" };
+    }
+    var LASK = line("Fix the failing test."), LRUN = line("npm test 2>&1 | tail"), LBUG = line("The bug is in the code"),
+        LDEL = line("acc + item.price, 0);"), LADD = line("item.price * item.qty"), LAG = line("grep -E"), LPASS = line("# pass"), LFAIL = line("# fail");
+    var cAdd = col(LADD, "acc + item.price * item.qty");
+    var S_ASK = frame(LASK, LASK, 0, 26, 2.3, "tl"),
+        S_RUN = frame(LRUN, LBUG, 0, 62, 1.6),
+        S_EDIT = frame(LDEL, LADD, cAdd - 4, cAdd + 33, 2.2),
+        S_AGAIN = frame(LAG, LFAIL, 0, 24, 2.3);
+    function reveal(l) { return "translateY(" + (PY + l * LH) + "px)"; }
+    // the ask types in on its own words; the rest of the session is not there yet
+    var askSpan = $$("span", pre).filter(function (s) { return s.textContent === "Fix the failing test."; })[0];
+    if (askSpan) { askSpan.style.display = "inline-block"; type(askSpan, W("1b", "ask"), W("1b", "test") + 0.2 - W("1b", "ask")); }
+    A("#cap-cam", [{ transform: S_ASK.css }, { transform: S_ASK.css }], b.start, 0.001, "linear");
+    A("#cap-mask", [{ transform: reveal(LASK + 1) }, { transform: reveal(LASK + 1) }], b.start, 0.001, "linear");
+    // the Enter key sits at the end of the ask line, in screen space
+    var kx = S_ASK.tx + S_ASK.s * (PX + LINES[LASK].length * CW) + 28, ky = S_ASK.ty + S_ASK.s * (PY + LASK * LH + LH / 2) - 30;
+    $("#cap-key").style.left = kx.toFixed(0) + "px"; $("#cap-key").style.top = ky.toFixed(0) + "px";
+    var RUNS = W("1b", "runs"), PRESS1 = Math.max(W("1b", "test") + 0.4, RUNS - 0.5);
+    A("#cap-key", [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], W("1b", "test") + 0.1, 0.22, SNAP);
+    sendPress("1b", "#cap-key", $(".ring", $("#cap-key")), PRESS1, RUNS);
+    A("#cap-key", [{ opacity: 1 }, { opacity: 0 }], RUNS, 0.15, IN);
+    // runs the test: the run and Claude's read of the failure
+    A("#cap-cam", [{ transform: S_ASK.css }, { transform: S_RUN.css }], RUNS, 0.45, MOVE);
+    A("#cap-mask", [{ transform: reveal(LASK + 1) }, { transform: reveal(LBUG) }], RUNS, 0.5, "linear");
+    A("#cap-mask", [{ transform: reveal(LBUG) }, { transform: reveal(LBUG + 1) }], W("1b", "test", 2), 0.12, "linear");
+    // edits the code: the one-line diff, framed on the change
+    var EDIT = W("1b", "edits");
+    A("#cap-mask", [{ transform: reveal(LBUG + 1) }, { transform: reveal(LADD + 3) }], EDIT - 0.1, 0.3, "linear");
+    A("#cap-cam", [{ transform: S_RUN.css }, { transform: S_EDIT.css }], EDIT - 0.05, 0.45, MOVE);
+    // runs it again: pass 2, fail 0
+    var RUNS2 = W("1b", "runs", 2), AGAIN = W("1b", "again");
+    A("#cap-mask", [{ transform: reveal(LADD + 3) }, { transform: reveal(LFAIL + 1) }], RUNS2 - 0.05, 0.35, "linear");
+    A("#cap-cam", [{ transform: S_EDIT.css }, { transform: S_AGAIN.css }], RUNS2 - 0.05, 0.45, MOVE);
+    var hl = $("#cap-hl"), c0 = col(LPASS, "# pass");
+    hl.style.cssText += ";left:" + (PX + c0 * CW - 12) + "px;top:" + (PY + LPASS * LH - 4) + "px;width:" + (9 * CW + 24) + "px;height:" + (2 * LH + 8) + "px";
+    A(hl, [{ opacity: 0 }, { opacity: 1 }], AGAIN, 0.15, OUT);
+    key("1b", AGAIN, 506, 926, "the rerun lands: # pass 2, # fail 0");
+  })();
+
+  // ============ 1s "The desktop app puts your terminal, browser and diffs in one window." ============
+  // One window, its eight panes side by side, then the close line (the start steps and the past sessions are
+  // in 1a). noPunch: the window uses the full safe width.
+  a = B["1s"];
+  vis("#v1s", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var hl = mk("#v1s", "hl", "left:72px;top:476px", '<span class="m">One window.</span> My whole dev day.');
+    var win = mk("#v1s", "abs", "left:72px;top:540px;width:868px;height:856px;border-radius:24px;background:var(--frame)");
+    mk(win, "abs", "left:24px;top:22px", '<svg aria-hidden="true" width="80" height="20" viewBox="0 0 80 20"><circle cx="10" cy="10" r="8" fill="#6527D6"/><circle cx="38" cy="10" r="8" fill="#6527D6"/><circle cx="66" cy="10" r="8" fill="#6527D6"/></svg>');
+    var tab = mk(win, "abs", "left:370px;top:8px;height:48px;line-height:50px;padding:0 24px;border-radius:24px;background:#fff;color:var(--bg);font-family:TAvB;font-size:36px", "Code");
+    A(tab, [{ transform: "none" }, { transform: "scale(1.12)", offset: 0.4 }, { transform: "none" }], W("1s", "app"), 0.3, OUT);
+    // the eight panes open with the window, so every payoff is up for the whole beat; the three the voice
+    // names light on their words
+    var P = [["Terminal", "run a command without leaving the session", 100, "terminal"],
+             ["Browser", "your dev server loads in the pane", 100, "browser"],
+             ["Diff", "review every change file by file", 100, "diffs"],
+             ["Context", "how full the session is", 56], ["Model", "switch mid-session", 56],
+             ["Background tasks", "subagents and long commands keep running", 100],
+             ["Connectors", "managed from Customize", 56], ["Past sessions", "in the sidebar", 56]];
+    var y = 610;
+    P.forEach(function (p, i) {
+      var r = mk("#v1s", "pr", "top:" + y + "px;height:" + p[2] + "px", '<div class="n">' + p[0] + '</div><div class="p">' + p[1] + '</div><i class="lit"></i>');
+      y += p[2] + 8;
+      A(r, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], a.start + 0.25 + i * 0.08, 0.22, OUT);
+      if (p[3]) { var t = W("1s", p[3]); A($(".lit", r), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT); }
+    });
+    var cl = mk("#v1s", "wt", "left:72px;top:1302px;width:868px;text-align:center;color:var(--mute)", "Arrange the panes side by side.<br><b>One window gives you all of it.</b>");
+    rise(cl, W("1s", "window") + 0.05, 0.28, 12);
+    key("1s", W("1s", "window"), 506, 930, "the eight panes sit side by side in one window; the close line lands on \"window\"", true, a.end - 0.3);
+  })();
+
+  // ============ 2a "Two: Artifacts. Ask for a thing, not an answer." ============
+  a = B["2a"];
+  header("hx2", a, B["2g"].end);
+  vis("#v2a", a.start, a.end, 0.001);
+  A("#mk1", [{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px 0% -10px 0)" }], W("2a", "ask"), 0.3, OUT);
+  A("#mk2", [{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px 0% -10px 0)" }], W("2a", "not"), 0.3, OUT);
+  A("#thing", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.28, transform: "none" }], a.start + 0.3, 0.3, OUT);
+  A("#answer", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.28, transform: "none" }], a.start + 0.38, 0.3, OUT);
+  A("#thing", [{ opacity: 0.28 }, { opacity: 1 }], W("2a", "thing"), 0.15, OUT);
+  bump("#thing", W("2a", "thing"), 1.06);
+  A("#answer", [{ opacity: 0.28 }, { opacity: 1 }], W("2a", "answer") - 0.08, 0.15, OUT);
+  A("#strike", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("2a", "answer") + 0.1, 0.45, "linear"); // each line of the wall of text is crossed out
+  A("#answer", [{ filter: "none" }, { filter: "opacity(.5)" }], W("2a", "answer") + 0.3, 0.3, OUT);
+  key("2a", W("2a", "answer") + 0.2, 506, 835, "the answer is struck through");
+
+  // ============ 2w "Claude builds it beside the chat: a diagram, a dashboard, a regex tester, even an app that calls Claude." ============
+  a = B["2w"];
+  vis("#v2w", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var chat = mk("#v2w", "abs", "left:98px;top:500px;width:250px;height:220px;border-radius:20px;background:var(--frame)");
+    mk(chat, "lbl", "left:20px;top:14px", "chat");
+    [[20, 74, 180, "#6527D6"], [50, 120, 180, "#C4B5FD"], [20, 166, 140, "#6527D6"]].forEach(function (r) {
+      mk(chat, "abs", "left:" + r[0] + "px;top:" + r[1] + "px;width:" + r[2] + "px;height:30px;border-radius:15px;background:" + r[3]);
+    });
+    var wnd = mk("#v2w", "abs", "left:368px;top:500px;width:546px;height:220px;border-radius:20px;background:#fff;transform-origin:0 50%");
+    mk(wnd, "abs", "left:0;top:0;width:546px;height:44px;border-radius:20px 20px 0 0;background:var(--soft)");
+    mk(wnd, "abs", "left:24px;top:64px",
+      '<svg aria-hidden="true" width="500" height="140" viewBox="0 0 500 140"><g fill="#7C3AED"><rect x="0" y="10" width="120" height="56" rx="10"/><rect x="190" y="10" width="120" height="56" rx="10"/><rect x="380" y="10" width="120" height="56" rx="10"/></g>' +
+      '<path d="M120 38 H190 M310 38 H380 M250 66 V110 H60 V66" fill="none" stroke="#C4B5FD" stroke-width="6" stroke-linecap="round"/></svg>');
+    A(wnd, [{ opacity: 0, transform: "scaleX(.3)" }, { opacity: 1, transform: "none" }], W("2w", "builds"), 0.4, OUT);
+    A(chat, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], a.start + 0.1, 0.28, OUT);
+    var why = mk("#v2w", "abs", "left:98px;top:744px;font-family:TAvB;font-size:38px;line-height:52px;white-space:nowrap", "Something you can use, keep and share.");
+    rise(why, W("2w", "chat") - 0.25, 0.28, 12);
+    var TI = {
+      diagram: '<rect x="2" y="3" width="8" height="6" rx="1.5"/><rect x="14" y="3" width="8" height="6" rx="1.5"/><rect x="8" y="15" width="8" height="6" rx="1.5"/><path d="M6 9 V12 H18 V9 M12 12 V15"/>',
+      dash: '<path d="M4 20 V13 M9.5 20 V7 M15 20 V11 M20.5 20 V4"/>',
+      regex: '<path d="M4 18.5 h0.1" stroke-width="4"/><path d="M15 4 V14 M10.7 6.5 L19.3 11.5 M19.3 6.5 L10.7 11.5"/>',
+      json: '<path d="M7 3.5 C4.5 3.5 5 6.5 5 8.5 C5 10.5 3 12 3 12 C3 12 5 13.5 5 15.5 C5 17.5 4.5 20.5 7 20.5 M17 3.5 C19.5 3.5 19 6.5 19 8.5 C19 10.5 21 12 21 12 C21 12 19 13.5 19 15.5 C19 17.5 19.5 20.5 17 20.5 M10 9 H14 M12 7 V11 M10 15.5 H14"/>',
+      cron: IC.clock, page: '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M2.5 8 H21.5 M6 12 H14 M6 15.5 H11"/>',
+      app: '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M12 7.5 L13.2 11 L16.5 12.2 L13.2 13.4 L12 17 L10.8 13.4 L7.5 12.2 L10.8 11 Z" fill="#7C3AED"/>' };
+    var T = [["diagram", "Diagram", "diagram"], ["dash", "Dashboard", "dashboard"], ["regex", "Regex tester", "regex"],
+             ["json", "JSON diff"], ["cron", "Cron previewer"], ["page", "Page mock"], ["app", "App that calls Claude", "app"]];
+    var j = 0, EVEN = W("2w", "even");
+    T.forEach(function (t, i) {
+      var wide = i === 6, x = wide ? 98 : 98 + (i % 3) * 276, yy = 820 + Math.floor(i / 3) * 176;
+      var c = mk("#v2w", "tile" + (wide ? " wide" : ""), "left:" + x + "px;top:" + yy + "px",
+        '<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"' + (wide ? ' style="top:22px"' : "") + ">" + TI[t[0]] + '</svg><div class="t">' + t[1] + "</div>");
+      var at = t[2] ? W("2w", t[2]) : EVEN - 0.55 + (j++) * 0.16;
+      A(c, [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], at - 0.04, 0.28, SNAP);
+    });
+    key("2w", W("2w", "app"), 506, 930, "seven tiles: the voiced four land on their words, the other three between", true, a.end - 0.3);
+  })();
+
+  // ============ 2b "Paste a CSV of your CI builds, and get a dashboard you can filter and share." ============
+  b = B["2b"];
+  vis("#v2b", b.start, b.end, 0.2, 0.15, 20);
+  (function () {
+    var box = mk("#v2b", "abs", "left:0;top:0;width:1080px;height:1920px");
+    var ask = mk(box, "ask", "top:500px;height:228px");
+    var at = mk(ask, "askt", "", "");
+    ["Here's a CSV of 90 days of CI builds:", "date, branch, minutes, status. Make it a", "dashboard: build time trend, pass rate,", "slowest branches, filter by branch."].forEach(function (l) {
+      mk(at, "ln", "", l);
+    });
+    var send = mk(ask, "send", "top:auto;bottom:22px", '<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ring"></div>');
+    var csv = mk(box, "abs", "left:98px;top:752px;width:816px;height:306px;border-radius:20px;background:var(--term);transform-origin:50% 0");
+    [["date, branch, minutes, status", "var(--mute)"], ["11-24, main, 6.9, pass"], ["11-24, feature/search, 9.1, fail"], ["11-25, release/2.4, 8.2, pass"], ["11-25, fix/cache, 7.0, pass"]].forEach(function (r, i) {
+      var l = mk(csv, "mono abs", "left:32px;top:" + (28 + i * 50) + "px" + (r[1] ? ";color:" + r[1] : ""), '<span class="type">' + r[0] + "</span>");
+      type($(".type", l), W("2b", "csv") + i * 0.14, 0.3);
+    });
+    var tg = mk(box, "tag", "right:166px;top:1080px", "sample data");
+    // the paste lands whole; the ask is sent (P7)
+    A(ask, [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], W("2b", "paste") - 0.04, 0.24, OUT);
+    rise(csv, W("2b", "csv") - 0.05, 0.22, 12);
+    pop(tg, W("2b", "csv") + 0.2, 0.22, 0.7);
+    var GET = W("2b", "get"), PRESS2 = GET - 0.5;
+    sendPress("2b", send, $(".ring", send), PRESS2, GET);
+    A(box, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-30px)" }], GET - 0.12, 0.2, IN);
+    cue("2b", PRESS2 - 0.2, "still", "the ask", "the full ask and the CSV, before the send");
+    // the dashboard: the carousel's window, every part named
+    var d = mk("#v2b", "abs", "left:98px;top:496px;width:816px;height:880px;border-radius:24px;background:#fff;color:var(--ink);transform-origin:50% 0");
+    mk(d, "abs", "left:24px;top:20px;height:50px;line-height:52px;padding:0 18px;border-radius:25px;background:var(--soft);color:var(--cmute);font-family:TAvB;font-size:36px", "Artifact");
+    var share = mk(d, "abs", "right:20px;top:16px;height:60px;width:176px;border-radius:30px;box-sizing:border-box;border:4px solid var(--mute);transform-origin:50% 50%",
+      '<svg aria-hidden="true" class="abs" style="left:18px;top:12px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6D5BA8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + "M12 15 V3 M7 8 L12 3 L17 8 M5 13 V20 H19 V13" + '"/></svg><div class="abs" style="left:56px;top:0;font-family:TAvB;font-size:36px;line-height:52px;color:var(--cmute)">Share</div>');
+    var son = mk(share, "abs", "inset:-4px;border-radius:30px;background:var(--bg);opacity:0",
+      '<svg aria-hidden="true" class="abs" style="left:22px;top:16px" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15 V3 M7 8 L12 3 L17 8 M5 13 V20 H19 V13"/></svg><div class="abs" style="left:60px;top:4px;font-family:TAvB;font-size:36px;line-height:52px;color:#fff">Share</div>');
+    mk(d, "abs", "left:24px;top:88px;font-family:TAvB;font-size:40px;line-height:52px;white-space:nowrap", "CI builds, last 90 days");
+    var flt = mk(d, "abs", "left:24px;top:156px;height:56px;padding:0 56px 0 18px;border-radius:14px;box-sizing:border-box;border:3px solid var(--mute);font-family:TAvD;font-size:36px;line-height:50px;white-space:nowrap;transform-origin:0 50%",
+      'Branch: all<svg aria-hidden="true" class="abs" style="right:14px;top:14px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D5BA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"/></svg>');
+    mk(d, "abs", "left:300px;top:156px;height:56px;padding:0 18px;border-radius:28px;background:var(--soft);font-family:TAvD;font-size:36px;line-height:56px;white-space:nowrap", "Last 90 days");
+    [["Builds", "1,284"], ["Pass rate", "92%"], ["Median", "7.4", " min"]].forEach(function (k, i) {
+      mk(d, "kpi", "left:" + (24 + i * 256) + "px;top:232px", '<div class="lab">' + k[0] + '</div><div class="val" data-odo="' + k[1] + '"' + (k[2] ? ' data-unit="' + k[2] + '"' : "") + "></div>");
+    });
+    mk(d, "lbl", "left:24px;top:384px;color:var(--cmute)", "Build minutes by week");
+    mk(d, "abs", "left:24px;top:432px",
+      '<svg aria-hidden="true" width="768" height="110" viewBox="0 0 820 120" preserveAspectRatio="none"><line x1="8" y1="114" x2="812" y2="114" stroke="#EDE7FF" stroke-width="4"/>' +
+      '<polyline id="trend" pathLength="1" stroke-dasharray="1" points="8,93.7 75,87.5 142,81.4 209,72.3 276,66.1 343,53.9 410,44.7 477,32.4 544,23.3 611,17.2 678,41.7 745,66.1 812,78.3" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    mk(d, "lbl", "left:24px;top:562px;color:var(--cmute)", "Slowest branches");
+    var BR = [["feature/search", 420, "var(--bg)"], ["release/2.4", 344], ["main", 277], ["fix/cache", 218]];
+    BR.forEach(function (r, i) {
+      var row = mk(d, "brow", "top:" + (612 + i * 52) + "px", '<div class="bl">' + r[0] + '</div><div class="bar" style="width:' + r[1] + "px" + (r[2] ? ";background:" + r[2] : "") + '"></div>');
+      A($(".bar", row), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], W("2b", "you") + i * 0.08, 0.4, OUT);
+    });
+    mk(d, "tag", "right:20px;top:812px;background:var(--soft);color:var(--cmute)", "sample data");
+    A(d, [{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], GET - 0.06, 0.22, OUT);
+    $$(".val", d).forEach(function (v, i) {
+      var chars = v.getAttribute("data-odo").split(""), size = 64, jj = 0;
+      chars.forEach(function (ch) {
+        if (/[0-9]/.test(ch)) {
+          var col = reel(v, "0123456789".split(""), size);
+          A(col, [{ transform: "translateY(0)" }, { transform: "translateY(" + (-parseInt(ch, 10) * size) + "px)" }], GET + i * 0.1 + jj * 0.05, 0.75, OUT);
+          jj++;
+        } else staticChar(v, ch, size);
+      });
+      if (v.getAttribute("data-unit")) { var u = document.createElement("span"); u.className = "unit"; u.textContent = v.getAttribute("data-unit"); v.appendChild(u); }
+    });
+    $$(".kpi", d).forEach(function (k, i) { pop(k, GET + i * 0.1, 0.3, 0.6); });
+    A($("#trend"), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("2b", "dashboard"), 0.6, "cubic-bezier(.4,0,.2,1)");
+    A(flt, [{ backgroundColor: "rgba(237,231,255,0)" }, { backgroundColor: "#EDE7FF" }], W("2b", "filter"), 0.15, OUT);
+    bump(flt, W("2b", "filter"), 1.06);
+    A(son, [{ opacity: 0 }, { opacity: 1 }], W("2b", "share"), 0.1, OUT);
+    bump(share, W("2b", "share"), 1.14);
+    key("2b", W("2b", "share"), 506, 900, "the dashboard is built; the filter lights on \"filter\", Share on \"share\"", true);
+  })();
+
+  // ============ 2g "Artifacts start private. Share one that calls Claude, and it runs on each viewer's own plan." ============
+  a = B["2g"];
+  vis("#v2g", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var c = mk("#v2g", "abs", "left:98px;top:500px;width:816px;height:260px;border-radius:24px;background:#fff;color:var(--ink)");
+    mk(c, "abs", "left:24px;top:24px;width:230px;height:212px;border-radius:16px;background:var(--soft)",
+      '<svg aria-hidden="true" class="abs" style="left:20px;top:24px" width="190" height="164" viewBox="0 0 190 164"><g fill="#C4B5FD"><rect x="0" y="0" width="52" height="40" rx="8"/><rect x="68" y="0" width="52" height="40" rx="8"/><rect x="136" y="0" width="52" height="40" rx="8"/></g><polyline points="4,140 40,124 76,116 112,94 148,72 186,60" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    mk(c, "abs", "left:280px;top:24px;font-family:TAvB;font-size:36px;line-height:48px;white-space:nowrap", "CI builds, last 90 days");
+    var pv = mk(c, "abs", "left:280px;top:96px;height:56px;padding:0 18px 0 14px;border-radius:14px;background:var(--frame);color:#fff;display:flex;align-items:center;gap:10px;font-family:TAvB;font-size:36px;white-space:nowrap;transform-origin:0 50%", icon("lock", 32, "#fff", 2.4) + "Private");
+    var sh = mk(c, "abs", "left:520px;top:96px;height:56px;padding:0 18px 0 14px;border-radius:28px;box-sizing:border-box;border:4px solid var(--mute);color:var(--cmute);display:flex;align-items:center;gap:10px;font-family:TAvB;font-size:36px;white-space:nowrap;transform-origin:50% 50%", icon("share", 28, "#6D5BA8", 2.6) + "Share");
+    var shon = mk(sh, "abs", "inset:-4px;border-radius:28px;background:var(--bg);color:#fff;display:flex;align-items:center;gap:10px;padding:0 18px 0 18px;opacity:0", icon("share", 28, "#fff", 2.6) + "Share");
+    var cc = mk(c, "abs", "left:280px;top:176px;height:56px;padding:0 18px 0 14px;border-radius:14px;background:var(--soft);display:flex;align-items:center;gap:10px;font-family:TAvB;font-size:36px;white-space:nowrap;transform-origin:0 50%", icon("spark", 32, "#7C3AED", 2, "#7C3AED") + "calls Claude");
+    A(c, [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], a.start + 0.1, 0.28, OUT);
+    A(pv, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], W("2g", "private") - 0.05, 0.28, SNAP);
+    A(sh, [{ opacity: 0 }, { opacity: 1 }], W("2g", "private") + 0.3, 0.2, OUT);
+    A(shon, [{ opacity: 0 }, { opacity: 1 }], W("2g", "share"), 0.12, OUT);
+    bump(sh, W("2g", "share"), 1.12);
+    A(pv, [{ opacity: 1 }, { opacity: 0.35 }], W("2g", "share") + 0.1, 0.2, OUT);
+    A(cc, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], W("2g", "calls"), 0.28, SNAP);
+    // each viewer, each on their own plan
+    var EACH = W("2g", "each");
+    [216, 506, 796].forEach(function (cx, k) {
+      var s = mk("#v2g", "seat", "left:" + (cx - 75) + "px;top:800px",
+        '<svg aria-hidden="true" class="p" width="72" height="86" viewBox="0 0 48 56"><circle cx="24" cy="16" r="13" fill="#C4B5FD"/><path d="M2 56 a22 22 0 0 1 44 0 Z" fill="#C4B5FD"/></svg>');
+      rise(s, W("2g", "share") + 0.3 + k * 0.12, 0.28, 20);
+      var m = mk("#v2g", "abs", "left:" + (cx - 100) + "px;top:972px;width:200px;height:22px;border-radius:11px;background:var(--frame)");
+      var f = mk(m, "abs", "left:0;top:0;width:200px;height:22px;border-radius:11px;background:#fff;transform-origin:0 50%");
+      A(m, [{ opacity: 0 }, { opacity: 1 }], EACH - 0.1, 0.15, OUT);
+      A(f, [{ transform: "scaleX(0)" }, { transform: "scaleX(" + [0.55, 0.3, 0.75][k] + ")" }], EACH + k * 0.15, 0.5, OUT);
+    });
+    var own = mk("#v2g", "wt", "left:98px;top:1016px;width:816px;text-align:center;white-space:nowrap", "each viewer's own plan");
+    rise(own, W("2g", "own") - 0.1, 0.26, 12);
+    var g = mk("#v2g", "slimc", "top:1100px", "<b>Gotcha:</b> Artifacts start private. Share one that calls Claude and the usage counts against each viewer's own plan, not yours.");
+    rise(g, W("2g", "viewer's") - 0.2, 0.3, 14);
+    key("2g", W("2g", "own"), 506, 900, "private, then shared; each viewer's own plan fills; the gotcha line lands", false, a.end - 0.3);
+  })();
+
+  // ============ 3a "Three: Scheduled tasks. A prompt plus a trigger, running in the cloud." ============
+  a = B["3a"];
+  header("hx3", a, B["3b"].end);
+  vis("#v3a", a.start, a.end, 0.001);
+  A("#cloud", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.3, transform: "none" }], a.start + 0.3, 0.3, OUT);
+  rise("#pc", W("3a", "prompt") - 0.06, 0.3, 30);
+  pop("#trig", W("3a", "trigger"), 0.3, 0.3);
+  A("#cloud", [{ opacity: 0.3 }, { opacity: 1 }], W("3a", "running"), 0.3, OUT);
+  A("#pc", [{ transform: "none" }, { transform: "translateY(-250px)" }], W("3a", "cloud") - 0.1, 0.5, MOVE);
+  key("3a", W("3a", "running"), 506, 860, "the cloud lights; the prompt card lifts into it on \"cloud\"");
+
+  // ============ 3w "It fires on a schedule, an API call or a GitHub event, even with the laptop closed." ============
+  a = B["3w"];
+  vis("#v3w", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    mk("#v3w", "lbl", "left:98px;top:500px", "Three triggers");
+    var TR = [["clock", "Schedule", "schedule"], ["api", "API", "api"], ["branch", "GitHub", "github"]];
+    var pc = mk("#v3w", "abs", "left:213px;top:730px;width:586px;height:150px;border-radius:24px;background:#fff;color:var(--ink);transform-origin:50% 50%");
+    mk(pc, "abs", "left:28px;top:18px;font-family:TAvD;font-size:36px;line-height:44px;color:var(--cmute)", "Prompt");
+    mk(pc, "mono abs", "left:28px;top:76px;color:var(--ink)", "Review the open PRs");
+    A(pc, [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], a.start + 0.1, 0.28, OUT);
+    TR.forEach(function (t, i) {
+      var x = 98 + i * 276, c = mk("#v3w", "trg", "top:552px;left:" + x + "px", icon(t[0], 44, "#C4B5FD", 2.4) + '<div class="t">' + t[1] + '</div><i class="on"></i>');
+      var at = W("3w", t[2]);
+      A(c, [{ opacity: 0, transform: "translateY(-20px) scale(.9)" }, { opacity: 1, transform: "none" }], at - 0.06, 0.26, SNAP);
+      A($(".on", c), [{ opacity: 0 }, { opacity: 1 }, { opacity: 0.0 }], at + 0.1, 0.5, OUT);
+      // the wire from the trigger to the prompt fires
+      var wire = mk("#v3w", "abs", "left:" + (x + 128) + "px;top:652px;width:8px;height:74px;border-radius:4px;background:#fff;transform-origin:50% 0");
+      A(wire, [{ transform: "scaleY(0)", opacity: 1 }, { transform: "scaleY(1)", opacity: 1, offset: 0.5 }, { transform: "scaleY(1)", opacity: 0.25 }], at + 0.12, 0.6, OUT);
+      bump(pc, at + 0.4, 1.03);
+    });
+    var lap = mk("#v3w", "abs", "left:98px;top:916px;width:816px;height:240px;border-radius:24px;background:var(--frame)");
+    mk(lap, "abs", "left:48px;top:40px",
+      '<svg aria-hidden="true" width="240" height="160" viewBox="0 0 150 100"><g id="lid3" style="transform-origin:75px 88px"><rect x="15" y="6" width="120" height="82" rx="8" fill="#C4B5FD"/><rect x="23" y="14" width="104" height="66" rx="4" fill="#7C3AED"/></g><rect x="0" y="88" width="150" height="12" rx="6" fill="#C4B5FD"/></svg>');
+    var cl = mk(lap, "abs", "left:340px;top:50px;height:60px;padding:0 18px;border-radius:12px;background:#fff;color:var(--bg);font-family:TAvB;font-size:40px;line-height:62px;transform-origin:0 50%", "closed");
+    mk(lap, "abs", "left:340px;top:130px;height:60px;display:flex;align-items:center;gap:14px;font-family:TAvD;font-size:36px;line-height:60px;white-space:nowrap",
+      '<svg aria-hidden="true" width="66" height="44" viewBox="0 0 110 72"><path d="M28 70 H86 a22 22 0 0 0 2-44 a30 30 0 0 0 -57-6 a24 24 0 0 0 -3 50 Z" fill="#fff"/></svg>runs in the cloud');
+    var LAP = W("3w", "laptop");
+    A(lap, [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], W("3w", "even") - 0.1, 0.28, OUT);
+    A($("#lid3"), [{ transform: "scaleY(1)" }, { transform: "scaleY(.15)" }], LAP, 0.35, IN);
+    A(cl, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], W("3w", "closed"), 0.26, SNAP);
+    var why = mk("#v3w", "wt", "left:98px;top:1186px;width:816px;text-align:center;white-space:nowrap", "Recurring work runs with the laptop closed.");
+    rise(why, W("3w", "closed") + 0.1, 0.28, 12);
+    key("3w", W("3w", "closed"), 506, 880, "three triggers fire the prompt; the laptop closes and it still runs");
+  })();
+
+  // ============ 3u "Review PRs, triage new issues, draft release notes, or trigger it from your pipeline." ============
+  a = B["3u"];
+  vis("#v3u", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var U = [["clock", "Review PRs on a clock.", "Every day at 9.", "review"], ["issue", "Triage new issues.", "On each new issue.", "triage"],
+             ["tag", "Draft release notes.", "On each release.", "draft"], ["term", "Run it from your pipeline.", '<span class="mc">One HTTP POST.</span>', "trigger"]];
+    U.forEach(function (u, i) {
+      var c = mk("#v3u", "use i", "top:" + (500 + i * 176) + "px;height:160px",
+        '<div class="ib">' + icon(u[0], 48, "#7C3AED", 2.4) + '</div><div class="lb">' + u[1] + '</div><div class="dt">' + u[2] + "</div>");
+      A(c, [{ opacity: 0, transform: "translateX(-40px)" }, { opacity: 1, transform: "none" }], W("3u", u[3]) - 0.05, 0.28, OUT);
+    });
+    key("3u", W("3u", "pipeline"), 506, 840, "four uses land on their verbs, each with its trigger; One HTTP POST last");
+  })();
+
+  // ============ 3b "Type /schedule, daily PR review at 9, and it's waiting at standup." ============
+  b = B["3b"];
+  vis("#v3b", b.start, b.end, 0.2, 0.15, 20);
+  type("#a3-t", W("3b", "schedule"), W("3b", "review") + 0.2 - W("3b", "schedule"));
+  var NINE = W("3b", "9"), STAND = W("3b", "standup"), PRESS3 = NINE - 0.5;
+  sendPress("3b", "#a3-send", $(".ring", $("#a3-send")), PRESS3, NINE);
+  rise("#orclick", W("3b", "daily") - 0.3, 0.28, 10);
+  A("#mc", [{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "none" }], W("3b", "daily"), 0.32, OUT);
+  (function () {
+    var c = $("#clock"), size = 170, m0 = NINE - 0.9, d = 0.7 / 5;
+    staticChar(c, "0", size);
+    var hh = reel(c, ["8", "9"], size);
+    staticChar(c, ":", size);
+    var m1 = reel(c, "0123450123".split(""), size);
+    staticChar(c, "0", size);
+    steps(hh, size, [[b.start, 0], [NINE, 1]], b.start, b.end, 0.12);
+    steps(m1, size, [[b.start, 0], [m0 + d, 1], [m0 + 2 * d, 2], [m0 + 3 * d, 3], [m0 + 4 * d, 4], [m0 + 5 * d, 5], [NINE, 6], [STAND, 9]], b.start, b.end, 0.12);
+  })();
+  A("#cbox", [{ opacity: 0.35 }, { opacity: 1 }], NINE, 0.12, OUT);
+  pop("#ready", STAND, 0.3, 0.5);
+  // 09:30: the laptop opens for standup
+  A("#closed", [{ opacity: 1 }, { opacity: 0 }], STAND, 0.15, OUT);
+  A("#opened", [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], STAND, 0.26, SNAP);
+  A("#lid", [{ transform: "scaleY(.2)" }, { transform: "scaleY(1)" }], STAND, 0.35, OUT);
+  key("3b", NINE, 506, 900, "the clock reaches 09:00 on \"9\"; the cloud card runs; 09:30 the review is waiting", false, STAND + 0.45);
+
+  // ---- P1: one running day. The clock lands in the header at 09:00 and moves on with each payoff.
+  var DAY = [["3b", NINE, "09:00"], ["4b", B["4b"].start + 0.3, "11:30"], ["5t", B["5t"].start + 0.3, "14:00"], ["6b", B["6b"].start + 0.3, "16:30"]];
+  (function () {
+    var t = $("#clk-t"), size = 52;
+    var hA = reel(t, ["0", "1"], size), hB = reel(t, ["9", "1", "4", "6"], size); staticChar(t, ":", size);
+    var mA = reel(t, "0303".split(""), size); staticChar(t, "0", size);
+    var end = B.o2.end, s0 = DAY[0][1];
+    function seq(ix) { return DAY.map(function (d, i) { return [d[1], ix[i]]; }); }
+    steps(hA, size, seq([0, 1, 1, 1]), s0, end, 0.3);
+    steps(hB, size, seq([0, 1, 2, 3]), s0, end, 0.3);
+    steps(mA, size, seq([0, 1, 2, 3]), s0, end, 0.3);
+    // the clock belongs to the worked examples: 3b, 4b, 5t and 6b-o2, never on a label beat
+    vis("#clk", NINE, B["3b"].end, 0.2, 0.15); vis("#clk", B["4b"].start, B["4b"].end, 0.2, 0.15);
+    vis("#clk", B["5t"].start, B["5t"].end, 0.2, 0.15); vis("#clk", B["6b"].start, end, 0.2, 0.15);
+    A("#clk", [{ transform: "translate(-300px,420px) scale(1.6)" }, { transform: "none" }], NINE, 0.45, MOVE);
+  })();
+
+  // ============ 4a "Four: Connectors. Each one is another Infinity Stone: Claude knows your whole stack." ============
+  // Original art only (copy r6): sockets around Claude light one by one; no gauntlet, no stones.
+  a = B["4a"];
+  header("hx4", a, B["4b"].end);
+  vis("#v4a", a.start, a.end, 0.001);
+  (function () {
+    var cx = 506, cy = 860, R = 300;
+    var core = mk("#v4a", "abs", "left:" + (cx - 140) + "px;top:" + (cy - 140) + "px;width:280px;height:280px;border-radius:56px;background:var(--frame);transform-origin:50% 50%");
+    mk(core, "abs", "left:0;top:0;width:280px;text-align:center;font-family:TAvB;font-size:56px;line-height:280px;color:#fff", "Claude");
+    var lit = mk(core, "abs", "inset:0;border-radius:56px;background:#fff;opacity:0");
+    mk(lit, "abs", "left:0;top:0;width:280px;text-align:center;font-family:TAvB;font-size:56px;line-height:280px;color:var(--bg)", "Claude");
+    A(core, [{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "none" }], a.start + 0.2, 0.3, OUT);
+    var WD = ["each", "another", "infinity", "stone", "claude", "knows", "whole"], svgL = [];
+    for (var i = 0; i < 7; i++) {
+      var th = (-90 + i * 360 / 7) * Math.PI / 180, x = cx + R * Math.cos(th), y = cy + R * Math.sin(th);
+      svgL.push('<path class="w4" d="M' + (cx + 150 * Math.cos(th)).toFixed(0) + " " + (cy + 150 * Math.sin(th)).toFixed(0) + " L" + (cx + (R - 52) * Math.cos(th)).toFixed(0) + " " + (cy + (R - 52) * Math.sin(th)).toFixed(0) + '" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>');
+      var s = mk("#v4a", "sock", "left:" + (x - 48).toFixed(0) + "px;top:" + (y - 48).toFixed(0) + "px", "<i>" + icon("plug", 44, "#7C3AED", 2.4) + "</i>");
+      var t = W("4a", WD[i], WD[i] === "claude" ? 1 : 1);
+      A(s, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], a.start + 0.3 + i * 0.05, 0.25, OUT);
+      A($("i", s), [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], t, 0.26, SNAP);
+    }
+    var wires = mk("#v4a", "abs", "left:220px;top:570px", '<svg aria-hidden="true" width="572" height="540" viewBox="220 570 572 540" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round">' + svgL.join("") + "</svg>");
+    wires.style.zIndex = -1;
+    $$(".w4", wires).forEach(function (p, i) { A(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], W("4a", WD[i]) + 0.05, 0.25, OUT); });
+    var STK = W("4a", "stack");
+    A(lit, [{ opacity: 0 }, { opacity: 1 }], STK, 0.15, OUT);
+    bump(core, STK, 1.08);
+    key("4a", STK, 506, 860, "seven sockets light one per word; Claude lights on \"whole stack\"");
+  })();
+
+  // ============ 4w "They're MCP servers, so you stop re-explaining context." ============
+  a = B["4w"];
+  vis("#v4w", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var C = [["branch", "GitHub", "PRs and commits"], ["tag", "Jira", "creates, updates, moves tickets"], ["alert", "Sentry", "reads the error"],
+             ["chat", "Slack", "reads the thread"], ["doc", "Google Drive", "pulls the spec"], ["mail", "Gmail", "finds the email"], ["video", "Descript", "edits the video"]];
+    var meter = mk("#v4w", "abs", "left:72px;top:1094px;width:868px;height:64px");
+    mk(meter, "abs", "left:0;top:0;width:600px;height:64px;border-radius:12px;background:var(--frame)");
+    var cap = mk(meter, "abs", "left:616px;top:0;width:236px;height:64px;border-radius:12px;box-sizing:border-box;border:4px dashed var(--mute);color:var(--mute);text-align:center;font-family:TFut;font-size:40px;line-height:58px;letter-spacing:0.03em", "FULL STACK");
+    var capOn = mk(cap, "abs", "inset:-4px;border-radius:12px;background:#fff;color:var(--bg);opacity:0", "FULL STACK");
+    C.forEach(function (c, i) {
+      var r = mk("#v4w", "cr", "top:" + (484 + i * 84) + "px;height:74px;line-height:74px", icon(c[0], 40, "#C4B5FD", 2.4) + "<b>" + c[1] + "</b><span>" + c[2] + "</span>");
+      var t = a.start + 0.12 + i * 0.3;
+      A(r, [{ opacity: 0, transform: "translateX(60px)" }, { opacity: 1, transform: "none" }], t, 0.24, OUT);
+      var cell = mk(meter, "cell", "left:" + (8 + i * 84) + "px;top:8px;height:48px;width:80px;border-radius:8px");
+      A(cell, [{ opacity: 0, transform: "scaleX(0)" }, { opacity: 1, transform: "none" }], t + 0.1, 0.2, OUT);
+    });
+    var FULL = a.start + 0.12 + 7 * 0.3;
+    A(capOn, [{ opacity: 0 }, { opacity: 1 }], FULL, 0.15, OUT);
+    bump(cap, FULL, 1.06);
+    var w1 = mk("#v4w", "wt", "left:72px;top:1200px;white-space:nowrap", "<b>No re-explaining context.</b>");
+    var w2 = mk("#v4w", "wt", "left:72px;top:1252px;white-space:nowrap", 'It keeps your tools <span class="mc" style="font-family:TAvB">in step.</span>');
+    rise(w1, W("4w", "reexplaining"), 0.26, 12);
+    rise(w2, W("4w", "context"), 0.26, 12);
+    key("4w", FULL, 506, 860, "seven tools with their payoffs; the meter fills to FULL STACK", true, a.end - 0.3);
+  })();
+
+  // ============ 4b "Ask it to fix the login-timeout ticket: it reads it, changes the code, opens the PR, and moves the ticket to In Review." ============
+  b = B["4b"];
+  vis("#v4b", b.start, b.end, 0.2, 0.15, 20);
+  (function () {
+    var ask = mk("#v4b", "ask", "top:490px", '<div class="mono"><span class="type">Fix the login-timeout ticket.</span></div>');
+    var send = mk(ask, "send", "", '<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ring"></div>');
+    A(ask, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], b.start + 0.1, 0.24, OUT);
+    type($(".type", ask), W("4b", "ask"), W("4b", "ticket") + 0.25 - W("4b", "ask"));
+    var READS = W("4b", "reads"), PRESS4 = Math.max(W("4b", "ticket") + 0.35, READS - 0.5);
+    sendPress("4b", send, $(".ring", send), PRESS4, READS);
+    var CH = [["Reads the ticket", "Jira", "reads", ["it", 2]], ["Changes the code", "Claude Code", "changes", ["code", 1]],
+              ["Opens the PR", "GitHub", "opens", ["pr", 1]], ["Moves the ticket to In Review", "Jira", "moves", ["review", 1]]];
+    var rail = mk("#v4b", "abs", "left:128px;top:664px;width:4px;height:312px;background:var(--hair)");
+    var railOn = mk("#v4b", "abs", "left:128px;top:664px;width:4px;height:312px;background:#fff;transform-origin:50% 0");
+    CH.forEach(function (c, i) {
+      var row = mk("#v4b", "chain", "top:" + (612 + i * 104) + "px",
+        '<div class="bd">' + (i + 1) + "<i>" + (i + 1) + '</i></div><div class="tx" style="font-size:38px">' + c[0] + '</div><div class="tl">' + c[1] + "<i>" + c[1] + "</i></div>");
+      var t = W("4b", c[2]), tn = W("4b", c[3][0], c[3][1]);
+      A($(".tx", row), [{ opacity: 0.35 }, { opacity: 1 }], t, 0.15, OUT);
+      A($(".bd i", row), [{ opacity: 0 }, { opacity: 1 }], t, 0.12, OUT);
+      bump($(".bd", row), t, 1.15);
+      A($(".tl i", row), [{ opacity: 0 }, { opacity: 1 }], tn, 0.12, OUT);
+      bump($(".tl", row), tn, 1.1);
+    });
+    A(railOn, [{ transform: "scaleY(0)" }, { transform: "scaleY(0)", offset: 0.001 }, { transform: "scaleY(1)" }], READS, W("4b", "moves") - READS, "linear");
+    var s = slim("#v4b", 1050, "paste the ticket, open the PR, update Jira by hand.", "one ask.");
+    A(s.card, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], b.start + 0.3, 0.26, OUT);
+    A(s.after, [{ opacity: 0.3 }, { opacity: 1 }], PRESS4, 0.15, OUT);
+    var f = foot("#v4b", 1246, "Connect them once under Customize &gt; Connectors. Set write tools to Needs approval.");
+    rise(f, W("4b", "opens") - 0.2, 0.28, 12);
+    key("4b", W("4b", "review"), 506, 862, "the last step lights: the ticket moves to In Review", true);
+  })();
+
+  // ============ 5a "Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set." ============
+  a = B["5a"];
+  header("hx5", a, B["5t"].end);
+  vis("#v5a", a.start, a.end, 0.001);
+  A("#base", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 0.3, transform: "none" }], a.start + 0.25, 0.28, OUT);
+  A("#base", [{ opacity: 0.3 }, { opacity: 1 }], W("5a", "connector") - 0.1, 0.2, OUT);
+  pop("#cc", W("5a", "connector") - 0.03, 0.3, 0.5);
+  A("#cc", [{ transform: "none" }, { transform: "translateY(304px)" }], W("5a", "gives") + 0.1, W("5a", "tool") - W("5a", "gives") - 0.05, MOVE);
+  bump("#base", W("5a", "tool"), 1.02);
+  var body = $("#kit-body"), SKILL = W("5a", "skill");
+  KIT.forEach(function (n, i) {
+    var r = document.createElement("div"); r.className = "krow"; r.style.top = (24 + i * 76) + "px";
+    r.innerHTML = '<div class="ic"></div><b>' + n + "</b>" + TICK;
+    body.appendChild(r);
+    pop($(".tk", r), SKILL, 0.26, 0.3);
+  });
+  var PLUG = W("5a", "plugin");
+  A("#kit", [{ opacity: 0, transform: "translateY(-160px)" }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: "none" }], PLUG - 0.05, 0.45, "cubic-bezier(.5,0,.9,.6)");
+  A("#kit", [{ transform: "none" }, { transform: "scaleY(.95)", offset: 0.35 }, { transform: "none" }], PLUG + 0.4, 0.22, OUT);
+  key("5a", SKILL, 506, 858, "the kit's five parts tick on \"skill set\"");
+
+  // ============ 5w "Commands, skills, subagents, hooks and MCP servers, packed by someone who already solved it." ============
+  a = B["5w"];
+  vis("#v5w", a.start, a.end, 0.2, 0.15, 20);
+  (function () {
+    var kit = mk("#v5w", "abs", "left:98px;top:512px;width:816px;height:612px;transform-origin:50% 100%");
+    mk(kit, "abs", "left:318px;top:0;width:180px;height:64px;box-sizing:border-box;border:12px solid #fff;border-bottom:none;border-radius:28px 28px 0 0");
+    var bd = mk(kit, "abs", "left:0;top:48px;width:816px;height:564px;border-radius:24px;background:#fff");
+    var AB = [["slash", "Commands", "one word, whole workflow", "commands"], ["book", "Skills", "know-how on demand", "skills"],
+              ["agents", "Subagents", "specialists on call", "subagents"], ["repeat", "Hooks", "runs every time", "hooks"], ["plug", "MCP servers", "tools come wired", "mcp"]];
+    A(kit, [{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "none" }], a.start, 0.22, OUT);
+    var PACK = W("5w", "packed");
+    AB.forEach(function (r, i) {
+      var row = mk(bd, "ab", "top:" + (20 + i * 108) + "px", '<div class="ic">' + icon(r[0], 32, "#fff", 2.6) + "</div><b>" + r[1] + "</b><span>" + r[2] + "</span>" + TICK);
+      A(row, [{ opacity: 0, transform: "translateX(-40px)" }, { opacity: 1, transform: "none" }], W("5w", r[3]) - 0.04, 0.26, OUT);
+      pop($(".tk", row), PACK + i * 0.06, 0.26, 0.3);
+    });
+    A(kit, [{ transform: "none" }, { transform: "scaleY(.96)", offset: 0.35 }, { transform: "none" }], PACK, 0.26, OUT);
+    key("5w", PACK, 506, 820, "five abilities land on their names, each with its payoff; all five tick on \"packed\"", false, a.end - 0.3);
+  })();
+
+  // ============ 5b "One install, and your whole team runs the same setup." ============
+  b = B["5b"];
+  vis("#v5b", b.start, b.end, 0.2, 0.15, 20);
+  var body2 = $("#kit2-body");
+  KIT.forEach(function (n, i) {
+    var r = document.createElement("div"); r.className = "abs";
+    r.style.cssText = "left:24px;top:" + (26 + i * 62) + "px;width:372px;height:50px;border-radius:12px;background:var(--soft)";
+    r.innerHTML = '<div class="abs" style="left:12px;top:11px;width:28px;height:28px;border-radius:8px;background:var(--bg)"></div><div class="abs" style="left:56px;top:0;font-family:TAvB;font-size:36px;line-height:50px;color:var(--ink)">' + n + "</div>";
+    body2.appendChild(r);
+  });
+  pop("#kit2-ok", W("5b", "install"), 0.3, 0.3);
+  bump("#kit2", W("5b", "install"), 1.04);
+  var seats = $("#seats"), ST5 = [W("5b", "your"), W("5b", "whole"), W("5b", "team")], CP = [W("5b", "runs"), W("5b", "same") - 0.12, W("5b", "setup") - 0.25];
+  [216, 506, 796].forEach(function (cx, k) {
+    var s = document.createElement("div"); s.className = "seat"; s.style.left = (cx - 75) + "px"; s.style.top = "40px";
+    s.innerHTML = '<svg aria-hidden="true" class="p" width="72" height="86" viewBox="0 0 48 56"><circle cx="24" cy="16" r="13" fill="#C4B5FD"/><path d="M2 56 a22 22 0 0 1 44 0 Z" fill="#C4B5FD"/></svg>';
+    seats.appendChild(s);
+    rise(s, ST5[k], 0.28, 20);
+    var m = document.createElement("div"); m.className = "mini"; m.style.left = (cx + 18) + "px"; m.style.top = "142px";
+    m.innerHTML = '<svg aria-hidden="true" width="84" height="66" viewBox="0 0 56 44"><path d="M19 9 V4 a3 3 0 0 1 3-3 h12 a3 3 0 0 1 3 3 v5" fill="none" stroke="#fff" stroke-width="4"/><rect x="2" y="9" width="52" height="34" rx="8" fill="#fff"/><rect x="22" y="20" width="12" height="10" rx="3" fill="#7C3AED"/></svg>';
+    seats.appendChild(m);
+    var dx = 506 - (cx + 60), dy = (500 + 200) - (950 + 175);
+    A(m, [{ opacity: 0, transform: "translate(" + dx + "px," + dy + "px) scale(2.4)" }, { opacity: 1, offset: 0.2 }, { opacity: 1, transform: "none" }], CP[k], 0.5, MOVE);
+  });
+  $$("#seats .seat").forEach(function (s) { A(s, [{ boxShadow: "0 0 0 0 #fff" }, { boxShadow: "0 0 0 8px #fff" }], W("5b", "setup"), 0.15, OUT); });
+  key("5b", W("5b", "setup"), 506, 845, "all three seats ring on \"setup\"");
+
+  // ============ 5t "Install pr-review-toolkit, ask for a review before the PR, and it checks test coverage, hunts silent failures, and hands you one list to fix." ============
+  b = B["5t"];
+  vis("#v5t", b.start, b.end, 0.2, 0.15, 20);
+  var KIT5T = { x: 122, y: 506 }; // where P2's Subagents tile lifts out (the toolkit is a kit of review agents)
+  (function () {
+    var pl = mk("#v5t", "abs", "left:98px;top:486px;width:816px;height:160px;border-radius:24px;background:var(--frame)");
+    mk(pl, "abs", "left:24px;top:20px;width:72px;height:72px",
+      '<svg aria-hidden="true" width="72" height="72" viewBox="0 0 56 56"><path d="M20 14 V8 a3 3 0 0 1 3-3 h10 a3 3 0 0 1 3 3 v6" fill="none" stroke="#fff" stroke-width="4"/><rect x="3" y="14" width="50" height="38" rx="8" fill="#fff"/><rect x="22" y="27" width="12" height="10" rx="3" fill="#7C3AED"/></svg>');
+    var nm = mk(pl, "abs", "left:120px;top:14px;font-family:TMonoB;font-size:38px;line-height:52px;white-space:nowrap", "pr-review-toolkit");
+    mk(pl, "abs", "left:120px;top:66px;font-family:TAvD;font-size:36px;line-height:42px;color:var(--mute);white-space:nowrap", "from the official marketplace.");
+    mk(pl, "abs", "left:120px;top:108px;font-family:TAvD;font-size:36px;line-height:42px;color:var(--mute);white-space:nowrap", "A kit of review agents, one install.");
+    var ok = mk(pl, "abs", "right:24px;top:24px;width:64px;height:64px;border-radius:32px;background:#fff", '<svg aria-hidden="true" class="abs" style="left:12px;top:12px" width="40" height="40" viewBox="0 0 40 40"><path d="M9 20.5 L17 28 L31 13" fill="none" stroke="#7C3AED" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    A(pl, [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], W("5t", "install") - 0.05, 0.26, OUT);
+    pop(ok, W("5t", "prreviewtoolkit") + 0.5, 0.3, 0.4);
+    var ask = mk("#v5t", "ask", "top:664px;height:96px", '<div class="askt" style="top:24px"><span class="ln">Review my changes before I open the PR.</span></div>');
+    var send = mk(ask, "send", "top:20px", '<svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path d="M16 26 V7 M8 14 L16 6 L24 14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ring"></div>');
+    A(ask, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], W("5t", "ask") - 0.2, 0.24, OUT);
+    typeLines($$(".ln", ask), W("5t", "ask"), W("5t", "pr") + 0.1);
+    var CHK = W("5t", "checks"), PRESS5 = Math.max(W("5t", "pr") + 0.2, CHK - 0.5);
+    sendPress("5t", send, $(".ring", send), PRESS5, CHK);
+    mk("#v5t", "lbl", "left:98px;top:780px", "What Claude now does");
+    var DO = [["Checks the tests cover the change", CHK], ["Hunts silent failures", W("5t", "hunts")], ["Checks the comments still match the code", W("5t", "failures") + 0.15],
+              ["Suggests simpler code", W("5t", "failures") + 0.5], ["Hands you one list of issues to fix", W("5t", "hands")]];
+    DO.forEach(function (d, i) {
+      var st = mk("#v5t", "chk", "top:" + (832 + i * 58) + "px", TICKW + "<span" + (i === 4 ? ' class="done"' : "") + ">" + d[0] + "</span>");
+      A(st, [{ opacity: 0, transform: "translateX(-16px)" }, { opacity: 1, transform: "none" }], d[1] - 0.04, 0.2, OUT);
+      pop($(".tk", st), d[1], 0.24, 0.4);
+    });
+    var s = slim("#v5t", 1132, "your own checklist, prompted every time, rebuilt by each teammate.", "installed once, shared with the team.");
+    A(s.card, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], W("5t", "install") + 0.6, 0.26, OUT);
+    A(s.after, [{ opacity: 0.3 }, { opacity: 1 }], W("5t", "list"), 0.15, OUT);
+    var f = foot("#v5t", 1300, "Only install plugins you trust.");
+    rise(f, W("5t", "list") + 0.2, 0.26, 10);
+    key("5t", W("5t", "list"), 506, 900, "the five checks tick on the voice; one list to fix; the After line lights", true, b.end - 0.3);
+  })();
+
+  // ============ 6a "And the bonus: background subagents." ============
+  a = B["6a"]; b = B["6b"]; var c6 = B["6c"], o1 = B.o1, o2 = B.o2, o3 = B.o3;
+  // P2: the Subagents tile lifts out of 5t's toolkit (a kit of review agents) and becomes the bonus header
+  var LIFT = a.start, LAND = a.start + 0.42;
+  var dx2 = KIT5T.x - 72, dy2 = KIT5T.y - 382;
+  N("#p2", [{ opacity: 0, transform: "translate(" + dx2 + "px," + dy2 + "px) scale(.6)", easing: OUT }, { opacity: 1, transform: "translate(" + dx2 + "px," + (dy2 - 20) + "px) scale(1)", offset: 0.3, easing: MOVE },
+            { opacity: 1, transform: "scale(1.05)", offset: 0.88 }, { opacity: 0, transform: "scale(1.05)" }], LIFT, LAND - LIFT + 0.06);
+  header("hx6", a, o2.end, LAND - 0.04);
+  bump("#hx6 .pill", W("6a", "bonus"), 1.12);
+  vis("#v6a", a.start, a.end, 0.001, 0.15);
+  A("#l6a1", [{ opacity: 0, transform: "translateY(60px)" }, { opacity: 0.3, transform: "none" }], a.start + 0.3, 0.3, OUT);
+  A("#l6a2", [{ opacity: 0, transform: "translateY(60px)" }, { opacity: 0.3, transform: "none" }], a.start + 0.38, 0.3, OUT);
+  A("#l6a1", [{ opacity: 0.3 }, { opacity: 1 }], W("6a", "subagents"), 0.2, OUT);
+  A("#l6a2", [{ opacity: 0.3 }, { opacity: 1 }], W("6a", "subagents") + 0.08, 0.2, OUT);
+  A("#run6a", [{ transform: "scaleX(.06)" }, { transform: "scaleX(.5)" }], a.start + 0.3, a.end - a.start - 0.3, "linear");
+  key("6a", W("6a", "subagents"), 506, 860, "the two lanes light on \"subagents\"");
+
+  // ============ 6w "A token expires, CI goes red, a test flakes? Hand it off to a subagent, and keep your train of thought." ============
+  var w6 = B["6w"];
+  vis("#v6w", w6.start, w6.end, 0.2, 0.15, 20);
+  (function () {
+    var m1 = mk("#v6w", "mkl", "top:488px", "<span>Something breaks mid-feature.</span>");
+    var m2 = mk("#v6w", "mkl", "top:566px", "<span>Hand it off, keep building.</span>");
+    A(m1, [{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px 0% -10px 0)" }], w6.start + 0.1, 0.3, OUT);
+    A(m2, [{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px 0% -10px 0)" }], W("6w", "hand"), 0.3, OUT);
+    var lane = mk("#v6w", "abs", "left:98px;top:660px;width:816px;height:380px;border-radius:24px;background:var(--frame)");
+    var lon = mk(lane, "abs", "inset:0;border-radius:24px;box-sizing:border-box;border:4px solid #fff;opacity:0");
+    mk(lane, "abs", "left:24px;top:22px;height:52px;line-height:54px;padding:0 18px;border-radius:12px;background:var(--mute);color:var(--frame);font-family:TAvB;font-size:36px", "SUBAGENT");
+    mk(lane, "lbl", "left:276px;top:26px", "in the background");
+    var I = [["Token expired", 24, 96, "token"], ["CI went red", 377, 96, "ci"], ["Flaky test", 24, 168, "test"], ["Review comment", 320, 168],
+             ["Dependency alert", 24, 240], ["Doc lookup", 437, 240], ["On-call log check", 24, 312]];
+    var j = 0, HAND = W("6w", "hand");
+    I.forEach(function (c) {
+      var ch = mk(lane, "ich", "left:" + c[1] + "px;top:" + c[2] + "px;width:" + ({ "Token expired": 327, "CI went red": 280, "Flaky test": 245, "Review comment": 382, "Dependency alert": 391, "Doc lookup": 279, "On-call log check": 381 })[c[0]] + "px",
+        icon("down", 28, "#7C3AED", 3) + "<span>" + c[0] + "</span>");
+      var t = c[3] ? W("6w", c[3]) : HAND - 0.75 + (j++) * 0.18;
+      A(ch, [{ opacity: 0, transform: "translateY(-46px)" }, { opacity: 1, transform: "none" }], t - 0.04, 0.3, "cubic-bezier(.3,1.3,.5,1)");
+    });
+    A(lon, [{ opacity: 0 }, { opacity: 1 }], HAND, 0.15, OUT);
+    var wh = mk("#v6w", "wt", "left:98px;top:1064px;width:816px", "<b>A background subagent takes the side task in its own context.</b>");
+    rise(wh, W("6w", "subagent"), 0.28, 12);
+    var wy = mk("#v6w", "wt", "left:98px;top:1172px;width:816px;color:var(--mute)", "You keep your train of thought. It reports back when done.");
+    rise(wy, W("6w", "keep"), 0.28, 12);
+    key("6w", HAND, 506, 850, "seven interruptions drop into the subagent lane; \"Hand it off\" lights the lane", true, w6.end - 0.3);
+  })();
+
+  // ============ 6b "Ask Claude Code to fix it in the background while you stay on the feature." ============
+  vis("#v6", b.start, o2.end, 0.2, 0.15, 20);
+  A("#run", [{ transform: "scaleX(.06)" }, { transform: "scaleX(.97)" }], b.start + 0.3, c6.end - b.start - 0.3, "linear");
+  (function () {
+    var ci = $("#ci"), ask = $("#a6"), send = $("#a6-send");
+    A(ci, [{ opacity: 0, transform: "translateY(-80px)" }, { opacity: 1, offset: 0.4 }, { opacity: 1, transform: "none" }], b.start + 0.05, 0.3, "cubic-bezier(.5,0,.9,.5)");
+    A(ci, [{ transform: "none" }, { transform: "translateX(-10px)", offset: 0.2 }, { transform: "translateX(10px)", offset: 0.45 },
+           { transform: "translateX(-6px)", offset: 0.7 }, { transform: "none" }], b.start + 0.4, 0.3, "linear");
+    A(ask, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], W("6b", "ask") - 0.1, 0.24, OUT);
+    typeLines($$(".ln", ask), W("6b", "ask"), W("6b", "stay"));
+    var FEAT = W("6b", "feature"), PRESS6 = Math.max(W("6b", "stay") + 0.1, FEAT - 0.5);
+    sendPress("6b", send, $(".ring", send), PRESS6, FEAT);
+    A("#lane2", [{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "none" }], W("6b", "background"), 0.26, OUT);
+    // the CI card slides down into the subagent lane on "feature"
+    A(ci, [{ transform: "none" }, { transform: "translate(-28px,392px)" }], FEAT, 0.4, MOVE);
+    bump("#you", W("6b", "stay"), 1.12);
+    key("6b", FEAT, 506, 850, "the ask is sent; the CI card slides into the subagent lane; you stay on the feature", true, b.end - 0.25);
+  })();
+
+  // ============ 6c "It reads the CI log, finds the expired token, renews it, reruns the tests, and reports back." ============
+  (function () {
+    // the ask folds away; the subagent lane rises and grows to hold its steps
+    A("#a6", [{ opacity: 1 }, { opacity: 0 }], c6.start - 0.05, 0.2, IN);
+    A("#ci", [{ opacity: 1 }, { opacity: 0 }], c6.start - 0.05, 0.2, IN);
+    A("#lane2", [{ transform: "none" }, { transform: "translateY(-300px)" }], c6.start + 0.05, 0.4, MOVE);
+    A("#lane2", [{ height: "180px" }, { height: "500px" }], c6.start + 0.05, 0.4, MOVE);
+    A("#l2task", [{ opacity: 0 }, { opacity: 1 }], c6.start + 0.2, 0.2, OUT);
+    var l2 = $("#l2steps");
+    [["reads the CI log", "reads"], ["finds the expired token", "finds"], ["renews it", "renews"], ["reruns the tests", "reruns"], ["Reports back: done.", "reports"]].forEach(function (n, i) {
+      var st = document.createElement("div"); st.className = "step"; st.style.top = (176 + i * 62) + "px";
+      st.innerHTML = TICKW + "<span" + (i === 4 ? ' class="done"' : "") + ">" + n[0] + "</span>";
+      l2.appendChild(st);
+      var t = W("6c", n[1]);
+      A(st, [{ opacity: 0, transform: "translateX(-16px)" }, { opacity: 1, transform: "none" }], t - 0.04, 0.2, OUT);
+      pop($(".tk", st), t, 0.24, 0.4);
+    });
+    var s = slim("#v6", 1196, "stop, fix, lose the thread.", "keep building.");
+    A(s.card, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], c6.start + 0.4, 0.26, OUT);
+    A(s.after, [{ opacity: 0.3 }, { opacity: 1 }], W("6c", "reports"), 0.15, OUT);
+    key("6c", W("6c", "reports"), 506, 850, "\"Reports back: done.\" lands while the top lane never stopped; the After line lights", true);
+  })();
+
+  // ============ o1 "That's the list. Save this for your next Claude session." / o2 "Send it to the friend ..." ============
+  // P5: Save and Send play over the last payoff, dimmed; no new scene, no arrows
+  ["#v6", "#hx6", "#clk"].forEach(function (s) { A(s, [{ filter: "opacity(1)" }, { filter: "opacity(.3)" }], o1.start, 0.3, OUT); });
+  vis("#vsave", o1.start, o2.end, 0.001, 0.15);
+  A("#kick", [{ opacity: 0, transform: "scale(1.2)" }, { opacity: 1, transform: "none" }], W("o1", "that's"), 0.26, SNAP);
+  var SAVE = W("o1", "save");
+  pop("#ts", SAVE - 0.06, 0.3, 0.5);
+  A("#bm-f", [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }], SAVE + 0.12, 0.24, SNAP);
+  cue("o1", SAVE - 0.06, "sfx", "pop (quiet)", "the Save tile appears over the dimmed payoff");
+  key("o1", SAVE + 0.12, 540, 930, "THAT'S THE LIST; the bookmark fills", true);
+  vis("#vsend", o2.start, o2.end, 0.001, 0.15);
+  var SEND = W("o2", "send");
+  A("#ts", [{ transform: "none", filter: "opacity(1)" }, { transform: "translateX(-150px)", filter: "opacity(.45)" }], o2.start, 0.35, MOVE);
+  pop("#td", SEND - 0.04, 0.3, 0.5);
+  A("#plane", [{ transform: "none" }, { transform: "translate(14px,-14px)", offset: 0.45 }, { transform: "none" }], W("o2", "friend"), 0.4, OUT);
+  cue("o2", SEND - 0.04, "sfx", "pop (quiet)", "the Send tile appears beside Save");
+  key("o2", W("o2", "friend"), 540, 930, "the plane nudges on \"friend\"", true);
+
+  // ============ o3 "Follow @teachmebro for more AI content.": the Reel ends on this card (no loop-back bubble) ============
+  // the card holds to the last frame; the top-band logo fades out as the card opens, so the logo is not doubled
+  vis("#vend", o3.start, o3.end + 0.034, 0.2, 0.001);
+  hide("#logo", o3.start, 0.3);
+  pop("#e-tile", o3.start + 0.05, 0.36, 0.7);
+  rise("#e-l1", o3.start + 0.12, 0.3, 20);
+  rise("#e-l2", o3.start + 0.2, 0.3, 20);
+  pop("#e-btn", W("o3", "follow") - 0.05, 0.3, 0.7);
+  // the press: a small dip, then the button flips to Following; the soft click lands on the press
+  var FOLLOW = o3.vo_end + 0.2;
+  press("#e-btn", FOLLOW, 0.93);
+  A("#e-btn .f", [{ opacity: 1 }, { opacity: 0 }], FOLLOW + 0.1, 0.12, OUT);
+  A("#e-btn .g", [{ opacity: 0 }, { opacity: 1 }], FOLLOW + 0.1, 0.12, OUT);
+  cue("o3", FOLLOW, "sfx", "click-soft", "the Follow button is pressed and flips to Following");
+  key("o3", FOLLOW + 0.1, 540, 1098, "Follow flips to Following", true);
+  // the finishing touch, silent: the mark settles and one soft ring leaves it
+  A("#e-tile", [{ transform: "none" }, { transform: "scale(1.04)", offset: 0.3 }, { transform: "none" }], FOLLOW + 0.25, 0.5, OUT);
+  N("#e-halo", [{ opacity: 0.55, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.28)" }], FOLLOW + 0.3, 0.75, "cubic-bezier(.2,.7,.3,1)");
+
+  // ============ components: captions ============
+  var HOLD = { "1a": ["One:", "Claude", "Code"], "3a": ["Three:", "Scheduled", "tasks."], "4a": ["Four:", "Connectors"], "5a": ["Five:", "Plugins."], o1: ["That's", "the", "list."] };
+  var SKIP = ["h1", "2a", "6a", "o3"]; // the title, the marker line, the bonus header and the end card carry those words; o1's kicker carries "That's the list."
+  var capOpt = { skip: SKIP, holdOut: HOLD };
+  if (VARIANT === "B") { capOpt.highlight = "marker"; }
+  if (VARIANT === "C") { capOpt.box = "bar"; }
+  var CAP = WordCaptions.mount(root, TL, capOpt);
+
+  // ---- what the review tools read
+  CUES.sort(function (x, y) { return x.t - y.t; });
+  window.REEL_CUES = CUES;
+  window.REEL_CAPTIONS = CAP.pages.map(function (p) { return { beat: p.beat === "h3" ? "h3" : p.beat, text: p.text, t0: p.t0, t1: p.t1 }; });
+  window.REEL_BANDS = { igTop: [0, 260], logo: [292, 356], header: [380, 444], visual: [470, 1400], caption: [1424, 1512], igBottom: [1530, 1920], x0: 72, rail: 940 };
+  window.REEL_VARIANT = VARIANT;
+})();
+</script>
+</body>
+</html>

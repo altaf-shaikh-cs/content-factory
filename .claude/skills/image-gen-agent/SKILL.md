@@ -11,6 +11,10 @@ Generates on-brand SVG images for any channel. Draws from a curated inspiration 
 **Inspiration library:** `./agents/image-gen/inspiration/`
 **Style index:** `./agents/image-gen/inspiration/MANIFEST.md`
 
+**Carousels are not single images.** When the brief is a carousel (a LinkedIn document or an Instagram multi-image post), skip the style selection below and follow [`linkedin-posts/formats/carousel-playbook.md`](../../../linkedin-posts/formats/carousel-playbook.md): the TeachMeBro visual system (§7), platform specs (§8), the round-1 checklist (§10), and the `deck-r6.py` template (§11). Read it on every carousel, before the first slide.
+
+**A Reel made from a carousel** (logo band, captions, cover, motion) follows [`linkedin-posts/formats/carousel-playbook.md` §12](../../../linkedin-posts/formats/carousel-playbook.md), base v1, not the styles below.
+
 ---
 
 ## Project layout (reference)
@@ -160,13 +164,33 @@ Produce a complete, valid SVG. Follow the selected style's design DNA for layout
 ### SVG structure rules:
 - `viewBox` must match the brief dimensions exactly
 - All gradients defined in `<defs>` with descriptive IDs
-- System font stack: `font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"`
+- Font stack: LinkedIn uses the look's faces (`'Space Grotesk'`, `'Inter'`, `'JetBrains Mono'`, each followed by `sans-serif` or `monospace`); other channels use `font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"`
 - Use `text-anchor="middle"` for centered elements; left-align body text at the margin
 - Encode special characters as XML entities: `&#215;` (×), `&#183;` (·), `&#8595;` (↓), `&#8220;` ("), `&#8217;` (')
 - No JavaScript, no external image references, no embedded raster data
 - Keep SVG under 200 KB
 
-### Design tokens (use from selected style; fall back to these defaults):
+### LinkedIn: the TeachMeBro look (always)
+For `Channel: linkedin`, colour and type come from the TeachMeBro look on every image, whatever the
+selected style; the style gives layout, hierarchy and devices only. **No full purple or bold colour
+fill behind content; colour lives in accents on the deep surface.** No gradient, no glow, no
+background shapes.
+```
+Surface:          #16122A (the whole background, flat)
+Card / tile:      #1F1A36 with a 1px #332C50 edge
+Code panel:       #100D20
+Text:             #E0DBEC (off-white, never #FFFFFF)
+Muted text:       #9D96B9 (labels, captions, byline)
+Accent:           #A991FF (key words, numerals, rules, edges, the @teachmebro handle)
+Highlight tint:   #302950 behind a marked word, purple type on it
+Meaning colours:  teal #6FD3C5 navigation · mint #A9E5B6 a result, the hero number · amber #F0BF6E the term defined, the old value · red #F08080 the problem, the before
+Type:             Space Grotesk 700 headlines and numbers · Inter 400/600 body and labels · JetBrains Mono 500 code, kickers, handle
+```
+Purple plus at most one meaning colour per image. Every text pair 4.5:1 or better. Hero numbers are
+solid mint or purple, never a gradient. Full values and contrast:
+`linkedin-posts/posts/claude-must-learnings-2026-20261127/teachmebro-theme.md`.
+
+### Design tokens for other channels (use from selected style; fall back to these defaults):
 ```
 Background:       #0a0e1a → #111827 (dark, top-to-bottom)
 Accent gradient:  #22d3ee → #a78bfa (cyan → violet, left-to-right)
