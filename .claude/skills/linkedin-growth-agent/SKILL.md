@@ -276,9 +276,12 @@ Formats do different jobs. Pick the job first, then the angle.
 **Rules:**
 
 1. **Default to text + image.** It is where this account converts (4.47% avg vs 0.70% for the one meme on record).
+   **Except a collection.** A "save this" post, a listicle, a "N things to learn" roundup is a **carousel**: a designed cover that reads as a collection worth saving, then **one item per slide**. A single text-heavy image of a list is a reject (Altaf, 2026-11-27, claude-must-learnings-2026 round 1: "Just putting it in text, no one does like that.").
+   **Altaf's format call beats the tracker.** The tracker holds one carousel, which is a thin sample, not a verdict on the format. When Altaf names a format, use it and do not argue it back with tracker numbers.
+   **When Format = carousel, read [`linkedin-posts/formats/carousel-playbook.md`](../../../linkedin-posts/formats/carousel-playbook.md) before writing the plan**: pick the slide structure for the post type there, and pass the playbook to the Copywriters and the Image Designer. It holds the lessons from six rounds of claude-must-learnings-2026, so round 1 starts where round 6 ended. When the carousel also goes to Instagram as a Reel, that is [`linkedin-posts/formats/carousel-playbook.md` §12](../../../linkedin-posts/formats/carousel-playbook.md) (base v1), which starts from a slide-by-slide coverage audit of the locked carousel.
 2. **Budget reach posts at roughly 1 in 4–5.** Count back through `TODO.md` Done and the tracker's log. If the last 4+ posts were all text, a meme is due. If the previous post was a meme, this one is not.
 3. **A reach post must be sequenced.** Never ship a meme with nothing behind it. Note in the plan: "Follow within 24–48h with <the next conversion post>." The 2026-08-09 meme reached 4,113 strangers, was followed by nothing, and captured zero of them.
-4. **Carousel only for genuine frameworks** with a diagnostic or checklist worth saving, or for an explainer whose mechanism is the point. Put the saveable slide at **position 2, not the end** — if people don't swipe, a slide-7 payoff is never seen. Then follow the **Carousel track** below: a carousel is a caption AND a deck, with different jobs.
+4. **Carousel for genuine frameworks and for collections** (rule 1's exception): a diagnostic or checklist worth saving, an explainer whose mechanism is the point, or a list of items worth saving. Put the saveable slide at **position 2, not the end** — if people don't swipe, a slide-7 payoff is never seen. Then follow the **Carousel track** below: a carousel is a caption AND a deck, with different jobs.
 5. **Choose on the idea's shape, not on variety for its own sake.** A tactical framework is not a meme. A cultural joke is not a carousel.
 
 ### Reach-post track (when Format = meme/reach)
@@ -316,6 +319,10 @@ A carousel is **two deliverables, not one**: a caption and a deck. Getting the d
 7. **The reader's decision.** Not a summary. The rule that falls out of the miss.
 
 **Publish the unflattering number.** The limitation slide is not a disclaimer to soften, it is what converts an endorsement into a decision framework. A precise weakness yields a precise rule, and the rule is the payoff of the whole deck. Where a source publishes its own failure rate, quote it and name that it came from them.
+
+**Inspiration first.** Before any slide is designed, design-lead builds an inspiration board in the post folder (`inspiration/`): 8 to 12 high-performing developer or AI-builder carousels, cover and inner slides, one line each on what works. Directions are drawn from it, never copied from it (no creator's branding, names or layouts one-to-one). Round 1 of claude-must-learnings-2026 skipped this and the look was rejected as incoherent.
+
+**Collection deck.** For a collection carousel the arc above does not apply: slide 1 is the cover (a title built for saving and listing every item), then a LEARN slide and a TRY IT slide per item, and a closing slide with the logo. The structure, the word budget, the TRY IT patterns and the template (`deck-r6.py`) are in the [carousel playbook](../../../linkedin-posts/formats/carousel-playbook.md); the old 2-to-3-bullet slide was rejected in round 3.
 
 **Slide craft:**
 

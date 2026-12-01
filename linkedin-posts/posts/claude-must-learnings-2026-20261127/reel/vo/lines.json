@@ -1,0 +1,146 @@
+{
+ "voice": "am_michael",
+ "speed": 0.9,
+ "lines": [
+  {
+   "id": "h1",
+   "spoken": "Claude is not a chat box."
+  },
+  {
+   "id": "h3",
+   "spoken": "Five features, plus one bonus, to learn before 2026 ends."
+  },
+  {
+   "id": "1a",
+   "spoken": "One: Claude Code. It replaced my editor, and I moved my day into it.",
+   "label": true
+  },
+  {
+   "id": "1w",
+   "spoken": "It's an agent in your repo: it reads, edits, runs and checks."
+  },
+  {
+   "id": "1u",
+   "spoken": "Learn a new repo, plan first with Shift Tab, then ship it as a PR.",
+   "caption": "Learn a new repo, plan first with Shift+Tab, then ship it as a PR.",
+   "merge": {
+    "Shift+Tab,": 2
+   }
+  },
+  {
+   "id": "1b",
+   "spoken": "Ask it to fix a failing test, and it runs the test, edits the code, and runs it again."
+  },
+  {
+   "id": "1s",
+   "spoken": "The desktop app puts your terminal, browser and diffs in one window."
+  },
+  {
+   "id": "2a",
+   "spoken": "Two: Artifacts. Ask for a thing, not an answer.",
+   "label": true
+  },
+  {
+   "id": "2w",
+   "spoken": "Claude builds it beside the chat: a diagram, a dashboard, a regex tester, even an app that calls Claude."
+  },
+  {
+   "id": "2b",
+   "spoken": "Paste a CSV of your CI builds, and get a dashboard you can filter and share."
+  },
+  {
+   "id": "2g",
+   "spoken": "Artifacts start private. Share one that calls Claude, and it runs on each viewer's own plan."
+  },
+  {
+   "id": "3a",
+   "spoken": "Three: Scheduled tasks. A prompt plus a trigger, running in the cloud.",
+   "label": true
+  },
+  {
+   "id": "3w",
+   "spoken": "It fires on a schedule, an API call or a GitHub event, even with the laptop closed."
+  },
+  {
+   "id": "3u",
+   "spoken": "Review PRs, triage new issues, draft release notes, or trigger it from your pipeline."
+  },
+  {
+   "id": "3b",
+   "spoken": "Type slash schedule, daily PR review at 9, and it's waiting at standup.",
+   "caption": "Type /schedule, daily PR review at 9, and it's waiting at standup.",
+   "merge": {
+    "/schedule,": 2
+   }
+  },
+  {
+   "id": "4a",
+   "spoken": "Four: Connectors. Each one is another Infinity Stone: Claude knows your whole stack.",
+   "label": true
+  },
+  {
+   "id": "4w",
+   "spoken": "They're MCP servers, so you stop re-explaining context."
+  },
+  {
+   "id": "4b",
+   "spoken": "Ask it to fix the login-timeout ticket: it reads it, changes the code, opens the PR, and moves the ticket to In Review."
+  },
+  {
+   "id": "5a",
+   "spoken": "Five: Plugins. A connector gives Claude a tool; a plugin gives it a skill set.",
+   "label": true
+  },
+  {
+   "id": "5w",
+   "spoken": "Commands, skills, subagents, hooks and MCP servers, packed by someone who already solved it."
+  },
+  {
+   "id": "5b",
+   "spoken": "One install, and your whole team runs the same setup."
+  },
+  {
+   "id": "5t",
+   "spoken": "Install PR review toolkit, ask for a review before the PR, and it checks test coverage, hunts silent failures, and hands you one list to fix.",
+   "caption": "Install pr-review-toolkit, ask for a review before the PR, and it checks test coverage, hunts silent failures, and hands you one list to fix.",
+   "merge": {
+    "pr-review-toolkit,": 3
+   }
+  },
+  {
+   "id": "6a",
+   "spoken": "And the bonus: background subagents.",
+   "label": true
+  },
+  {
+   "id": "6w",
+   "spoken": "A token expires, CI goes red, a test flakes? Hand it off to a subagent, and keep your train of thought."
+  },
+  {
+   "id": "6b",
+   "spoken": "Ask Claude Code to fix it in the background while you stay on the feature."
+  },
+  {
+   "id": "6c",
+   "spoken": "It reads the CI log, finds the expired token, renews it, reruns the tests, and reports back."
+  },
+  {
+   "id": "o1",
+   "spoken": "That's the list. Save this for your next Claude session.",
+   "label": true
+  },
+  {
+   "id": "o2",
+   "spoken": "Send it to the friend who still pastes stack traces into chat."
+  },
+  {
+   "id": "o3",
+   "spoken": "Follow teach me bro for more AI content.",
+   "caption": "Follow @teachmebro for more AI content.",
+   "merge": {
+    "@teachmebro": 3
+   },
+   "tail": 2.2
+  }
+ ]
+}

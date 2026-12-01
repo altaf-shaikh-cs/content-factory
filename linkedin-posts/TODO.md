@@ -4,9 +4,7 @@ This is the LinkedIn channel's consumption ledger. Raw ideas live in `../raw-ide
 
 ## Queue (unprocessed for LinkedIn)
 
-_Empty. The two remaining PDFs in `../raw-ideas/` are reference captures of ideas already processed via their synthesized `.md` files (see Done), so they are not queue items._
-
-**Note on a drained queue:** when every source idea is consumed, the next move is a DERIVED idea, a pattern that runs across several ideas but is not written in any single one. Read the whole library at once, find the recurring structure, and register it as a new `raw-ideas/<NNN>-*.md` so other channels can consume it too. `007-five-rung-ai-automation-ladder.md` is the first of these.
+_Empty after this run. (The two PDFs in `../raw-ideas/` are reference captures already processed via their `.md` equivalents — see Done.)_
 
 ## In Progress
 
@@ -21,9 +19,8 @@ down to a single impression, so absence means unpublished, not underperforming.
 - [ ] [claude-code-25-tips-20260719](./posts/claude-code-25-tips-20260719/final-post.md)
 - [ ] [claude-four-building-blocks-20260719](./posts/claude-four-building-blocks-20260719/final-post.md) — contrarian angle. The 8/5 second take on the same source shipped and hit 5.15%, the best rate of that period.
 - [ ] [loops-explained-prompt-vs-loop-agent-anatomy-20260719](./posts/loops-explained-prompt-vs-loop-agent-anatomy-20260719/final-post.md)
-- [ ] [token-usage-spike-20260905](./posts/token-usage-spike-20260905/final-post.md) — text + image, 2 variations. Mechanism-explainer rewrite; ship with impact-1 (the context-growth chart), it carries the argument. **Kept here deliberately:** a post published 9/5 could not be attributed (see below). Wrongly marking this shipped would mean it never gets published, so it stays until confirmed.
 
-**Gate count: 5** (was recorded as 8). The gate still fires at ≥3, but now on real numbers.
+**Gate count: 4** (5 minus token-usage-spike, published 2026-09-10). The gate still fires at ≥3.
 
 ### Corrected 2026-09-06 — these were listed as unshipped and had in fact been published
 
@@ -54,10 +51,13 @@ third of the period's total, and nothing in this repo records what it was.
 Also never seen in any export across three periods, presume unpublished: `superreps-learnings-20260608`, `build-your-first-agents-team-20260616`, `just-text-20260629`, `just-text-20260714`, `run-your-own-agent-acengy-with-paperclip-20260630`.
 
 ## Done
+- [x] 011-claude-must-learnings-2026.md → [posts/claude-must-learnings-2026-20261127/](./posts/claude-must-learnings-2026-20261127/) — **published 2026-11-29** on LinkedIn as a 14-slide document carousel, posted by hand by Altaf after six refine rounds (locked at round 6). Instagram gets a Reel instead of the image carousel ([reel/](./posts/claude-must-learnings-2026-20261127/reel/)), not posted yet.
+- [x] token-usage-spike.md → [posts/token-usage-spike-20260905/final-post.md](./posts/token-usage-spike-20260905/final-post.md) — **published 2026-09-10** as a native video post (`explainer-hook3-light-v2.mp4`, 1080x1350, light, 45.6s), caption unchanged from the 9/5 mechanism rewrite. Confirmed published by Altaf, so the 9/5 attribution ambiguity below no longer blocks this row. Video went through three revisions: a title-card opening replacing the cold numbers, the light theme, and a new "The brake" scene explaining the 200k/160k auto-compact ceiling and what switching on 1M removes.
 - [x] token-usage-spike.md → [posts/token-usage-spike-20260905/final-post.md](./posts/token-usage-spike-20260905/final-post.md) — 2026-09-05 (Mode B: Altaf passed the idea file path directly and asked for the post, so the ship gate was overridden by the documented Mode B rule, not agent judgment. Vulnerability/confession-first won a 3-angle run at 9.2; the 747-re-reads illustration and A's list-rate cost anchor were grafted in on revision. **Rewritten the same day by request**: refocused from the confession onto the turn mechanism itself, with the 21k-file-at-call-200 example as the spine. impact-1 rebuilt as a context-growth chart. Pipeline version preserved in final-post.md.)
 - [x] 009-anthropic-multi-agent-research-system.md → [posts/anthropic-multi-agent-research-system-20260903/final-post.md](./posts/anthropic-multi-agent-research-system-20260903/final-post.md) — 2026-09-03 (Mode B: Altaf passed the source URL directly the same session the blog post was written, so the ship gate was overridden by the documented Mode B rule, not by agent judgment. Data/number-first won on a 3-angle run; the seven-week outage was grafted in from the story-first draft as first-person proof.)
 - [x] claude-autoclassifier.md → [posts/claude-auto-mode-authorization-20260826/final-post.md](./posts/claude-auto-mode-authorization-20260826/final-post.md) — 2026-08-26 (requested directly with the idea file, so Mode B; ship gate acknowledged and overridden by that direct request, see note below. Built from the Anthropic engineering write-up rather than the announcement coverage. A first draft this same day was rejected as a feature dump and discarded; the rebuild carries one idea, authorization is not transitive.)
 - [x] 008-andrew-ng-four-software-skills-2026.md → [posts/andrew-ng-four-software-skills-2026-20260820/final-post.md](./posts/andrew-ng-four-software-skills-2026-20260820/final-post.md) — 2026-08-20 (second carousel on the account; requested directly as a "multi slide post")
+- [x] 007-claude-code-auto-mode-classifier.md → [posts/claude-code-auto-mode-classifier-20260811/final-post.md](./posts/claude-code-auto-mode-classifier-20260811/final-post.md) — 2026-08-11
 - [x] _(off-pipeline)_ → [posts/parle-g-ai-meme-20260809/final-post.md](./posts/parle-g-ai-meme-20260809/final-post.md) — 2026-08-09. Not from `raw-ideas/`, made directly by Altaf. Logged because it is the account's highest-reaching post ever: 6,387 impressions, 4,113 reached, **0 followers gained**. Established the reach-vs-capture distinction now encoded in the tracker and both skills.
 - [x] 007-five-rung-ai-automation-ladder.md → [posts/five-rung-ai-automation-ladder-20260809/final-post.md](./posts/five-rung-ai-automation-ladder-20260809/final-post.md) — 2026-08-09 (DERIVED cross-idea, synthesized from 15 library ideas rather than sourced from one. First document carousel on the account, 8 slides + caption.)
 - [x] 25 Claude Code Tips from 11 Months of Intense Use _ r_ClaudeAI.pdf → [posts/25-claude-code-tips-20260809/final-post.md](./posts/25-claude-code-tips-20260809/final-post.md) — 2026-08-09
