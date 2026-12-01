@@ -6,6 +6,8 @@ This is the LinkedIn channel's consumption ledger. Raw ideas live in `../raw-ide
 
 _Empty after this run. (The two PDFs in `../raw-ideas/` are reference captures already processed via their `.md` equivalents — see Done.)_
 
+_`010-claude-mods-programmable-harness.md` was registered by this run (Mode B) and consumed by it in the same pass, so it is already in Done. It remains in the shared library for X, blog and Instagram to consume independently._
+
 ## In Progress
 
 ## Ready to ship (generated, never published)
@@ -20,7 +22,9 @@ down to a single impression, so absence means unpublished, not underperforming.
 - [ ] [claude-four-building-blocks-20260719](./posts/claude-four-building-blocks-20260719/final-post.md) — contrarian angle. The 8/5 second take on the same source shipped and hit 5.15%, the best rate of that period.
 - [ ] [loops-explained-prompt-vs-loop-agent-anatomy-20260719](./posts/loops-explained-prompt-vs-loop-agent-anatomy-20260719/final-post.md)
 
-**Gate count: 4** (5 minus token-usage-spike, published 2026-09-10). The gate still fires at ≥3.
+- [ ] [claude-mods-programmable-harness-20260915](./posts/claude-mods-programmable-harness-20260915/final-post.md) — text + image, 2 variations. Ship with impact-1 (the terminal card), it carries the proof. Generated 2026-09-15 under a Mode B override, so it ADDS to the backlog rather than reducing it.
+
+**Gate count: 5** (4 after token-usage-spike was published 2026-09-10, plus claude-mods-programmable-harness, generated 2026-09-15 and never published). The gate still fires at ≥3.
 
 ### Corrected 2026-09-06 — these were listed as unshipped and had in fact been published
 
@@ -53,6 +57,7 @@ Also never seen in any export across three periods, presume unpublished: `superr
 ## Done
 - [x] 012-offline-games-memory.md → [posts/offline-games-memory-20261129/final-post.md](./posts/offline-games-memory-20261129/final-post.md) — 2026-11-29 (Mode B: Altaf's voice note on doing more with AI and remembering less, and the card games that helped. Text-only, story-first won a 3-angle run and was revised once to 9.0, then corrected with Altaf's own facts (r3, 251 words). Not published.)
 - [x] 011-claude-must-learnings-2026.md → [posts/claude-must-learnings-2026-20261127/](./posts/claude-must-learnings-2026-20261127/) — **published 2026-11-29** on LinkedIn as a 14-slide document carousel, posted by hand by Altaf after six refine rounds (locked at round 6). Instagram gets a Reel instead of the image carousel ([reel/](./posts/claude-must-learnings-2026-20261127/reel/)), not posted yet.
+- [x] 010-claude-mods-programmable-harness.md → [posts/claude-mods-programmable-harness-20260915/final-post.md](./posts/claude-mods-programmable-harness-20260915/final-post.md) — 2026-09-15 (Mode B: Altaf passed an X trending screenshot and URL directly, so the ship gate was overridden by the documented Mode B rule, not agent judgment, at U=5. Comparison/split-screen won a 3-angle run at 9.0; B's nine-word thesis and A's "almost scrolled past" admission were grafted in on revision, final 9.6. The source is two opposed X posts in one screenshot, and the post's argument is that they are the same observation.)
 - [x] token-usage-spike.md → [posts/token-usage-spike-20260905/final-post.md](./posts/token-usage-spike-20260905/final-post.md) — **published 2026-09-10** as a native video post (`explainer-hook3-light-v2.mp4`, 1080x1350, light, 45.6s), caption unchanged from the 9/5 mechanism rewrite. Confirmed published by Altaf, so the 9/5 attribution ambiguity below no longer blocks this row. Video went through three revisions: a title-card opening replacing the cold numbers, the light theme, and a new "The brake" scene explaining the 200k/160k auto-compact ceiling and what switching on 1M removes.
 - [x] token-usage-spike.md → [posts/token-usage-spike-20260905/final-post.md](./posts/token-usage-spike-20260905/final-post.md) — 2026-09-05 (Mode B: Altaf passed the idea file path directly and asked for the post, so the ship gate was overridden by the documented Mode B rule, not agent judgment. Vulnerability/confession-first won a 3-angle run at 9.2; the 747-re-reads illustration and A's list-rate cost anchor were grafted in on revision. **Rewritten the same day by request**: refocused from the confession onto the turn mechanism itself, with the 21k-file-at-call-200 example as the spine. impact-1 rebuilt as a context-growth chart. Pipeline version preserved in final-post.md.)
 - [x] 009-anthropic-multi-agent-research-system.md → [posts/anthropic-multi-agent-research-system-20260903/final-post.md](./posts/anthropic-multi-agent-research-system-20260903/final-post.md) — 2026-09-03 (Mode B: Altaf passed the source URL directly the same session the blog post was written, so the ship gate was overridden by the documented Mode B rule, not by agent judgment. Data/number-first won on a 3-angle run; the seven-week outage was grafted in from the story-first draft as first-person proof.)
