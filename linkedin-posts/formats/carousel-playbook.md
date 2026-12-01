@@ -39,11 +39,11 @@ Saveable content goes early: in a collection the cover is the index; elsewhere t
 The cover is there to stop the scroll and to tell the reader the post is a collection worth
 keeping. It does not explain anything.
 
-**Locked example:** `CLAUDE IS / NOT A / CHAT BOX.` in condensed caps on three lines, with the
-last words on a white speech bubble. Under it: "6 features every developer should learn before 2026
-ends." A full-bleed deep band lists the items in 2 columns x 3 rows, numbers in violet Futura,
+**Locked example:** `CLAUDE IS / NOT A / CHAT BOX.` in display caps on three lines, with the
+last words in purple on a tinted speech bubble. Under it: "6 features every developer should learn before 2026
+ends." A full-bleed card band lists the items in 2 columns x 3 rows, numbers in teal Space Grotesk,
 01 to 05 then "+1 Background subagents". Top left: a bookmark glyph and "SAVE FOR LATER" in tracked
-caps; top right: "2026 EDITION", the only white pill. The cover carries the footer and `1 / N`.
+caps; top right: "2026 EDITION" on the tint pill. The cover carries the footer and `1 / N`.
 `cover()` is capped at 6 items with the "+1" hard-coded for the 6th; a 7th item means editing it.
 
 Title patterns that stop the scroll and get saved:
@@ -106,46 +106,55 @@ instead of a generic use.
 One system across every carousel, so the account reads as one author. The working copy is the
 theme dicts in the newest deck script. `teachmebro-theme.md` holds the reasons and the contrast.
 
-**Themes.** Two colours: purple and white. No gradient, no glow, no third hue.
+**The look.** A deep surface, cards one step off it, off-white type, and the logo purple only as
+accents. **No full purple or bold colour fill behind content; colour lives in accents on the deep
+surface.** No gradient, no glow, no grid, no background shapes.
 
-| Role | `logo` (LinkedIn, default) | `classic` (Instagram) |
-|---|---|---|
-| Page | `#2900B5` | `#7C3AED` |
-| Grid | `#3119CC` | `#8445EF` |
-| Frames, cover band, BONUS tag | deep `#12004F` | deep `#2E1065` |
-| Accent: band numbers, section rules, muted frame type, bars | violet `#AD5CD5` | light `#C4B5FD` |
-| Progress read / unread | `#AD5CD5` / `#4326D2` | `#A27CF3` / `#6527D6` |
-| Quiet page type (handle, captions, BEFORE) | lavender `#EEE4F9` | `#EDE7FF` |
+| Role | `logo` (LinkedIn, default) |
+|---|---|
+| Page | surface `#16122A` |
+| Cards, cover band, BONUS tag | card `#1F1A36`, 1px edge `#332C50` |
+| UI frames, terminal | code panel `#100D20`, 1px edge `#332C50` |
+| Reading type | text `#E0DBEC` (off-white, never `#FFFFFF`) |
+| Quiet type (handle, captions, BEFORE, frame labels) | muted `#9D96B9` |
+| Accent: key words, numerals, section rules, bullets, bars, labels on cards | purple `#A991FF` |
+| Marker, bubble, pill, code chip | purple tint `#302950` (on a card `#382F5A`), purple type |
+| Navigation: band numbers, BONUS | teal `#6FD3C5` |
+| A result: ticks, Active, the charged meter | mint `#A9E5B6` |
+| The term being defined, the old value / the problem, the before | amber `#F0BF6E` / red `#F08080` |
+| Progress current / read / unread | `#E0DBEC` / `#A991FF` / `#332C50` |
 
-The logo palette was sampled from the TeachMeBro logo (`brand/teachmebro/`). White carries every bit
-of emphasis on the page: the bubble, the key-word marker, tags and cards. The accent draws rules
-and numbers on the page but **never sets reading type there** (violet on indigo is 2.99:1).
+Purple plus at most one meaning colour per slide. The `classic` theme (`DECK_THEME=classic`) is the
+Instagram image pack and keeps its own palette and faces. Values, contrast and reasons:
+`teachmebro-theme.md`.
 
-**Type** (faces that rsvg renders on this Mac): Futura Condensed ExtraBold for names, display and
-numbers, Avenir Next for prose and labels, Menlo for anything typed or shown as code. Section labels
-are tracked Avenir Bold caps with a 3 px accent rule out to the margin. "Why you care:" hangs on a
-6 px white bar. Use numbers 01 to 04 are Futura in lavender. Inline code is Menlo Bold on a small chip.
+**Type** (Homebrew casks `font-space-grotesk`, `font-inter`, `font-jetbrains-mono`): Space Grotesk 700
+for names, display and numbers, Inter 400 for prose and 600 for leads and labels, JetBrains Mono 500
+for anything typed or shown as code. Section labels are tracked Inter 600 caps with a 3 px purple
+rule out to the margin. "Why you care:" hangs on a 6 px purple bar. Use numbers 01 to 04 are Space
+Grotesk in purple. Inline code is JetBrains Mono on a small tint chip.
 
-**Grid and the name.** 1080x1350, 80 px margin, faint 54 px grid. LEARN sets the name as the poster
-(112 px) **in the same place every time**; TRY IT repeats it as a 78 px running head; an all-picture
-slide (03) puts a keyed headline in that slot.
+**Grid and the name.** 1080x1350, 80 px margin, no background grid. LEARN sets the name as the
+poster (96 px) **in the same place every time**; TRY IT repeats it as a 68 px running head; an
+all-picture slide (03) puts a keyed headline in that slot.
 
-**Numbering and progress.** A segmented bar at the top, one segment per slide: the current one
-white, read ones accent, future ones unread. Read and current must be different colours. The cover
-stands alone; each LEARN/TRY pair sits closer together (6 px) than groups do (18 px). Top right of
-every feature slide is a LEARN | TRY IT split pill with this slide's half in white. The tag
-(FEATURE 01 to 05; BONUS in the deep fill) can carry an outlined status chip, like "Preview".
+**Numbering and progress.** A segmented bar at the top, one segment per slide: the current one in
+text colour, read ones purple, future ones the line colour. Read and current must be different
+colours. The cover stands alone; each LEARN/TRY pair sits closer together (6 px) than groups do
+(18 px). Top right of every feature slide is a LEARN | TRY IT split pill with this slide's half on
+the tint in purple. The tag (FEATURE 01 to 05 on the tint; BONUS on a card in teal) can carry an
+outlined status chip, like "Preview".
 
-**Footer.** A white rule, "Altaf Shaikh @teachmebro" (handle in lavender), `n / N` in Futura 44, a
-swipe arrow. On the close: SAVE IT plus a bookmark replace the arrow, `14 / 14` stays.
+**Footer.** A line-colour rule, "Altaf Shaikh @teachmebro" (handle muted), `n / N` in Space Grotesk
+44, a swipe arrow. On the close: SAVE IT plus a bookmark replace the arrow, `14 / 14` stays.
 
 **The close** reuses the cover's bubble, so the deck opens and closes on one shape: kicker "THAT'S
-THE LIST" over an accent rule, `SAVE IT. / SHARE IT.` in Futura, `FOLLOW FOR MORE.` in the bubble,
-three icon rows (Save / Share / Follow @teachmebro), then the logo mark on a white tile with clear
-space, name and handle beside it. Rows invite, never dig ("Share with a dev on your team.").
+THE LIST" over a purple rule, `SAVE IT. / SHARE IT.` in Space Grotesk, `FOLLOW FOR MORE.` in the
+bubble, three icon rows (Save / Share / Follow @teachmebro), then the logo mark on its white tile
+with clear space, name and handle beside it. Rows invite, never dig ("Share with a dev on your team.").
 
-**UI frames** are redrawn in the deep colour, never screenshots; window dots only outlined in the
-accent (03), never coloured. No robot or brain glyphs, no third-party logos, sample data labelled.
+**UI frames** are redrawn on the code panel, never screenshots; window dots only outlined in muted
+(03), never coloured. No robot or brain glyphs, no third-party logos, sample data labelled.
 
 **Phone-size floors** (canvas px ÷ 3 = px on a 360 px phone):
 
@@ -153,13 +162,13 @@ accent (03), never coloured. No robot or brain glyphs, no third-party logos, sam
 |---|---|---|
 | LEARN prose | 39 px or more (round 6: 41) | 13 px or more |
 | The one line | a step above the body (round 6: 49, can drop to 40) | 13 to 16 px |
-| TRY IT body | 33 px | 11 px, the minimum, not a goal |
+| TRY IT body | 32 px | about 11 px, the minimum, not a goal |
 | Before/after line, result cards | 28 to 29 px | about 9.5 px, one or two lines only |
 | Mono in a frame | 30 px | 10 px |
 | Footnotes | 27 px | 9 px, one line at most |
 | Furniture inside a drawn window (axes, tabs, pills) | 15 to 26 px | a picture, not reading text: anything the reader must read goes in a legend at the floors above |
 
-Contrast is 4.5:1 or better on every text pair (lowest locked: 4.63). Judge renders on a 360 px sheet.
+Contrast is 4.5:1 or better on every text pair (lowest locked: 4.75, purple on its tint on a card). Judge renders on a 360 px sheet.
 
 ## 8. Platform specs
 

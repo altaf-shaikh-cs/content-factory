@@ -15,8 +15,8 @@ because they can be glanced at. What changes from r5:
 
 TRY IT slides keep r5's preset (body 33). Part 2 (Altaf, 2026-11-28, copy r6 sections 08-14):
 
-    palette   re-based on the TeachMeBro logo (page #2900B5, violet #AD5CD5); every slide re-colours,
-              01-07 keep their layouts pixel for pixel (checked against part 1 with the palette swapped).
+    palette   the TeachMeBro look (teachmebro-theme.md): deep surface, cards one step off it, off-white
+              type, the logo purple as accents only. Space Grotesk / Inter / JetBrains Mono.
     08-13     payoff visuals: 08 a power-up meter, 10 a loadout kit, 12 a hand-off lane; 09 an ask and a
               four-step chain, 11 the plugin, its ask and what Claude now does, 13 two lanes (you keep
               building, a subagent takes the interruption). Each TRY IT ends on a slim before / after.
@@ -42,21 +42,33 @@ M = 80                       # page margin
 COL = W - 2 * M
 NAME, HANDLE = "Altaf Shaikh", "@teachmebro"
 
-# ---- palette: re-based on the TeachMeBro logo (round 6 part 2, teachmebro-theme.md) --------------
-# From the logo: indigo #2900B5 (the page), second indigo #3119CC (the grid), light violet #AD5CD5
-# (progress read, band numbers, muted type inside frames: 4.63 on the deep), white. Derived: the deep
-# #12004F (the logo's black outline pulled into indigo, so frames read as part of the mark), its
-# raised and hairline steps, a lavender tint of the violet for quiet type on the page, and a card mute.
+# ---- palette: the TeachMeBro look (teachmebro-theme.md) ------------------------------------------
+# A deep surface #16122A, cards #1F1A36 with a #332C50 edge, off-white #E0DBEC type, muted #9D96B9.
+# The logo purple, lifted to #A991FF, lives only in accents: payoff words, numerals, rules, edges, and
+# as a 18% tint (#302950 on the surface, #382F5A on a card) behind a marker, bubble or pill. Meaning
+# colours: teal #6FD3C5 navigation, mint #A9E5B6 a result. UI frames are the code panel #100D20. No
+# grid, no full purple or bold fill behind content. The logo keeps its white tile.
 TEACHMEBRO = dict(
-    bg="#2900B5", grid="#3119CC", ink="#FFFFFF", soft="#EEE4F9",
-    accent="#FFFFFF", on_accent="#2900B5", key="#2900B5", key_bg="#FFFFFF",
-    now="#FFFFFF", past="#AD5CD5", track="#4326D2", rule="#FFFFFF", bullet="#FFFFFF",
-    pill_bg="#FFFFFF", pill_text="#2900B5", bonus_bg="#12004F", bonus_text="#FFFFFF",
-    band="#12004F", band_text="#FFFFFF", band_num="#AD5CD5",
-    f_bg="#12004F", f_stroke="#12004F", f_hair="#2E1787", f_raise="#1C0670",
-    f_text="#FFFFFF", f_mute="#AD5CD5", f_dot="#AD5CD5", f_accent="#AD5CD5", f_on_accent="#12004F",
-    card="#FFFFFF", card_ink="#12004F", card_mute="#5E3FC0", bar="#AD5CD5", bar_hi="#2900B5",
-    ok="#FFFFFF", term="#0A0033", diff_add="#3A1FB8", charge="#AD5CD5")
+    bg="#16122A", grid=None, ink="#E0DBEC", soft="#9D96B9",
+    accent="#302950", on_accent="#A991FF", key="#A991FF", key_bg="#302950",
+    now="#E0DBEC", past="#A991FF", track="#332C50", rule="#332C50", bullet="#A991FF",
+    pill_bg="#302950", pill_text="#A991FF", bonus_bg="#1F1A36", bonus_text="#6FD3C5",
+    band="#1F1A36", band_text="#E0DBEC", band_num="#6FD3C5",
+    f_bg="#100D20", f_stroke="#332C50", f_hair="#332C50", f_raise="#1F1A36",
+    f_text="#E0DBEC", f_mute="#9D96B9", f_dot="#9D96B9", f_accent="#A991FF", f_on_accent="#16122A",
+    card="#1F1A36", card_ink="#E0DBEC", card_mute="#9D96B9", card_head="#A991FF", card_chip="#382F5A",
+    card_line="#332C50", line_hi="#A991FF", logo_tile="#FFFFFF", bar="#A991FF", bar_hi="#A9E5B6",
+    ok="#A9E5B6", term="#100D20", diff_add="#2C343B", charge="#A9E5B6")
+# Faces: Space Grotesk 700 display and numbers, Inter 400 / 600 prose and labels, JetBrains Mono 500
+# code and handles. Keys keep the template's names so the layout code reads the same in both themes.
+TEACHMEBRO_FONTS = {
+    "fut": ("Space-Grotesk-Bold", "Space Grotesk", 700, "normal"),
+    "av-bold": ("Inter-SemiBold", "Inter", 600, "normal"),
+    "av-demi": ("Inter-SemiBold", "Inter", 600, "normal"),
+    "av-med": ("Inter-Regular", "Inter", 400, "normal"),
+    "menlo": ("JetBrains-Mono-Medium", "JetBrains Mono", 500, "normal"),
+    "menlo-b": ("JetBrains-Mono-Medium", "JetBrains Mono", 500, "normal"),
+}
 
 # ---- palette: classic, the round-3 #7C3AED purple (Instagram pack, 2026-11-28) -------------------
 # Every role is the round-3 TEACHMEBRO dict (deck-r3.py / deck-r5.py, teachmebro-theme.md's first
@@ -74,7 +86,8 @@ CLASSIC = dict(
     f_bg="#2E1065", f_stroke="#2E1065", f_hair="#4A2390", f_raise="#3D1A7A",
     f_text="#FFFFFF", f_mute="#C4B5FD", f_dot="#C4B5FD", f_accent="#C4B5FD", f_on_accent="#2E1065",
     card="#FFFFFF", card_ink="#2E1065", card_mute="#6D5BA8", bar="#C4B5FD", bar_hi="#7C3AED",
-    ok="#FFFFFF", term="#1E0846", diff_add="#6527D6", charge="#A27CF3")
+    ok="#FFFFFF", term="#1E0846", diff_add="#6527D6", charge="#A27CF3",
+    card_head="#7C3AED", card_chip="#EDE7FF", card_line=None, line_hi="#FFFFFF", logo_tile="#FFFFFF")
 
 # DECK_THEME=logo (default: the LinkedIn deck in exports/round-6/) | classic (Instagram, the round-3
 # purple, in exports/round-6-classic/ unless DECK_OUT says otherwise). Layout and copy are shared.
@@ -221,7 +234,7 @@ FEATURES = [
 N = 1 + 2 * len(FEATURES) + 1          # cover, six pairs, the close (copy r6: 14 slides)
 
 # ---- fonts: key -> (ImageMagick name for measuring, svg family, weight, stretch) ------------------
-FONTS = {
+CLASSIC_FONTS = {
     "fut": ("Futura-Condensed-ExtraBold", "Futura", 800, "condensed"),
     "av-bold": ("Avenir-Next-Bold", "Avenir Next", 700, "normal"),
     "av-demi": ("Avenir-Next-Demi-Bold", "Avenir Next", 600, "normal"),
@@ -229,14 +242,17 @@ FONTS = {
     "menlo": ("Menlo-Regular", "Menlo", 400, "normal"),
     "menlo-b": ("Menlo-Bold", "Menlo", 700, "normal"),
 }
+FONTS = TEACHMEBRO_FONTS if THEME == "logo" else CLASSIC_FONTS
 # The type scale (px on the 1080 canvas; /3 for a 360 phone feed). NAME 112 puts SCHEDULED TASKS on
 # one line (853 px), so only the bonus name takes two, and every name block starts in the same place.
 NAME_SIZE = 112
 TRY_NAME = 78               # BACKGROUND SUBAGENTS on one line: 877 px
+if THEME == "logo":         # Space Grotesk runs wider than Futura Condensed: the same names, one line
+    NAME_SIZE, TRY_NAME = 96, 68
 LINE_SIZE, LINE_LH = 42, 58
 MONO, MONO_LH = 30, 46       # the try-it terminal: 10 px on a 360 feed, the brief's mono floor
 # TRY IT keeps round 5's preset (body 33), so the TRY slides render as they did and 05 / 07 fit to it.
-TRY_PRESETS = [dict(body=33, lh=44)]
+TRY_PRESETS = [dict(body=32, lh=42)] if THEME == "logo" else [dict(body=33, lh=44)]   # Inter sets wider
 # LEARN carries at most 50 words of prose now (copy r6), so it gets its own scale, roomiest first: the
 # deck takes the first that fits all six LEARN slides. The one line stays a step above the body.
 LEARN_PRESETS = [dict(body=b, lh=round(b * 1.3), line=round(b * 1.2), line_lh=round(b * 1.2 * 1.3))
@@ -246,7 +262,7 @@ LEARN_PRESETS = [dict(body=b, lh=round(b * 1.3), line=round(b * 1.2), line_lh=ro
 FOOT_Y = 1228
 ROOM_BOT = FOOT_Y - 52
 
-_CACHE_PATH = os.path.join(os.environ.get("TMPDIR", "/tmp"), "deck-r6-measure.json")
+_CACHE_PATH = os.path.join(os.environ.get("TMPDIR", "/tmp"), f"deck-r6-measure-{THEME}.json")
 try:
     with open(_CACHE_PATH) as _f:
         _DISK = json.load(_f)
@@ -336,6 +352,8 @@ def rect(x, y, w, h, fill, r=0, stroke=None, sw=0):
     a = f'x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{fill}"'
     if r:
         a += f' rx="{r}"'
+    if not stroke and P["card_line"] and fill in (P["card"], P["f_bg"]):
+        stroke, sw = P["card_line"], 2          # a card or frame one step off the surface keeps its 1px edge
     if stroke:
         a += f' stroke="{stroke}" stroke-width="{sw}"'
     return f'<rect {a}/>'
@@ -361,11 +379,11 @@ def arrow_circle(cx, cy, r, color):
 
 
 def page(body, title):
-    bg = ['<defs><pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse">'
-          f'<path d="M54 0 H0 V54" fill="none" stroke="{P["grid"]}" stroke-width="1.5"/>'
-          '</pattern></defs>',
-          f'<rect width="{W}" height="{H}" fill="{P["bg"]}"/>',
-          f'<rect width="{W}" height="{H}" fill="url(#g)"/>']
+    bg = [f'<rect width="{W}" height="{H}" fill="{P["bg"]}"/>']
+    if P["grid"]:          # grid=None draws no background shape
+        bg = ['<defs><pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse">'
+              f'<path d="M54 0 H0 V54" fill="none" stroke="{P["grid"]}" stroke-width="1.5"/>'
+              '</pattern></defs>'] + bg + [f'<rect width="{W}" height="{H}" fill="url(#g)"/>']
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'<title>{esc(title)}</title>' + "".join(bg) + "\n".join(body) + "</svg>")
 
@@ -419,7 +437,7 @@ def styles(size, scheme="page"):
     sp = wx("a a", "av-med", size) - 2 * wx("a", "av-med", size)
     if scheme == "card":
         return dict(sp=sp, body=("av-med", size, P["card_ink"]), lead=("av-bold", size, P["card_ink"]),
-                    code=("menlo-b", round(size * 0.86), P["bg"]), chip=P["soft"])
+                    code=("menlo-b", round(size * 0.86), P["card_head"]), chip=P["card_chip"])
     return dict(sp=sp, body=("av-med", size, P["ink"]), lead=("av-bold", size, P["ink"]),
                 code=("menlo-b", round(size * 0.86), P["ink"]), chip=P["track"])
 
@@ -824,7 +842,7 @@ def tiles_block(label, tiles, pr):
         o.append(rect(M, wy, COL, wide_h, P["card"], r=20))
         lw = width(t, "av-bold", ls_)
         gx = M + (COL - (2 * dr + 22 + lw)) / 2
-        o += disc(kind, gx + dr, wy + wide_h / 2, dr, fill=P["bg"], color=P["card"])
+        o += disc(kind, gx + dr, wy + wide_h / 2, dr, fill=P["card_head"], color=P["card"])
         o.append(txt(gx + 2 * dr + 22, wy + wide_h / 2 + ls_ * 0.36, t, "av-bold", ls_, P["card_ink"]))
         return o
     return h, draw
@@ -909,7 +927,7 @@ def disc(kind, cx, cy, r, fill=None, color=None):
     """A component's mark: a white disc with the purple icon. The same disc sits on the window and in
     the legend, so the eye pairs them without numbers."""
     return [f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{fill or P["card"]}"/>',
-            icon(kind, cx, cy, r * 1.3, color or P["bg"], sw=2.7)]
+            icon(kind, cx, cy, r * 1.3, color or P["card_head"], sw=2.7)]
 
 
 def pointer(x, y, s, color):
@@ -978,7 +996,7 @@ def r_dashboard(h=300):
         o.append(rect(ax, y + 16, aw, 30, "none", r=15, stroke=P["card_mute"], sw=2))
         o.append(txt(ax + aw / 2, y + 37, "Artifact", "av-demi", 19, P["card_mute"], anchor="middle"))
         sw_ = width("Share", "av-bold", 20) + 36
-        o.append(rect(px + pw - sw_, y + 14, sw_, 34, P["bg"], r=17))
+        o.append(rect(px + pw - sw_, y + 14, sw_, 34, P["card_head"], r=17))
         o.append(txt(px + pw - sw_ / 2, y + 38, "Share", "av-bold", 20, P["card"], anchor="middle"))
         o.append(rect(x, y + tb, w, 2, P["soft"]))
         # body: KPI tiles stacked on the left; on the right the controls, then the two charts
@@ -1013,8 +1031,8 @@ def r_dashboard(h=300):
         area = f"M{pts[0][0]:.1f} {gy1:.1f} " + " ".join(f"L{a:.1f} {b_:.1f}" for a, b_ in pts) + f" L{pts[-1][0]:.1f} {gy1:.1f} Z"
         o.append(f'<path d="{area}" fill="{P["soft"]}"/>')
         o.append('<path d="M' + " L".join(f"{a:.1f} {b_:.1f}" for a, b_ in pts) +
-                 f'" fill="none" stroke="{P["bg"]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>')
-        o.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6" fill="{P["bg"]}"/>')
+                 f'" fill="none" stroke="{P["card_head"]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>')
+        o.append(f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="6" fill="{P["card_head"]}"/>')
         # bar chart: slowest branches, a label column and the bars beside it
         bx0 = rx0 + cw + 28
         o.append(rect(bx0 - 14, cy0, 2, gy1 - cy0, P["soft"]))
@@ -1164,7 +1182,7 @@ def tip_card(f, pr, kind=None, text=None):
     def draw(y):
         o = [rect(M, y, COL, h, P["card"], r=24)]
         if kind:
-            o.append(txt(M + pad, y + pad + 24, kind, "av-bold", 26, P["bg"], ls=5))
+            o.append(txt(M + pad, y + pad + 24, kind, "av-bold", 26, P["card_head"], ls=5))
         o += rich_draw(M + pad, y + pad + lab_h + 18 + b * ASC, lines, st, lh)
         return o
     return h, draw
@@ -1190,10 +1208,10 @@ def morning_card(f, pr):
     h = pad + lab_h + 26 + sum(r[4] for r in rows) + pad - 10
     def draw(y):
         o = [rect(M, y, COL, h, P["card"], r=24)]
-        o.append(txt(M + pad, y + pad + 24, "ONE MORNING", "av-bold", 26, P["bg"], ls=5))
+        o.append(txt(M + pad, y + pad + 24, "ONE MORNING", "av-bold", 26, P["card_head"], ls=5))
         ew = width("every day", "av-demi", 24)
         o.append(txt(M + COL - pad, y + pad + 23, "every day", "av-demi", 24, P["card_ink"], anchor="end"))
-        o.append(icon("repeat", M + COL - pad - ew - 22, y + pad + 15, 28, P["bg"], sw=2.4))
+        o.append(icon("repeat", M + COL - pad - ew - 22, y + pad + 15, 28, P["card_head"], sw=2.4))
         yy = y + pad + lab_h + 26
         mids = []
         for i, (t, state, lines, st, rh) in enumerate(rows):
@@ -1211,9 +1229,9 @@ def morning_card(f, pr):
         o.insert(1, rect(rail_x - 2, mids[0], 4, mids[-1] - mids[0], P["soft"], r=2))
         # stops: hollow at 08:00, the cloud run at 09:00, a tick at 09:30
         o.append(f'<circle cx="{rail_x}" cy="{mids[0]:.1f}" r="11" fill="{P["card"]}" stroke="{P["card_mute"]}" stroke-width="3"/>')
-        o.append(f'<circle cx="{rail_x}" cy="{mids[1]:.1f}" r="22" fill="{P["bg"]}"/>')
+        o.append(f'<circle cx="{rail_x}" cy="{mids[1]:.1f}" r="22" fill="{P["card_head"]}"/>')
         o.append(icon("cloud", rail_x, mids[1], 26, P["card"], sw=2.4))
-        o.append(f'<circle cx="{rail_x}" cy="{mids[2]:.1f}" r="22" fill="{P["bg"]}"/>')
+        o.append(f'<circle cx="{rail_x}" cy="{mids[2]:.1f}" r="22" fill="{P["card_head"]}"/>')
         o.append(tick(rail_x - 9, mids[2] + 7, 18, P["card"], sw=3.4))
         return o
     return h, draw
@@ -1360,7 +1378,7 @@ def window(x, y, w, h, s):
             fx, fy = bx0 + 18, body + bh_ / 2
             o.append(rect(fx, fy - 13, 110, 8, P["soft"], r=4))
             o.append(rect(fx, fy + 1, bw - 150, 12, P["soft"], r=4))
-            o.append(rect(bx0 + bw - 96, fy - 13, 78, 26, P["bg"], r=7))
+            o.append(rect(bx0 + bw - 96, fy - 13, 78, 26, P["card_head"], r=7))
         elif kind == "diff":                # one line out, one in
             rows = [("-", P["f_hair"], 150), ("+", P["diff_add"], 210)]
             for i, (sg, fill, ln) in enumerate(rows):
@@ -1489,7 +1507,7 @@ def power_block(spec, room):
         cw = width(spec["cap"], "av-bold", 24) + len(spec["cap"]) * 4 + 44
         o.append(rect(M + COL - pad - cw, y + pad, cw, cap_h, P["card"], r=cap_h / 2))
         o.append(txt(M + COL - pad - cw + 22, y + pad + cap_h / 2 + 24 * 0.36, spec["cap"], "av-bold", 24,
-                     P["bg"], ls=4))
+                     P["card_head"], ls=4))
         top = y + pad + cap_h + 22
         k = len(chips)
         for i, (kind, word, pay) in enumerate(chips):     # i = 0 is the base of the stack
@@ -1512,8 +1530,8 @@ def power_block(spec, room):
         # the bar: a white tube round the cells, a terminal nub on top; the cells are the charge, in the
         # logo's violet (round 4: white cells in a white tube read as empty, a 0% battery)
         o.insert(1, rect(tx + 1.5, top - 6 + 1.5, mw - 3, k * pitch - 10 + 12 - 3, "none", r=14,
-                         stroke=P["card"], sw=3))
-        o.insert(1, rect(tx + mw / 2 - 16, top - 16, 32, 10, P["card"], r=3))
+                         stroke=P["line_hi"], sw=3))
+        o.insert(1, rect(tx + mw / 2 - 16, top - 16, 32, 10, P["line_hi"], r=3))
         return o
     return h, draw
 
@@ -1525,26 +1543,28 @@ def loadout_block(items, room):
     pitch = max(76, min(104, (room - handle - 2 * pad - 76) / len(items)))
     h = handle + 2 * pad + 76 + pitch * len(items) - 12
     ns, ps = 33, 30                                  # ability 11 px, payoff 10 px on a 360 feed
+    if THEME == "logo":                              # Inter sets wider than Avenir
+        ns, ps = 32, 29
     name_w = max(width(nm, "av-bold", ns) for _, nm, _ in items)
     def draw(y):
         cy0 = y + handle
         hw = 230
         o = [f'<path d="M{W / 2 - hw / 2:.1f} {cy0 + 6:.1f} V{y + 12:.1f} A12 12 0 0 1 {W / 2 - hw / 2 + 12:.1f} {y:.1f} '
              f'H{W / 2 + hw / 2 - 12:.1f} A12 12 0 0 1 {W / 2 + hw / 2:.1f} {y + 12:.1f} V{cy0 + 6:.1f}" fill="none" '
-             f'stroke="{P["card"]}" stroke-width="14" stroke-linecap="round"/>',
+             f'stroke="{P["line_hi"]}" stroke-width="14" stroke-linecap="round"/>',
              rect(M, cy0, COL, h - handle, P["card"], r=28)]
         sx = M + pad + 34                            # the spine
         top = cy0 + pad
-        o.append(f'<circle cx="{sx}" cy="{top + 34:.1f}" r="34" fill="{P["bg"]}"/>')
+        o.append(f'<circle cx="{sx}" cy="{top + 34:.1f}" r="34" fill="{P["card_head"]}"/>')
         o.append(icon("package", sx, top + 34, 38, P["card"], sw=2.4))
         ry0 = top + 76 + 10
         mids = [ry0 + i * pitch + (pitch - 12) / 2 for i in range(len(items))]
-        o.append(rect(sx - 5, top + 60, 10, mids[-1] - top - 60, P["bg"], r=5))
+        o.append(rect(sx - 5, top + 60, 10, mids[-1] - top - 60, P["card_head"], r=5))
         x0 = sx + 54
         for i, (kind, nm, pay) in enumerate(items):
             ry, sh = ry0 + i * pitch, pitch - 12
             cy = ry + sh / 2
-            o.append(rect(sx, cy - 5, x0 - sx, 10, P["bg"]))
+            o.append(rect(sx, cy - 5, x0 - sx, 10, P["card_head"]))
             o.append(rect(x0, ry, M + COL - pad - x0, sh, P["f_bg"], r=16))
             dr = min(26, sh * 0.36)
             o += disc(kind, x0 + 18 + dr, cy, dr)
@@ -1620,7 +1640,7 @@ def chain_block(label, steps):
         for i, (kind, text, tool) in enumerate(steps):
             cy = mids[i]
             o.append(f'<circle cx="{M + 28}" cy="{cy:.1f}" r="26" fill="{P["card"]}"/>')
-            o.append(txt(M + 28, cy + 12, str(i + 1), "fut", 34, P["bg"], anchor="middle"))
+            o.append(txt(M + 28, cy + 12, str(i + 1), "fut", 34, P["card_head"], anchor="middle"))
             o.append(txt(M + 76, cy + b * 0.36, text, "av-demi", b, P["ink"]))
             tw = width(tool, "av-demi", tag_s) + 84
             tx = M + COL - tw
@@ -1676,7 +1696,7 @@ def plugin_block(label, name, sub):
     h = 98 + (len(lines) - 1) * 36 + ss * DESC + 4      # r6b: r1 under-counted, the sub ran under the ask
     def draw(y):
         o = [f'<circle cx="{M + dr}" cy="{y + dr + 8:.1f}" r="{dr}" fill="{P["card"]}"/>',
-             icon("package", M + dr, y + dr + 8, 46, P["bg"], sw=2.4)]
+             icon("package", M + dr, y + dr + 8, 46, P["card_head"], sw=2.4)]
         x = M + 2 * dr + 26
         o.append(txt(x, y + 17, label.upper(), "av-bold", 22, P["soft"], ls=4))
         o.append(txt(x, y + 58, name, "menlo-b", 38, P["ink"]))
@@ -1694,12 +1714,12 @@ def does_card(label, items, size=29):
     h = pad + 30 + 14 + pitch * len(items) - (pitch - size) + 6 + pad - 8
     def draw(y):
         o = [rect(M, y, COL, h, P["card"], r=24)]
-        o.append(txt(M + pad, y + pad + 22, label.upper(), "av-bold", 24, P["bg"], ls=5))
+        o.append(txt(M + pad, y + pad + 22, label.upper(), "av-bold", 24, P["card_head"], ls=5))
         yy = y + pad + 30 + 14 + size * ASC
         for it in items:
             if width(it, "av-demi", size) > COL - 2 * pad - 50:
                 sys.exit(f"overflow: does '{it}'")
-            o.append(tick(M + pad + 2, yy - size * 0.2, 24, P["bg"], sw=4))
+            o.append(tick(M + pad + 2, yy - size * 0.2, 24, P["card_head"], sw=4))
             o.append(txt(M + pad + 50, yy, it, "av-demi", size, P["card_ink"]))
             yy += pitch
         return o
@@ -1719,15 +1739,15 @@ def main_lane_block(text, pop):
         o.append(txt(M + 26 + pw + 18, y + 22 + 20 + b * 0.36, text, "av-demi", b, P["f_text"]))
         ly = y + lane_h - 32
         o.append(f'<path d="M{M + 30} {ly} H{M + COL - 18} M{M + COL - 34} {ly - 13} L{M + COL - 18} {ly} '
-                 f'L{M + COL - 34} {ly + 13}" fill="none" stroke="{P["card"]}" stroke-width="4" '
+                 f'L{M + COL - 34} {ly + 13}" fill="none" stroke="{P["line_hi"]}" stroke-width="4" '
                  f'stroke-linecap="round" stroke-linejoin="round"/>')
         # your lane: one solid line off the edge (round 4: a dashed rest read as paused); a stop where CI breaks
-        o[-1] = (f'<path d="M{M + 30} {ly} H{M + 60 + 3 * 96}" stroke="{P["card"]}" stroke-width="5" stroke-linecap="round"/>'
-                 f'<path d="M{M + 60 + 3 * 96 + 22} {ly} H{M + COL - 24}" stroke="{P["card"]}" stroke-width="4" '
+        o[-1] = (f'<path d="M{M + 30} {ly} H{M + 60 + 3 * 96}" stroke="{P["line_hi"]}" stroke-width="5" stroke-linecap="round"/>'
+                 f'<path d="M{M + 60 + 3 * 96 + 22} {ly} H{M + COL - 24}" stroke="{P["line_hi"]}" stroke-width="4" '
                  f'stroke-linecap="round"/>'
                  f'<path d="M{M + COL - 34} {ly - 13} L{M + COL - 18} {ly} L{M + COL - 34} {ly + 13}" fill="none" '
-                 f'stroke="{P["card"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
-        o.append(f'<circle cx="{M + 60 + 3 * 96}" cy="{ly}" r="11" fill="{P["card"]}"/>')
+                 f'stroke="{P["line_hi"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(f'<circle cx="{M + 60 + 3 * 96}" cy="{ly}" r="11" fill="{P["line_hi"]}"/>')
         # the pop-up, hanging off the lane at its fourth commit
         py = y + lane_h + gap
         px0 = M + 60 + 3 * 96 - 40
@@ -1735,7 +1755,7 @@ def main_lane_block(text, pop):
         px0 = min(px0, M + COL - pw_)
         o.append(f'<path d="M{px0 + 28} {py + 2} L{px0 + 40} {y + lane_h + 4} L{px0 + 64} {py + 2} Z" fill="{P["card"]}"/>')
         o.append(rect(px0, py, pw_, pop_h, P["card"], r=20))
-        o.append(f'<circle cx="{px0 + 46}" cy="{py + pop_h / 2:.1f}" r="24" fill="{P["bg"]}"/>')
+        o.append(f'<circle cx="{px0 + 46}" cy="{py + pop_h / 2:.1f}" r="24" fill="{P["card_head"]}"/>')
         o.append(icon("alert", px0 + 46, py + pop_h / 2 - 1, 28, P["card"], sw=2.6))
         o.append(txt(px0 + 86, py + pop_h / 2 + 30 * 0.36, pop, "av-bold", 30, P["card_ink"]))
         return o
@@ -1779,7 +1799,7 @@ def bg_lane_block(steps, done):
                     x += chev
                 if t == done:
                     o.append(rect(x, yy, w_, ch, P["card"], r=ch / 2))
-                    o.append(tick(x + 22, yy + ch / 2 + 8, 22, P["bg"], sw=4))
+                    o.append(tick(x + 22, yy + ch / 2 + 8, 22, P["card_head"], sw=4))
                     o.append(txt(x + 58, yy + ch / 2 + cs * 0.36, t, "av-bold", cs, P["card_ink"]))
                 else:
                     o.append(rect(x, yy, w_, ch, P["f_raise"], r=ch / 2, stroke=P["f_hair"], sw=2))
@@ -1868,7 +1888,7 @@ def close():
     ty = yy - 2
     if ty + ts > FOOT_Y - 34:
         sys.exit(f"overflow: close logo ends at {ty + ts}")
-    o.append(rect(M, ty, ts, ts, P["card"], r=36))
+    o.append(rect(M, ty, ts, ts, P["logo_tile"], r=36))
     mh = round(ts * 0.74)
     mw = round(mh * 720 / 917)
     o.append(f'<image x="{M + (ts - mw) / 2:.1f}" y="{ty + (ts - mh) / 2:.1f}" width="{mw}" height="{mh}" '
