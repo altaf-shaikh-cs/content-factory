@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><title>Claude is not a chat box.</title><rect width="1080" height="1350" fill="#FFD43B"/><rect x="80" y="1228" width="920" height="5" fill="#111111" />
+<text x="80" y="1288" xml:space="preserve"><tspan font-family="Avenir Next" font-size="32" font-weight="700" fill="#111111">Altaf Shaikh</tspan><tspan font-family="Avenir Next" font-size="32" font-weight="500" fill="#111111"> @teachmebro</tspan></text>
+<text x="1000" y="1292" font-family="Futura" font-size="44" font-weight="800" font-stretch="condensed" fill="#111111" text-anchor="end" letter-spacing="1" >1 / 7</text>
+<path d="M80 90 H105.92 V126 L92.96 115.92 L80 126 Z" fill="#111111"/>
+<text x="126" y="119" font-family="Avenir Next" font-size="28" font-weight="700" fill="#111111" letter-spacing="6" >SAVE FOR LATER</text>
+<text x="76" y="300" font-family="Futura" font-size="172" font-weight="800" font-stretch="condensed" fill="#111111" >CLAUDE IS</text>
+<text x="76" y="458" font-family="Futura" font-size="172" font-weight="800" font-stretch="condensed" fill="#111111" >NOT A</text>
+<path d="M116 684 L110 738 L184 684" fill="#111111"/>
+<rect x="80" y="502" width="880.6700000000001" height="182" fill="#111111" rx="34" />
+<text x="114" y="654.92" font-family="Futura" font-size="172" font-weight="800" font-stretch="condensed" fill="#FFD43B" >CHAT BOX.</text>
+<text x="80" y="802" font-family="Avenir Next" font-size="44" font-weight="600" fill="#111111" >6 features every developer should learn</text>
+<text x="80" y="858" font-family="Avenir Next" font-size="44" font-weight="600" fill="#111111" >before 2026 ends</text>
+<rect x="0" y="928" width="1080" height="250" fill="#111111" />
+<rect x="414" y="962" width="2" height="182" fill="#3A3A3A" />
+<text x="80" y="1002" font-family="Futura" font-size="40" font-weight="800" font-stretch="condensed" fill="#FFD43B" >01</text>
+<text x="146" y="1002" font-family="Avenir Next" font-size="33" font-weight="600" fill="#FFFFFF" >Claude Code</text>
+<text x="80" y="1068" font-family="Futura" font-size="40" font-weight="800" font-stretch="condensed" fill="#FFD43B" >02</text>
+<text x="146" y="1068" font-family="Avenir Next" font-size="33" font-weight="600" fill="#FFFFFF" >Artifacts</text>
+<text x="80" y="1134" font-family="Futura" font-size="40" font-weight="800" font-stretch="condensed" fill="#FFD43B" >03</text>
+<text x="146" y="1134" font-family="Avenir Next" font-size="33" font-weight="600" fill="#FFFFFF" >Scheduled tasks</text>
+<text x="436" y="1002" font-family="Futura" font-size="40" font-weight="800" font-stretch="condensed" fill="#FFD43B" >04</text>
+<text x="502" y="1002" font-family="Avenir Next" font-size="33" font-weight="600" fill="#FFFFFF" >Connectors</text>
+<text x="436" y="1068" font-family="Futura" font-size="40" font-weight="800" font-stretch="condensed" fill="#FFD43B" >05</text>
+<text x="502" y="1068" font-family="Avenir Next" font-size="33" font-weight="600" fill="#FFFFFF" >Plugins</text>
+<text x="436" y="1134" font-family="Futura" font-size="40" font-weight="800" font-stretch="condensed" fill="#FFD43B" >06</text>
+<text x="502" y="1134" font-family="Avenir Next" font-size="33" font-weight="600" fill="#FFFFFF" >Bonus: background subagents</text></svg>

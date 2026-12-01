@@ -87,11 +87,12 @@ If that branch already has an open PR, or the skill determines there is nothing 
 1. git checkout -b claude/<channel>-<slug>
 2. Stage and commit only the new/changed files with a clear message. Include the run-log row for this run (see below) in this same commit.
 3. Push the branch to origin (the fork): git push -u origin claude/<channel>-<slug>
-4. Open a pull request into the fork's own main for review:
+4. Open a pull request into the fork's own main:
      gh pr create --base main --head claude/<channel>-<slug> \
        --title "content: <channel> — <slug>" \
-       --body "Routine-generated <channel> content. Review and merge into the fork's main; the personal mirror syncs automatically."
-This is a same-repo PR on the fork, which your gh account owns, so it succeeds. Do NOT touch the personal upstream.
+       --body "Routine-generated <channel> content, merged into the fork's main in the same run; the personal mirror syncs automatically."
+5. Merge it in this same run (auto-merge is disabled on the repo): gh pr merge <number> --squash. If it conflicts with main, run `git pull origin main` on the branch, resolve keeping both sides' content, push the branch, then merge. Never leave the PR open; content is read only on the fork's main.
+This is a same-repo PR on the fork, which your gh account owns, so it succeeds. Do NOT touch the personal upstream. Merging is not publishing: never post anything to a platform.
 
 HEARTBEAT — do this on EVERY run, including runs that produce nothing. It is the last thing you do. Append exactly one row to ./runs/<channel>.md following the contract in runs/README.md:
   | <YYYY-MM-DD UTC> | <produced|skipped|blocked|error> | <one short line why> | <link to output or —> |

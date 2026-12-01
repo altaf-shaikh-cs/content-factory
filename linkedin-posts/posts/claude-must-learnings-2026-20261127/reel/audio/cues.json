@@ -1,0 +1,114 @@
+[
+ {
+  "beat": "h1",
+  "t": 2.377,
+  "kind": "sfx",
+  "name": "pop",
+  "what": "the bubble cracks"
+ },
+ {
+  "beat": "1a",
+  "t": 8.722,
+  "kind": "sfx",
+  "name": "whoosh-short",
+  "what": "the header is born"
+ },
+ {
+  "beat": "1b",
+  "t": 27.136,
+  "kind": "sfx",
+  "name": "key-press",
+  "what": "the press on the send control (P7); working pulse to 27.64 s"
+ },
+ {
+  "beat": "2a",
+  "t": 36.653,
+  "kind": "sfx",
+  "name": "whoosh-short",
+  "what": "the header is born"
+ },
+ {
+  "beat": "2b",
+  "t": 51.758,
+  "kind": "sfx",
+  "name": "key-press",
+  "what": "the press on the send control (P7); working pulse to 52.26 s"
+ },
+ {
+  "beat": "3a",
+  "t": 62.752,
+  "kind": "sfx",
+  "name": "whoosh-short",
+  "what": "the header is born"
+ },
+ {
+  "beat": "3b",
+  "t": 85.313,
+  "kind": "sfx",
+  "name": "key-press",
+  "what": "the press on the send control (P7); working pulse to 85.81 s"
+ },
+ {
+  "beat": "4a",
+  "t": 88.723,
+  "kind": "sfx",
+  "name": "whoosh-short",
+  "what": "the header is born"
+ },
+ {
+  "beat": "4b",
+  "t": 103.078,
+  "kind": "sfx",
+  "name": "key-press",
+  "what": "the press on the send control (P7); working pulse to 103.58 s"
+ },
+ {
+  "beat": "5a",
+  "t": 110.261,
+  "kind": "sfx",
+  "name": "whoosh-short",
+  "what": "the header is born"
+ },
+ {
+  "beat": "5t",
+  "t": 133.141,
+  "kind": "sfx",
+  "name": "key-press",
+  "what": "the press on the send control (P7); working pulse to 133.64 s"
+ },
+ {
+  "beat": "6a",
+  "t": 139.9,
+  "kind": "sfx",
+  "name": "whoosh-short",
+  "what": "the header is born"
+ },
+ {
+  "beat": "6b",
+  "t": 154.707,
+  "kind": "sfx",
+  "name": "key-press",
+  "what": "the press on the send control (P7); working pulse to 155.10 s"
+ },
+ {
+  "beat": "o1",
+  "t": 165.51,
+  "kind": "sfx",
+  "name": "pop (quiet)",
+  "what": "the Save tile appears over the dimmed payoff"
+ },
+ {
+  "beat": "o2",
+  "t": 168.327,
+  "kind": "sfx",
+  "name": "pop (quiet)",
+  "what": "the Send tile appears beside Save"
+ },
+ {
+  "beat": "o3",
+  "t": 176.261,
+  "kind": "sfx",
+  "name": "click-soft",
+  "what": "the Follow button is pressed and flips to Following"
+ }
+]

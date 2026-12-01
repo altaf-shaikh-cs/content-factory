@@ -8,8 +8,8 @@
 The **fork** `altaf-shaikh-cs/content-factory` is the single integration point:
 
 - Cloud routines generate content on the fork and open **within-fork PRs**
-  (`claude/<channel>-<slug>` -> fork `main`) for review.
-- You review + merge those PRs **on the fork**.
+  (`claude/<channel>-<slug>` -> fork `main`).
+- Each run merges its own PR **on the fork** in the same run; none waits for review.
 - Code/config changes are pushed to the fork via `scripts/deploy-code.sh`.
 
 The personal repo `altafshaikh/content-factory` is a **downstream mirror**.

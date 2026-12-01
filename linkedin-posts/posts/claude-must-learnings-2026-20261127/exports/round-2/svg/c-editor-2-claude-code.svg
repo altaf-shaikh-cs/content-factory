@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><title>Claude is not a chat box.</title><rect width="1080" height="1350" fill="#17181B"/><rect x="0" y="0" width="1080" height="92" fill="#0E0F11" />
+<rect x="0" y="0" width="396.21000000000004" height="92" fill="#17181B" />
+<rect x="0" y="0" width="396.21000000000004" height="5" fill="#F5A524" />
+<text x="40" y="58" font-family="Space Mono" font-size="30" font-weight="400" fill="#ECEAE4" >01-claude-code.md</text>
+<rect x="0" y="1262" width="1080" height="88" fill="#F5A524" />
+<text x="40" y="1318" xml:space="preserve"><tspan font-family="Space Mono" font-size="30" font-weight="700" fill="#0E0F11">Altaf Shaikh</tspan><tspan font-family="Space Mono" font-size="30" font-weight="400" fill="#0E0F11"> @teachmebro</tspan></text>
+<text x="1040" y="1318" font-family="Space Mono" font-size="30" font-weight="700" fill="#0E0F11" text-anchor="end" >2 / 7</text>
+<text x="92" y="206" font-family="Space Mono" font-size="26" font-weight="400" fill="#6A6E78" text-anchor="end" >1</text>
+<text x="132" y="206" font-family="Space Mono" font-size="80" font-weight="700" fill="#F5A524" >#</text>
+<text x="205.9" y="206" font-family="Space Mono" font-size="80" font-weight="700" fill="#ECEAE4" >Claude Code</text>
+<text x="92" y="270" font-family="Space Mono" font-size="26" font-weight="400" fill="#6A6E78" text-anchor="end" >2</text>
+<text x="92" y="340" font-family="Space Mono" font-size="26" font-weight="400" fill="#6A6E78" text-anchor="end" >3</text>
+<rect x="132" y="300" width="6" height="108" fill="#F5A524" />
+<text x="166" y="340" font-family="Avenir Next" font-size="44" font-weight="500" fill="#ECEAE4" >Reads your repo, edits the files, runs the</text>
+<text x="166" y="396" font-family="Avenir Next" font-size="44" font-weight="500" fill="#ECEAE4" >commands.</text>
+<text x="92" y="460" font-family="Space Mono" font-size="26" font-weight="400" fill="#6A6E78" text-anchor="end" >4</text>
+<text x="92" y="522" font-family="Space Mono" font-size="26" font-weight="400" fill="#6A6E78" text-anchor="end" >5</text>
+<text x="132" y="522" font-family="Space Mono" font-size="36" font-weight="700" fill="#F5A524" >-</text>
+<text x="178" y="522" xml:space="preserve"><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE">Terminal,</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> VS</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> Code,</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> JetBrains,</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> desktop</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> and</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> web</tspan></text>
+<text x="92" y="584" font-family="Space Mono" font-size="26" font-weight="400" fill="#6A6E78" text-anchor="end" >6</text>
+<text x="132" y="584" font-family="Space Mono" font-size="36" font-weight="700" fill="#F5A524" >-</text>
+<text x="178" y="584" xml:space="preserve"><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE">Connect</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> Chrome</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> and</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> it</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> checks</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> the</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> page</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> it</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> built</tspan></text>
+<text x="92" y="646" font-family="Space Mono" font-size="26" font-weight="400" fill="#6A6E78" text-anchor="end" >7</text>
+<text x="132" y="646" font-family="Space Mono" font-size="36" font-weight="700" fill="#F5A524" >-</text>
+<text x="178" y="646" xml:space="preserve"><tspan font-family="Space Mono" font-size="32" font-weight="700" fill="#F5A524">/context</tspan><tspan font-family="Space Mono" font-size="32" font-weight="700" fill="#F5A524"> /mcp</tspan><tspan font-family="Space Mono" font-size="32" font-weight="700" fill="#F5A524"> /tasks:</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> context,</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> connectors</tspan></text>
+<text x="178" y="694" xml:space="preserve"><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE">and</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> background</tspan><tspan font-family="Avenir Next" font-size="37" font-weight="500" fill="#C9C6BE"> jobs</tspan></text>
+<rect x="0" y="758" width="1080" height="504" fill="#0E0F11" />
+<rect x="0" y="758" width="1080" height="343" fill="#0E0F11" />
+<rect x="0" y="818" width="1080" height="2" fill="#2A2C31" />
+<text x="132" y="797.68" font-family="Space Mono" font-size="24" font-weight="400" fill="#B4B6BC" letter-spacing="2" >TERMINAL</text>
+<text x="132" y="880.8" xml:space="preserve"><tspan font-family="Space Mono" font-size="31" font-weight="700" fill="#F5A524">&gt;</tspan><tspan font-family="Space Mono" font-size="31" font-weight="400" fill="#ECEAE4"> fix the failing signup test</tspan></text>
+<circle cx="140.68" cy="916.26" r="6.2" fill="#F5A524"/>
+<text x="161.45" y="926.8" xml:space="preserve"><tspan font-family="Space Mono" font-size="31" font-weight="700" fill="#ECEAE4">Read</tspan><tspan font-family="Space Mono" font-size="31" font-weight="400" fill="#B4B6BC">(src/signup.ts)</tspan></text>
+<circle cx="140.68" cy="962.26" r="6.2" fill="#F5A524"/>
+<text x="161.45" y="972.8" xml:space="preserve"><tspan font-family="Space Mono" font-size="31" font-weight="700" fill="#ECEAE4">Edit</tspan><tspan font-family="Space Mono" font-size="31" font-weight="400" fill="#B4B6BC">(src/signup.ts)</tspan></text>
+<circle cx="140.68" cy="1008.26" r="6.2" fill="#F5A524"/>
+<text x="161.45" y="1018.8" xml:space="preserve"><tspan font-family="Space Mono" font-size="31" font-weight="700" fill="#ECEAE4">Bash</tspan><tspan font-family="Space Mono" font-size="31" font-weight="400" fill="#B4B6BC">(npm test)</tspan></text>
+<path d="M133 1056.3680000000002 L139.2496 1062.7912000000001 L150.36 1049.424" fill="none" stroke="#7FD68B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="161.45" y="1064.8" font-family="Space Mono" font-size="31" font-weight="700" fill="#7FD68B" >tests passed</text>
+<rect x="0" y="758" width="1080" height="2" fill="#2A2C31" />
+<rect x="132" y="816" width="128.63" height="4" fill="#F5A524" /></svg>

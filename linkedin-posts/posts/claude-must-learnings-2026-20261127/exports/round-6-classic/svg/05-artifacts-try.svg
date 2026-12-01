@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><title>Artifacts</title><defs><pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0 H0 V54" fill="none" stroke="#8445EF" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1350" fill="#7C3AED"/><rect width="1080" height="1350" fill="url(#g)"/><rect x="80.0" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="152.1" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="212.3" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="284.4" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="344.6" y="44.0" width="54.1" height="8.0" fill="#FFFFFF" rx="4"/>
+<rect x="416.7" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="476.9" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="549.0" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="609.1" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="681.3" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="741.4" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="813.6" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="873.7" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="945.9" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="80.0" y="1228.0" width="920.0" height="3.0" fill="#FFFFFF"/>
+<text x="80.0" y="1290.0" xml:space="preserve"><tspan font-family="Avenir Next" font-size="32" font-weight="700" fill="#FFFFFF">Altaf Shaikh</tspan><tspan font-family="Avenir Next" font-size="32" font-weight="500" fill="#EDE7FF">  @teachmebro</tspan></text>
+<circle cx="970" cy="1278" r="30" fill="none" stroke="#FFFFFF" stroke-width="4"/><path d="M957.4 1278 H982.0 M972.4 1268.4 L982.6 1278 L972.4 1287.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="916.0" y="1294.0" font-family="Futura" font-size="44" font-weight="800" font-stretch="condensed" fill="#FFFFFF" text-anchor="end" letter-spacing="1" xml:space="preserve">5 / 14</text>
+<rect x="80.0" y="92.0" width="265.8" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="106.0" y="127.4" font-family="Avenir Next" font-size="26" font-weight="700" fill="#7C3AED" letter-spacing="5" xml:space="preserve">FEATURE 02</text>
+<rect x="704.7" y="93.5" width="293.8" height="49.0" fill="none" rx="24.5" stroke="#FFFFFF" stroke-width="3"/>
+<text x="725.2" y="126.6" font-family="Avenir Next" font-size="24" font-weight="700" fill="#FFFFFF" letter-spacing="4" xml:space="preserve">LEARN</text>
+<rect x="853.7" y="92.0" width="146.3" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="875.7" y="126.6" font-family="Avenir Next" font-size="24" font-weight="700" fill="#7C3AED" letter-spacing="4" xml:space="preserve">TRY IT</text>
+<text x="76.0" y="231.0" font-family="Futura" font-size="78" font-weight="800" font-stretch="condensed" fill="#FFFFFF" xml:space="preserve">ARTIFACTS</text>
+<rect x="80.0" y="283.0" width="920.0" height="620.0" fill="#2E1065" rx="24"/>
+<g transform="translate(110.0 314.0) scale(1.2500)" fill="none" stroke="#C4B5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15 A2 2 0 0 1 19 17 H8 L3.5 21 V5 A2 2 0 0 1 5.5 3 H19 A2 2 0 0 1 21 5 Z"/></g>
+<text x="154.0" y="339.0" font-family="Avenir Next" font-size="28" font-weight="700" fill="#C4B5FD" xml:space="preserve">Just ask Claude</text>
+<rect x="110.0" y="365.0" width="860.0" height="239.0" fill="#3D1A7A" rx="20" stroke="#4A2390" stroke-width="2"/>
+<text x="136.0" y="416.1" font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF" xml:space="preserve">Here’s a CSV of 90 days of CI builds: date, branch,</text>
+<text x="136.0" y="460.1" font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF" xml:space="preserve">minutes, status. Make it a dashboard: build time</text>
+<text x="136.0" y="504.1" font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF" xml:space="preserve">trend, pass rate, slowest branches, filter by branch.</text>
+<g transform="translate(135.0 547.0) scale(1.2500)" fill="none" stroke="#C4B5FD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V19 M5 12 H19"/></g>
+<circle cx="924.0" cy="562.0" r="26.0" fill="#FFFFFF"/>
+<g transform="translate(909.0 547.0) scale(1.2500)" fill="none" stroke="#2E1065" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 V5 M5.5 11.5 L12 5 L18.5 11.5"/></g>
+<rect x="110.0" y="624.0" width="860.0" height="255.0" fill="#FFFFFF" rx="18"/>
+<text x="134.0" y="662.0" font-family="Avenir Next" font-size="26" font-weight="700" fill="#2E1065" xml:space="preserve">CI builds, last 90 days</text>
+<rect x="436.4" y="640.0" width="94.0" height="30.0" fill="none" rx="15" stroke="#6D5BA8" stroke-width="2"/>
+<text x="483.4" y="661.0" font-family="Avenir Next" font-size="19" font-weight="600" fill="#6D5BA8" text-anchor="middle" xml:space="preserve">Artifact</text>
+<rect x="852.3" y="638.0" width="93.7" height="34.0" fill="#7C3AED" rx="17"/>
+<text x="899.2" y="662.0" font-family="Avenir Next" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">Share</text>
+<rect x="110.0" y="680.0" width="860.0" height="2.0" fill="#EDE7FF"/>
+<rect x="134.0" y="698.0" width="250.0" height="45.7" fill="#EDE7FF" rx="12"/>
+<text x="150.0" y="727.8" font-family="Avenir Next" font-size="19" font-weight="600" fill="#6D5BA8" xml:space="preserve">Builds</text>
+<text x="368.0" y="731.8" font-family="Avenir Next" font-size="30" font-weight="700" fill="#2E1065" text-anchor="end" xml:space="preserve">1,284</text>
+<rect x="134.0" y="755.7" width="250.0" height="45.7" fill="#EDE7FF" rx="12"/>
+<text x="150.0" y="785.5" font-family="Avenir Next" font-size="19" font-weight="600" fill="#6D5BA8" xml:space="preserve">Pass rate</text>
+<text x="368.0" y="789.5" font-family="Avenir Next" font-size="30" font-weight="700" fill="#2E1065" text-anchor="end" xml:space="preserve">92%</text>
+<rect x="134.0" y="813.3" width="250.0" height="45.7" fill="#EDE7FF" rx="12"/>
+<text x="150.0" y="843.2" font-family="Avenir Next" font-size="19" font-weight="600" fill="#6D5BA8" xml:space="preserve">Median</text>
+<text x="368.0" y="847.2" font-family="Avenir Next" font-size="30" font-weight="700" fill="#2E1065" text-anchor="end" xml:space="preserve">7.4 min</text>
+<rect x="408.0" y="698.0" width="160.9" height="36.0" fill="none" rx="9" stroke="#6D5BA8" stroke-width="2"/>
+<text x="422.0" y="723.0" font-family="Avenir Next" font-size="20" font-weight="600" fill="#2E1065" xml:space="preserve">Branch: all</text>
+<g transform="translate(537.9 707.0) scale(0.7500)" fill="none" stroke="#2E1065" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10 L12 15 L17 10"/></g>
+<rect x="580.9" y="698.0" width="150.4" height="36.0" fill="#EDE7FF" rx="18.0"/>
+<text x="656.2" y="723.0" font-family="Avenir Next" font-size="20" font-weight="600" fill="#2E1065" text-anchor="middle" xml:space="preserve">Last 90 days</text>
+<text x="946.0" y="723.0" font-family="Avenir Next" font-size="20" font-weight="600" fill="#6D5BA8" text-anchor="end" xml:space="preserve">sample data</text>
+<text x="408.0" y="768.0" font-family="Avenir Next" font-size="19" font-weight="600" fill="#6D5BA8" xml:space="preserve">Build minutes by week</text>
+<rect x="408.0" y="859.0" width="255.0" height="2.0" fill="#EDE7FF"/>
+<path d="M414.0 859.0 L414.0 840.5 L434.2 836.3 L454.5 832.1 L474.8 825.9 L495.0 821.7 L515.2 813.3 L535.5 807.1 L555.8 798.7 L576.0 792.4 L596.2 788.2 L616.5 805.0 L636.8 821.7 L657.0 830.0 L657.0 859.0 Z" fill="#EDE7FF"/>
+<path d="M414.0 840.5 L434.2 836.3 L454.5 832.1 L474.8 825.9 L495.0 821.7 L515.2 813.3 L535.5 807.1 L555.8 798.7 L576.0 792.4 L596.2 788.2 L616.5 805.0 L636.8 821.7 L657.0 830.0" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="657.0" cy="830.0" r="6" fill="#7C3AED"/>
+<rect x="677.0" y="752.0" width="2.0" height="107.0" fill="#EDE7FF"/>
+<text x="691.0" y="768.0" font-family="Avenir Next" font-size="19" font-weight="600" fill="#6D5BA8" xml:space="preserve">Slowest branches</text>
+<text x="691.0" y="797.4" font-family="Menlo" font-size="15" font-weight="700" fill="#2E1065" xml:space="preserve">feature/search</text>
+<rect x="831.8" y="785.4" width="114.2" height="14.0" fill="#7C3AED" rx="4"/>
+<text x="691.0" y="818.1" font-family="Menlo" font-size="15" font-weight="700" fill="#2E1065" xml:space="preserve">release/2.4</text>
+<rect x="831.8" y="806.1" width="93.6" height="14.0" fill="#7C3AED" rx="4"/>
+<text x="691.0" y="838.9" font-family="Menlo" font-size="15" font-weight="700" fill="#2E1065" xml:space="preserve">main</text>
+<rect x="831.8" y="826.9" width="75.4" height="14.0" fill="#7C3AED" rx="4"/>
+<text x="691.0" y="859.6" font-family="Menlo" font-size="15" font-weight="700" fill="#2E1065" xml:space="preserve">fix/cache</text>
+<rect x="831.8" y="847.6" width="59.4" height="14.0" fill="#7C3AED" rx="4"/>
+<rect x="80.0" y="937.0" width="920.0" height="239.0" fill="#FFFFFF" rx="24"/>
+<text x="114.0" y="995.0" font-family="Avenir Next" font-size="26" font-weight="700" fill="#7C3AED" letter-spacing="5" xml:space="preserve">GOTCHA</text>
+<text x="114.0" y="1044.1" xml:space="preserve"><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">Artifacts</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">start</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">private.</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">Share</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">one</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">that</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">calls</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">Claude</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">and</tspan></text>
+<text x="114.0" y="1088.1" xml:space="preserve"><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">the</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">usage</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">counts</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">against</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">each</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">viewer’s</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">own</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">plan,</tspan></text>
+<text x="114.0" y="1132.1" xml:space="preserve"><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">not</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#2E1065">yours.</tspan></text></svg>

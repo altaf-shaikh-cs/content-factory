@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Four",
+    "start": 0.18,
+    "end": 0.48,
+    "id": "w0"
+  },
+  {
+    "text": "connectors.",
+    "start": 0.48,
+    "end": 1.72,
+    "id": "w1"
+  },
+  {
+    "text": "Each",
+    "start": 1.76,
+    "end": 1.98,
+    "id": "w2"
+  },
+  {
+    "text": "one",
+    "start": 2.03,
+    "end": 2.25,
+    "id": "w3"
+  },
+  {
+    "text": "is",
+    "start": 2.25,
+    "end": 2.4,
+    "id": "w4"
+  },
+  {
+    "text": "another",
+    "start": 2.4,
+    "end": 2.84,
+    "id": "w5"
+  },
+  {
+    "text": "infinity",
+    "start": 2.98,
+    "end": 3.54,
+    "id": "w6"
+  },
+  {
+    "text": "stone.",
+    "start": 3.54,
+    "end": 4.18,
+    "id": "w7"
+  },
+  {
+    "text": "Claude",
+    "start": 4.36,
+    "end": 4.62,
+    "id": "w8"
+  },
+  {
+    "text": "knows",
+    "start": 4.62,
+    "end": 4.98,
+    "id": "w9"
+  },
+  {
+    "text": "your",
+    "start": 4.98,
+    "end": 5.23,
+    "id": "w10"
+  },
+  {
+    "text": "whole",
+    "start": 5.25,
+    "end": 5.45,
+    "id": "w11"
+  },
+  {
+    "text": "stack.",
+    "start": 5.94,
+    "end": 6.15,
+    "id": "w12"
+  }
+]

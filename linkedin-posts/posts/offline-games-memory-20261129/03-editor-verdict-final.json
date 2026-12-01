@@ -1,0 +1,19 @@
+{
+  "round": 2,
+  "variants_reviewed": ["A-revised"],
+  "status": "approved",
+  "winner": "A",
+  "why_winner": "The revision keeps A's recognisable opening and plain voice and now gives the reader something to do (the self-check) plus one takeaway, without turning into a list of lessons. No em dashes, no hashtags, no 'here's the thing' cadence.",
+  "scores": {
+    "A": { "hook_strength": 8, "authenticity": 9, "readability": 9, "plan_compliance": 10, "cta_clarity": 9, "avg": 9.0 }
+  },
+  "runner_up_notes": {},
+  "issues": [
+    {
+      "type": "too_long",
+      "severity": "low",
+      "description": "276 words, 16 over the 260 target. Every remaining line carries one of Altaf's own facts, so nothing was cut to hit the number.",
+      "action": "Optional: drop 'Most people could.' or 'So I only talk about those.' if Altaf wants it tighter."
+    }
+  ]
+}

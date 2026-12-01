@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><title>Plugins</title><defs><pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0 H0 V54" fill="none" stroke="#8445EF" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1350" fill="#7C3AED"/><rect width="1080" height="1350" fill="url(#g)"/><rect x="80.0" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="152.1" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="212.3" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="284.4" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="344.6" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="416.7" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="476.9" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="549.0" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="609.1" y="44.0" width="54.1" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="681.3" y="44.0" width="54.1" height="8.0" fill="#FFFFFF" rx="4"/>
+<rect x="741.4" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="813.6" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="873.7" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="945.9" y="44.0" width="54.1" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="80.0" y="1228.0" width="920.0" height="3.0" fill="#FFFFFF"/>
+<text x="80.0" y="1290.0" xml:space="preserve"><tspan font-family="Avenir Next" font-size="32" font-weight="700" fill="#FFFFFF">Altaf Shaikh</tspan><tspan font-family="Avenir Next" font-size="32" font-weight="500" fill="#EDE7FF">  @teachmebro</tspan></text>
+<circle cx="970" cy="1278" r="30" fill="none" stroke="#FFFFFF" stroke-width="4"/><path d="M957.4 1278 H982.0 M972.4 1268.4 L982.6 1278 L972.4 1287.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="916.0" y="1294.0" font-family="Futura" font-size="44" font-weight="800" font-stretch="condensed" fill="#FFFFFF" text-anchor="end" letter-spacing="1" xml:space="preserve">10 / 14</text>
+<rect x="80.0" y="92.0" width="265.8" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="106.0" y="127.4" font-family="Avenir Next" font-size="26" font-weight="700" fill="#7C3AED" letter-spacing="5" xml:space="preserve">FEATURE 05</text>
+<rect x="704.7" y="93.5" width="293.8" height="49.0" fill="none" rx="24.5" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="703.2" y="92.0" width="150.5" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="725.2" y="126.6" font-family="Avenir Next" font-size="24" font-weight="700" fill="#7C3AED" letter-spacing="4" xml:space="preserve">LEARN</text>
+<text x="875.7" y="126.6" font-family="Avenir Next" font-size="24" font-weight="700" fill="#FFFFFF" letter-spacing="4" xml:space="preserve">TRY IT</text>
+<text x="76.0" y="256.0" font-family="Futura" font-size="112" font-weight="800" font-stretch="condensed" fill="#FFFFFF" xml:space="preserve">PLUGINS</text>
+<text x="80.0" y="335.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#FFFFFF" xml:space="preserve">A</text>
+<text x="129.0" y="335.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#FFFFFF" xml:space="preserve">connector</text>
+<text x="370.0" y="335.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#FFFFFF" xml:space="preserve">gives</text>
+<text x="501.0" y="335.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#FFFFFF" xml:space="preserve">Claude</text>
+<text x="675.0" y="335.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#FFFFFF" xml:space="preserve">a</text>
+<text x="714.0" y="335.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#FFFFFF" xml:space="preserve">tool.</text>
+<rect x="70.0" y="356.9" width="620.0" height="58.8" fill="#FFFFFF" rx="8"/>
+<text x="80.0" y="399.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#7C3AED" xml:space="preserve">A</text>
+<text x="129.0" y="399.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#7C3AED" xml:space="preserve">plugin</text>
+<text x="287.0" y="399.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#7C3AED" xml:space="preserve">gives</text>
+<text x="418.0" y="399.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#7C3AED" xml:space="preserve">it</text>
+<text x="460.0" y="399.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#7C3AED" xml:space="preserve">a</text>
+<text x="499.0" y="399.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#7C3AED" xml:space="preserve">skill</text>
+<text x="599.0" y="399.0" font-family="Avenir Next" font-size="49" font-weight="600" fill="#7C3AED" xml:space="preserve">set.</text>
+<rect x="80.0" y="452.7" width="6.0" height="145.5" fill="#FFFFFF" rx="3"/>
+<text x="110.0" y="481.9" xml:space="preserve"><tspan font-family="Avenir Next" font-size="41" font-weight="700" fill="#FFFFFF">Why</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="700" fill="#FFFFFF">you</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="700" fill="#FFFFFF">care:</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">Packed</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">by</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">someone</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">who</tspan></text>
+<text x="110.0" y="534.9" xml:space="preserve"><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">already</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">solved</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">it.</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">One</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">install,</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">and</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">your</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">team</tspan></text>
+<text x="110.0" y="587.9" xml:space="preserve"><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">runs</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">the</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">same</tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="41" font-weight="500" fill="#FFFFFF">setup.</tspan></text>
+<path d="M425.0 672.2 V644.2 A12 12 0 0 1 437.0 632.2 H643.0 A12 12 0 0 1 655.0 644.2 V672.2" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+<rect x="80.0" y="666.2" width="920.0" height="506.8" fill="#FFFFFF" rx="28"/>
+<circle cx="142" cy="728.2" r="34" fill="#7C3AED"/>
+<g transform="translate(123.0 709.2) scale(1.5833)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5 L12 2.8 L3 7.5 V16.5 L12 21.2 L21 16.5 Z"/><path d="M3 7.5 L12 12.2 L21 7.5 M12 12.2 V21.2 M7.5 5.2 L16.5 9.9"/></g>
+<rect x="137.0" y="754.2" width="10.0" height="368.2" fill="#7C3AED" rx="5"/>
+<rect x="142.0" y="807.8" width="54.0" height="10.0" fill="#7C3AED"/>
+<rect x="196.0" y="780.2" width="776.0" height="65.4" fill="#2E1065" rx="16"/>
+<circle cx="237.5" cy="812.8" r="23.532479999999993" fill="#FFFFFF"/>
+<g transform="translate(222.2 797.5) scale(1.2747)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="M14.5 7.5 L9.5 16.5"/></g>
+<text x="281.1" y="824.7" font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF" xml:space="preserve">Commands</text>
+<text x="515.2" y="823.6" font-family="Avenir Next" font-size="30" font-weight="500" fill="#EDE7FF" xml:space="preserve">one word, whole workflow</text>
+<path d="M920.0 809.1 L929.4 818.8 L946.0 798.7" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142.0" y="885.2" width="54.0" height="10.0" fill="#7C3AED"/>
+<rect x="196.0" y="857.5" width="776.0" height="65.4" fill="#2E1065" rx="16"/>
+<circle cx="237.5" cy="890.2" r="23.532479999999993" fill="#FFFFFF"/>
+<g transform="translate(222.2 874.9) scale(1.2747)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 V5 A2 2 0 0 1 6 3 H20 V17 H6 A2 2 0 0 0 4 19 A2 2 0 0 0 6 21 H20 V17"/><path d="M9 7.5 H15"/></g>
+<text x="281.1" y="902.1" font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF" xml:space="preserve">Skills</text>
+<text x="515.2" y="901.0" font-family="Avenir Next" font-size="30" font-weight="500" fill="#EDE7FF" xml:space="preserve">know-how on demand</text>
+<path d="M920.0 886.5 L929.4 896.1 L946.0 876.1" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142.0" y="962.6" width="54.0" height="10.0" fill="#7C3AED"/>
+<rect x="196.0" y="934.9" width="776.0" height="65.4" fill="#2E1065" rx="16"/>
+<circle cx="237.5" cy="967.6" r="23.532479999999993" fill="#FFFFFF"/>
+<g transform="translate(222.2 952.3) scale(1.2747)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20 A6.5 6.5 0 0 1 15.5 20"/><path d="M15.5 4.6 A3.5 3.5 0 0 1 15.5 11.4 M18 14.2 A6.5 6.5 0 0 1 21.5 20"/></g>
+<text x="281.1" y="979.5" font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF" xml:space="preserve">Subagents</text>
+<text x="515.2" y="978.4" font-family="Avenir Next" font-size="30" font-weight="500" fill="#EDE7FF" xml:space="preserve">specialists on call</text>
+<path d="M920.0 963.9 L929.4 973.5 L946.0 953.5" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142.0" y="1039.9" width="54.0" height="10.0" fill="#7C3AED"/>
+<rect x="196.0" y="1012.3" width="776.0" height="65.4" fill="#2E1065" rx="16"/>
+<circle cx="237.5" cy="1044.9" r="23.532479999999993" fill="#FFFFFF"/>
+<g transform="translate(222.2 1029.7) scale(1.2747)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 L20.5 6 L17 9.5"/><path d="M3.5 11.5 V10 A4 4 0 0 1 7.5 6 H20.5"/><path d="M7 21.5 L3.5 18 L7 14.5"/><path d="M20.5 12.5 V14 A4 4 0 0 1 16.5 18 H3.5"/></g>
+<text x="281.1" y="1056.8" font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF" xml:space="preserve">Hooks</text>
+<text x="515.2" y="1055.7" font-family="Avenir Next" font-size="30" font-weight="500" fill="#EDE7FF" xml:space="preserve">runs every time</text>
+<path d="M920.0 1041.2 L929.4 1050.9 L946.0 1030.8" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142.0" y="1117.3" width="54.0" height="10.0" fill="#7C3AED"/>
+<rect x="196.0" y="1089.6" width="776.0" height="65.4" fill="#2E1065" rx="16"/>
+<circle cx="237.5" cy="1122.3" r="23.532479999999993" fill="#FFFFFF"/>
+<g transform="translate(222.2 1107.0) scale(1.2747)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5 V17 M9 8 V2.5 M15 8 V2.5"/><path d="M18 8 V12 A5 5 0 0 1 13 17 H11 A5 5 0 0 1 6 12 V8 Z"/></g>
+<text x="281.1" y="1134.2" font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF" xml:space="preserve">MCP servers</text>
+<text x="515.2" y="1133.1" font-family="Avenir Next" font-size="30" font-weight="500" fill="#EDE7FF" xml:space="preserve">tools come wired</text>
+<path d="M920.0 1118.6 L929.4 1128.2 L946.0 1108.2" fill="none" stroke="#FFFFFF" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/></svg>
