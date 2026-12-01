@@ -14,6 +14,8 @@ An Instagram Reels factory. It answers two questions every run:
 
 This is the Instagram sibling of `x-growth-agent` and `linkedin-growth-agent`. The factory mechanics are shared (immutable `../raw-ideas/`, per-channel `TODO.md` ledger, save-every-handoff, no emojis, strip company/tool names, never invent stats, read-only cross-channel signal). **Where this file is silent, the X skill's structure applies; where it speaks, Instagram wins.**
 
+**Rendering a Reel from a carousel (voiced, motion graphics) is a separate flow: follow [`linkedin-posts/formats/carousel-playbook.md` §12](../../../linkedin-posts/formats/carousel-playbook.md), base v1 (2026-11-30).** It runs coverage audit, reference learning, script and voice, a one-beat pilot, the storyboard gate, one render, the checks, and the posting pack. This skill scripts reels from ideas; it does not replace that flow.
+
 **Default scriptwriter angles per reel: 3 (Demo/how-to · Hot-take/POV · Story/build-in-public). Override with `/instagram-reels-agent 2` to drop the third angle. Max 3.**
 
 ---

@@ -1,0 +1,56 @@
+[
+  {
+    "text": "To",
+    "start": 0.03,
+    "end": 0.27,
+    "id": "w0"
+  },
+  {
+    "text": "artifacts,",
+    "start": 0.27,
+    "end": 1.66,
+    "id": "w1"
+  },
+  {
+    "text": "ask",
+    "start": 1.66,
+    "end": 1.77,
+    "id": "w2"
+  },
+  {
+    "text": "for",
+    "start": 1.91,
+    "end": 2.07,
+    "id": "w3"
+  },
+  {
+    "text": "a",
+    "start": 2.07,
+    "end": 2.18,
+    "id": "w4"
+  },
+  {
+    "text": "thing",
+    "start": 2.18,
+    "end": 2.5,
+    "id": "w5"
+  },
+  {
+    "text": "not",
+    "start": 2.5,
+    "end": 2.68,
+    "id": "w6"
+  },
+  {
+    "text": "an",
+    "start": 2.73,
+    "end": 2.85,
+    "id": "w7"
+  },
+  {
+    "text": "answer.",
+    "start": 2.85,
+    "end": 3.31,
+    "id": "w8"
+  }
+]
