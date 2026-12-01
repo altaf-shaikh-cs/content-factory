@@ -31,6 +31,7 @@ _(none)_
 ## Done
 
 - [x] 009-anthropic-multi-agent-research-system.md → [posts/multi-agent-research-system/final-post.md](./posts/multi-agent-research-system/final-post.md) — 2026-09-03
+- [x] claude-autoclassifier.md → [posts/claude-autoclassifier/final-post.md](./posts/claude-autoclassifier/final-post.md) — 2026-08-27
 - [x] 008-andrew-ng-four-software-skills-2026.md → [posts/andrew-ng-four-software-skills-2026/final-post.md](./posts/andrew-ng-four-software-skills-2026/final-post.md) — 2026-08-20
 - [x] The Four Claude Features That Turn AI From Toy to Tool.pdf → source material for `006-claude-four-building-blocks-skills-plugins-projects-artifacts.md`, already produced: [posts/claude-four-building-blocks-skills-plugins-projects-artifacts/final-post.md](./posts/claude-four-building-blocks-skills-plugins-projects-artifacts/final-post.md) — 2026-08-14 (marked, not separately produced)
 - [x] (6) Anatoli Kopadze on X_ _Loops explained_ Claude, GPT, Mira and what actually works_ _ X.pdf → source material for `005-loops-explained-prompt-vs-loop-agent-anatomy.md`, already produced: [posts/loops-explained-prompt-vs-loop-agent-anatomy/final-post.md](./posts/loops-explained-prompt-vs-loop-agent-anatomy/final-post.md) — 2026-08-14 (marked, not separately produced)
