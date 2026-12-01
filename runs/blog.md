@@ -12,6 +12,7 @@ Append-only heartbeat, one row per run of `blog-writer-agent`, including runs th
 | 2026-08-11 | produced | claude-code-auto-mode-classifier (PR #34, merged) | [posts/claude-code-auto-mode-classifier](../blog-post/posts/claude-code-auto-mode-classifier/) |
 | 2026-08-11 | produced | five-rung-ai-automation-ladder (PR #35, still open) | — |
 | 2026-08-15 | seeded | Log created. Rows before this date are reconstructed from git history and PRs, not written by the agent | — |
+| 2026-08-20 | produced | andrew-ng-four-software-skills-2026 (branch pushed, PR opening) | [posts/andrew-ng-four-software-skills-2026](../blog-post/posts/andrew-ng-four-software-skills-2026/) |
 | 2026-08-21 | skipped | Queue empty: 007-five-rung-ai-automation-ladder (PR #35, open) and 008-andrew-ng-four-software-skills-2026 (PR #38, open) already in flight, all other raw ideas already Done | — |
 | 2026-08-22 | skipped | Queue empty: same two ideas still in flight (PR #35, PR #38), no new raw ideas added | — |
 | 2026-08-23 | skipped | Queue empty: 007-five-rung-ai-automation-ladder (PR #35, open) and 008-andrew-ng-four-software-skills-2026 (PR #38, open) still in flight, no new raw ideas added | — |
