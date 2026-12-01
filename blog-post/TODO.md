@@ -10,6 +10,8 @@ _(none — every current raw idea is either Done below, In Progress, or already 
 
 _(none)_
 
+**Note (2026-09-06 run):** checked open PRs on the fork (`altaf-shaikh-cs/content-factory`, state=open): #39, #38, #36 (linkedin, not ours), #35 — none cover `token-usage-spike.md`, which was added to `../raw-ideas/` since the last run. Picked it as the next item, ran the full 5-phase pipeline into `posts/token-usage-spike/`, and generated `blog-hero.svg` via `/image-gen-agent` (diagram-explainer style; PNG export skipped, `rsvg-convert` unavailable in this environment). Opened `claude/blog-token-usage-spike` for review.
+
 **Note (2026-09-05 run):** checked open PRs on the fork (`altaf-shaikh-cs/content-factory`, state=open). Same three open PRs as prior runs: #39 (`claude/blog-claude-autoclassifier`, covers `claude-autoclassifier.md`), #38 (`claude/blog-andrew-ng-four-software-skills-2026`, covers `008-andrew-ng-four-software-skills-2026.md`), and #35 (`claude/blog-five-rung-ai-automation-ladder`, covers `007-five-rung-ai-automation-ladder.md`). No new files added to `../raw-ideas/` since the last run. Every raw idea is already in Done below or covered by an open PR. Queue is empty. No branch or PR created this run.
 
 **Note (2026-09-03 run):** checked open PRs on the fork (`altaf-shaikh-cs/content-factory`, state=open). Same three open PRs as prior runs: #39 (`claude/blog-claude-autoclassifier`, covers `claude-autoclassifier.md`), #38 (`claude/blog-andrew-ng-four-software-skills-2026`, covers `008-andrew-ng-four-software-skills-2026.md`), and #35 (`claude/blog-five-rung-ai-automation-ladder`, covers `007-five-rung-ai-automation-ladder.md`). No new files added to `../raw-ideas/` since the last run. Every raw idea is already in Done below or covered by an open PR. Queue is empty. No branch or PR created this run.
@@ -30,6 +32,7 @@ _(none)_
 
 ## Done
 
+- [x] token-usage-spike.md → [posts/token-usage-spike/final-post.md](./posts/token-usage-spike/final-post.md) — 2026-09-06
 - [x] 009-anthropic-multi-agent-research-system.md → [posts/multi-agent-research-system/final-post.md](./posts/multi-agent-research-system/final-post.md) — 2026-09-03
 - [x] claude-autoclassifier.md → [posts/claude-autoclassifier/final-post.md](./posts/claude-autoclassifier/final-post.md) — 2026-08-27
 - [x] 008-andrew-ng-four-software-skills-2026.md → [posts/andrew-ng-four-software-skills-2026/final-post.md](./posts/andrew-ng-four-software-skills-2026/final-post.md) — 2026-08-20
