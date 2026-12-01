@@ -71,6 +71,32 @@ Default N=2. User can override to 3 or 4. When N=3, Strategist picks Angle C ada
 
 ## Image defaults
 
+### Carousels
+
+**Every carousel starts from the [carousel playbook](./formats/carousel-playbook.md)**: slide structures by post type, the cover, LEARN and TRY IT patterns, the TeachMeBro visual system, platform specs, and the round-1 checklist to run before Altaf sees anything. The Strategist reads it before the format call, and the Image Designer before the first slide. The rules below are the short form. When a carousel also becomes an Instagram Reel, the playbook's §12 is the whole flow (base v1, 2026-11-30), and it starts with a slide-by-slide coverage audit.
+
+**A collection or "save this" post is a carousel**: a designed cover, then one item per slide. A single text-heavy image of a listicle is a reject, and Altaf's format call is not overridden by the tracker's thin carousel sample. Visual work starts from an inspiration board of carousels that perform (`<post>/inspiration/`). Source: Altaf on claude-must-learnings-2026 round 1, 2026-11-27; full rule in the skill's Format Selection.
+
+**A save-worthy carousel teaches on every slide**, not a teaser line: what it is, why it matters, 3 to 5 concrete uses, a try-it the reader can copy (a command or prompt checked against public docs), and a tip or gotcha. No 2-to-3-bullet cap; when one slide cannot hold it legibly at phone size, split the item into a learn slide and a try slide. Source: Altaf on claude-must-learnings-2026 round 3, 2026-11-28 ("content detailing on each slide is not enough").
+
+**Every slide gives practical value the reader can connect to their own work.** Read each slide as a developer whose day looks like Altaf's: if it does not change how they work tomorrow, it is information, not value, and it will not be saved. Source: Altaf on claude-must-learnings-2026 round 4, 2026-11-28.
+
+**A TRY IT slide never shows a setup or shell command when the tool does the work for the reader**: no install line, no `cd && tool`, no config file. Show the outcome or the ask: a plain "just ask" prompt, or a short UI click path. A command on a slide reads as homework. Source: same round.
+
+**A LEARN slide is glanceable, under a word budget**: at most 50 words of explanation prose (the one line, what, why and any use detail); labels, chips, tiles and icons do not count, and the examples carry the slide. Spend the freed space on bigger type. Source: Altaf on claude-must-learnings-2026 round 5, 2026-11-28 ("no one will spend minutes reading it").
+
+**Frame a capability by the payoff and the pain it removes, not its setup.** Show what the reader gets (the chain it runs, the outcome waiting for them, the interruption that no longer costs the thread) and a slim before/after; never the install, the config or the file. Source: same round, on Connectors, Plugins and background subagents.
+
+A carousel is **two deliverables with different jobs**, and mixing them up is the main way one fails:
+
+- **Caption** carries the complete argument in prose. Simple, clear, standalone. Assume most readers never swipe.
+- **Deck** carries the proof and the mechanism. Detail, transcripts, charts, lists.
+- Only the load-bearing numbers and the one core reframe appear in both. Anything *shown* rather than *stated* stays deck-only.
+
+Build slides from a **`deck.py`** in the post folder, never hand-authored SVGs, reusing the palette and helpers of the most recent deck so every carousel on the account reads as one system. Render every slide to PNG and **look at it** before finishing; collisions are invisible in source. Export a multipage PDF as the upload artifact. Full contract: **Carousel track** in `.claude/skills/linkedin-growth-agent/SKILL.md`.
+
+### Single images (text and image posts)
+
 - **Variations:** 2 per post — different dimension AND style, reasoned from post content and winning angle
 - **Formats available:** Portrait 1080×1350 · Square 1080×1080 · Landscape 1200×627 — agent picks based on content
 - **SVGs:** saved in the post folder (`impact-1.svg`, `impact-2.svg`)

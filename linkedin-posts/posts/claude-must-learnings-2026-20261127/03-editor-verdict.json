@@ -1,0 +1,20 @@
+{
+  "round": 1,
+  "variants_reviewed": ["H1-caption"],
+  "status": "needs_revision",
+  "winner": "H1",
+  "why_winner": "Contrarian first line with a specific, uncomfortable truth, the tracker's strongest hook property; every item says what the feature does, checked against public docs.",
+  "scores": {
+    "H1": { "hook_strength": 8, "authenticity": 6, "readability": 8, "plan_compliance": 9, "cta_clarity": 8, "avg": 7.8 }
+  },
+  "runner_up_notes": {
+    "H2": "Strongest pull for developers ('you do not need another AI coding tool, learn the one you have'); usable only with the softened Claude Code claim.",
+    "H5": "Story-first is the account's second-best angle and fixes the authenticity gap, but needs one real moment from Altaf."
+  },
+  "issues": [
+    { "type": "inauthentic", "severity": "high", "description": "Only one first-person line. Read without the name, this is a feature list anyone could post. All three reference posts win on one real moment (the open tabs, the three re-prompts, re-onboarding the same hire every morning).", "action": "Add one true moment from Altaf's year, as the hook (H5) or as line 3 under H1." },
+    { "type": "off_plan", "severity": "medium", "description": "Bonus 2 is a placeholder; the Claude Code line is a softened version of Altaf's claim that he has not confirmed.", "action": "Altaf decides bonus 2 and confirms or replaces the softened line." },
+    { "type": "jargon", "severity": "medium", "description": "Image lines from design-lead's blind critics: 'Scheduled tasks: Runs on a schedule...' repeats its own name and never says what runs; 'Claude inside the tools you already use' reads both ways; 'subagents' is unknown to many readers.", "action": "Round 2 image text: say what runs and that the laptop can be closed; 'Your tools, wired into Claude'; 'Hand off a long task, it reports back'." },
+    { "type": "too_long", "severity": "low", "description": "About 300 words; items 2 and 4 carry a second sentence the image already shows.", "action": "Cut to one line per item where the image carries the rest." }
+  ]
+}

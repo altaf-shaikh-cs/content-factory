@@ -1,0 +1,39 @@
+[38;5;246m[48;5;237m❯ [38;5;231mFix the failing test.[39m
+
+[38;5;114m[49m⏺[39m [1mBash[0m(git ls-files && cat package.json 2>/dev/null)
+[38;5;246m  ⎿  [39mcart.js
+     cart.test.js
+     package.json
+     [2m… +8 lines (ctrl+o to expand)[0m
+
+[38;5;114m⏺[39m [1mBash[0m(cat cart.js cart.test.js && npm test 2>&1 | tail -40)
+[38;5;246m  ⎿  [39mexport function total(items, discount = 0) {
+       const sum = items.reduce((acc, item) => acc + item.price, 0);
+       return sum - discount;
+     [2m… +53 lines (ctrl+o to expand)[0m
+
+[38;5;231m⏺[39m The bug is in the code, not the test: quantity is ignored.
+
+[38;5;114m⏺[39m [1mUpdate[0m(cart.js)
+[38;5;246m  ⎿  [39mAdded [1m1[0m line, removed [1m1[0m line
+     [2m 1 [0m [38;5;197mexport[39m [38;5;81mfunction[39m [38;5;148mtotal[39m([38;5;208mitems, discount = [38;5;141m0[39m) {
+     [38;5;167m[48;5;52m 2 -[38;5;231m  const sum = items.reduce((acc, item) => acc + item.price, 0);                 [39m[49m
+     [38;5;77m[48;5;22m 2 +[38;5;231m  [38;5;81mconst[38;5;231m sum = items.[38;5;148mreduce[38;5;231m(([38;5;215macc, item[38;5;231m) => acc + item.price[48;5;28m * item.qty[48;5;22m, [38;5;183m0[38;5;231m);      [39m[49m
+     [2m 3 [0m   [38;5;197mreturn[39m sum - discount;
+     [2m 4 [0m }
+
+[38;5;114m⏺[39m [1mBash[0m(npm test 2>&1 | grep -E '^# (pass|fail)')
+[38;5;246m  ⎿  [39m# pass 2
+     # fail 0
+
+[38;5;231m⏺[39m I fixed the bug in [38;5;153mcart.js[39m, not in the test. Both tests pass now.
+
+  [1mThe problem:[0m [38;5;153mtotal()[39m added up each item's [38;5;153mprice[39m and ignored [38;5;153mqty[39m. So [38;5;153m[{price:10, qty:2}, [39m
+  [38;5;153m{price:5, qty:1}][39m came out as 15 instead of 25.
+
+  [1mThe fix[0m ([38;5;153mcart.js:2[39m): each item now counts as [38;5;153mitem.price * item.qty[39m.
+
+  An item with no [38;5;153mqty[39m would now make the total [38;5;153mNaN[39m. If items can arrive without a quantity, I
+  can make it default to 1 ([38;5;153mitem.qty[39m [38;5;153m??[39m [38;5;153m1[39m).
+
+[38;5;246m✻[39m [38;5;246mChurned for 13s[39m [38;5;246m·[39m [38;5;246mdone 3:11 PM[39m
