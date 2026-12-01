@@ -3,7 +3,8 @@
 **Source idea:** [../../../raw-ideas/012-offline-games-memory.md](../../../raw-ideas/012-offline-games-memory.md)
 **Generated:** 2026-11-29
 **Rounds:** 2 + Altaf's corrections (r3)  ·  **Revised:** yes
-**Format:** text-only (optionally with Altaf's own photo of the cards). Not published.
+**Format:** text-only (optionally with Altaf's own photo of the cards).
+**Published:** 2026-12-01 on LinkedIn, posted by hand by Altaf: https://lnkd.in/p/dXFN_Bhy
 
 ## Variation Scores (Round 1)
 

@@ -185,6 +185,7 @@ Stable vs Period 2. Early-to-mid career engineers in India's tech hubs.
 
 | Post slug | Published | Format | Impr. | Eng. | Eng. Rate | Capture | Tier | Angle | Notes |
 |-----------|-----------|--------|-------|------|-----------|---------|------|-------|-------|
+| offline-games-memory | 2026-12-01 | Text-only | — | — | — | — | too early | Story-first, personal | Posted by hand by Altaf on LinkedIn (https://lnkd.in/p/dXFN_Bhy). No numbers yet; judge on comments, since the post closes on a question. |
 | claude-must-learnings-2026 | 2026-11-29 | Carousel (14-slide PDF) | — | — | — | — | too early | Listicle, save-first | Posted by hand by Altaf on LinkedIn. No numbers yet; judge on saves and capture rate at the next import. Instagram gets a Reel instead of the image carousel, not posted yet. |
 | parle-g-ai-meme | 2026-08-09 | **Meme image** | **6,387** | 45 | 0.70% | **0.00%** | reach outlier / no capture | Humour, cultural | Off-pipeline, made outside the factory. Full breakdown below. Account's largest post ever and its worst conversion. |
 | claude-four-building-blocks (2nd take) | 2026-08-05 | Text + image | 291 | 15 | **5.15%** | — | strong | Comparison/split-screen | Best rate since gen-ai-roadmap. Per impression, 7× more engaging than the meme. |
