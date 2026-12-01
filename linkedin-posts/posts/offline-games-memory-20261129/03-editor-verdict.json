@@ -1,0 +1,42 @@
+{
+  "round": 1,
+  "variants_reviewed": ["A", "B", "C"],
+  "status": "needs_revision",
+  "winner": "A",
+  "why_winner": "A opens on the exact moment every AI-heavy developer has had (the short update) and reads like Altaf talking, not like a post. B is the most useful but sounds more written; C's hook is strong but the body is thin and gets punchy.",
+  "scores": {
+    "A": { "hook_strength": 8, "authenticity": 9, "readability": 9, "plan_compliance": 7, "cta_clarity": 9, "avg": 8.4 },
+    "B": { "hook_strength": 8, "authenticity": 7, "readability": 8, "plan_compliance": 10, "cta_clarity": 9, "avg": 8.4 },
+    "C": { "hook_strength": 9, "authenticity": 8, "readability": 9, "plan_compliance": 7, "cta_clarity": 9, "avg": 8.4 }
+  },
+  "runner_up_notes": {
+    "B": "The self-check (write down yesterday's work before your update without opening anything) is the one piece that makes this useful to someone else. Also 'putting back one thing in my day where nothing is automated' is the clean takeaway.",
+    "C": "'I think AI is making me a little dumber' is Altaf's own admission and the most honest line across all three; it belongs in the winner's middle, not as a separate hook."
+  },
+  "issues": [
+    {
+      "type": "off_plan",
+      "severity": "high",
+      "description": "A has no takeaway a reader can use; plan structure point 4 (self-check + add back one non-automated activity) is missing.",
+      "action": "Graft B's self-check and the 'put back one thing' line, kept short, before the CTA."
+    },
+    {
+      "type": "inauthentic",
+      "severity": "medium",
+      "description": "B's 'Here is one thing you can check tomorrow' is the exact AI-post cadence Altaf banned.",
+      "action": "If the self-check is grafted, introduce it plainly, e.g. 'If your days look like mine, try this'."
+    },
+    {
+      "type": "inauthentic",
+      "severity": "low",
+      "description": "A's 'Nobody does it for you.' and the three-beat 'You learn the rules, you keep them..., and you use them' read slightly scripted.",
+      "action": "Keep Altaf's rules/remember/use point but say it once, plainly."
+    },
+    {
+      "type": "too_long",
+      "severity": "low",
+      "description": "Grafting adds length; A is already ~230 words.",
+      "action": "Trim the repeated 'did less / did more' and 'I only talk about those' lines if needed; target under 260 words."
+    }
+  ]
+}
