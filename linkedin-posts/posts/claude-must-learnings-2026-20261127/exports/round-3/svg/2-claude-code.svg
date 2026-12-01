@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><title>Claude Code</title><defs><pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0 H0 V54" fill="none" stroke="#8445EF" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1350" fill="#7C3AED"/><rect width="1080" height="1350" fill="url(#g)"/><rect x="80.0" y="44.0" width="122.9" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="212.9" y="44.0" width="122.9" height="8.0" fill="#FFFFFF" rx="4"/>
+<rect x="345.7" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="478.6" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="611.4" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="744.3" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="877.1" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="80.0" y="1228.0" width="920.0" height="3.0" fill="#FFFFFF"/>
+<text x="80.0" y="1290.0" xml:space="preserve"><tspan font-family="Avenir Next" font-size="32" font-weight="700" fill="#FFFFFF">Altaf Shaikh</tspan><tspan font-family="Avenir Next" font-size="32" font-weight="500" fill="#EDE7FF">  @teachmebro</tspan></text>
+<circle cx="970" cy="1278" r="30" fill="none" stroke="#FFFFFF" stroke-width="4"/><path d="M957.4 1278 H982.0 M972.4 1268.4 L982.6 1278 L972.4 1287.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="916.0" y="1294.0" font-family="Futura" font-size="44" font-weight="800" font-stretch="condensed" fill="#FFFFFF" text-anchor="end" letter-spacing="1" xml:space="preserve">2 / 7</text>
+<rect x="80.0" y="92.0" width="265.8" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="106.0" y="127.4" font-family="Avenir Next" font-size="26" font-weight="700" fill="#7C3AED" letter-spacing="5" xml:space="preserve">FEATURE 01</text>
+<text x="76.0" y="276.0" font-family="Futura" font-size="136" font-weight="800" font-stretch="condensed" fill="#FFFFFF" xml:space="preserve">CLAUDE CODE</text>
+<text x="80.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">One</text>
+<text x="175.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">session</text>
+<text x="328.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">reads</text>
+<text x="446.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">the</text>
+<text x="520.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">code,</text>
+<text x="640.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">runs</text>
+<text x="733.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">it</text>
+<text x="769.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">and</text>
+<rect x="70.0" y="375.9" width="351.0" height="50.4" fill="#FFFFFF" rx="8"/>
+<text x="80.0" y="412.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">checks</text>
+<text x="224.0" y="412.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">the</text>
+<text x="298.0" y="412.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">page.</text>
+<rect x="80.0" y="492.7" width="920.0" height="394.0" fill="#2E1065" rx="24" stroke="#2E1065" stroke-width="2"/>
+<rect x="80.0" y="556.7" width="920.0" height="2.0" fill="#4A2390"/>
+<text x="114.0" y="535.7" font-family="Menlo" font-size="26" font-weight="400" fill="#C4B5FD" xml:space="preserve">$ claude</text>
+<text x="114.0" y="628.7" xml:space="preserve"><tspan font-family="Menlo" font-size="32" font-weight="700" fill="#C4B5FD">&gt; </tspan><tspan font-family="Menlo" font-size="32" font-weight="400" fill="#FFFFFF">fix the failing signup test</tspan></text>
+<circle cx="123.0" cy="669.8" r="6.4" fill="#C4B5FD"/>
+<text x="144.4" y="680.7" xml:space="preserve"><tspan font-family="Menlo" font-size="32" font-weight="700" fill="#FFFFFF">Read</tspan><tspan font-family="Menlo" font-size="32" font-weight="400" fill="#C4B5FD">(src/signup.ts)</tspan></text>
+<circle cx="123.0" cy="721.8" r="6.4" fill="#C4B5FD"/>
+<text x="144.4" y="732.7" xml:space="preserve"><tspan font-family="Menlo" font-size="32" font-weight="700" fill="#FFFFFF">Edit</tspan><tspan font-family="Menlo" font-size="32" font-weight="400" fill="#C4B5FD">(src/signup.ts)</tspan></text>
+<circle cx="123.0" cy="773.8" r="6.4" fill="#C4B5FD"/>
+<text x="144.4" y="784.7" xml:space="preserve"><tspan font-family="Menlo" font-size="32" font-weight="700" fill="#FFFFFF">Bash</tspan><tspan font-family="Menlo" font-size="32" font-weight="400" fill="#C4B5FD">(npm test)</tspan></text>
+<path d="M115.0 828.0 L121.5 834.6 L132.9 820.8" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="144.4" y="836.7" font-family="Menlo" font-size="32" font-weight="700" fill="#FFFFFF" xml:space="preserve">tests passed</text>
+<rect x="80.0" y="940.3" width="18.0" height="18.0" fill="#FFFFFF"/>
+<text x="126.0" y="965.3" font-family="Avenir Next" font-size="36" font-weight="500" fill="#FFFFFF" xml:space="preserve">Terminal, VS Code, JetBrains, desktop and web</text>
+<rect x="80.0" y="1004.3" width="18.0" height="18.0" fill="#FFFFFF"/>
+<text x="126.0" y="1029.3" font-family="Avenir Next" font-size="36" font-weight="500" fill="#FFFFFF" xml:space="preserve">Connect Chrome and it checks the page it built</text>
+<rect x="80.0" y="1068.3" width="18.0" height="18.0" fill="#FFFFFF"/>
+<text x="126.0" y="1093.3" font-family="Avenir Next" font-size="36" font-weight="500" fill="#FFFFFF" xml:space="preserve">Context, connectors and background jobs in the</text>
+<text x="126.0" y="1139.3" font-family="Avenir Next" font-size="36" font-weight="500" fill="#FFFFFF" xml:space="preserve">same app</text></svg>

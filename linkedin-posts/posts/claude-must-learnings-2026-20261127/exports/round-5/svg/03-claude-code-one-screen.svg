@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><title>Claude Code</title><defs><pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0 H0 V54" fill="none" stroke="#8445EF" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1350" fill="#7C3AED"/><rect width="1080" height="1350" fill="url(#g)"/><rect x="80.0" y="44.0" width="59.7" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="157.7" y="44.0" width="59.7" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="223.4" y="44.0" width="59.7" height="8.0" fill="#FFFFFF" rx="4"/>
+<rect x="301.1" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="366.8" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="444.5" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="510.2" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="587.8" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="653.5" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="731.2" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="796.9" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="874.6" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="940.3" y="44.0" width="59.7" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="80.0" y="1228.0" width="920.0" height="3.0" fill="#FFFFFF"/>
+<text x="80.0" y="1290.0" xml:space="preserve"><tspan font-family="Avenir Next" font-size="32" font-weight="700" fill="#FFFFFF">Altaf Shaikh</tspan><tspan font-family="Avenir Next" font-size="32" font-weight="500" fill="#EDE7FF">  @teachmebro</tspan></text>
+<circle cx="970" cy="1278" r="30" fill="none" stroke="#FFFFFF" stroke-width="4"/><path d="M957.4 1278 H982.0 M972.4 1268.4 L982.6 1278 L972.4 1287.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="916.0" y="1294.0" font-family="Futura" font-size="44" font-weight="800" font-stretch="condensed" fill="#FFFFFF" text-anchor="end" letter-spacing="1" xml:space="preserve">3 / 13</text>
+<rect x="80.0" y="92.0" width="265.8" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="106.0" y="127.4" font-family="Avenir Next" font-size="26" font-weight="700" fill="#7C3AED" letter-spacing="5" xml:space="preserve">FEATURE 01</text>
+<rect x="704.7" y="93.5" width="293.8" height="49.0" fill="none" rx="24.5" stroke="#FFFFFF" stroke-width="3"/>
+<text x="725.2" y="126.6" font-family="Avenir Next" font-size="24" font-weight="700" fill="#FFFFFF" letter-spacing="4" xml:space="preserve">LEARN</text>
+<rect x="853.7" y="92.0" width="146.3" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="875.7" y="126.6" font-family="Avenir Next" font-size="24" font-weight="700" fill="#7C3AED" letter-spacing="4" xml:space="preserve">TRY IT</text>
+<rect x="448.0" y="176.8" width="509.0" height="67.2" fill="#FFFFFF" rx="8"/>
+<text x="80.0" y="225.0" font-family="Avenir Next" font-size="56" font-weight="600" fill="#FFFFFF" xml:space="preserve">One</text>
+<text x="207.0" y="225.0" font-family="Avenir Next" font-size="56" font-weight="600" fill="#FFFFFF" xml:space="preserve">window.</text>
+<text x="458.0" y="225.0" font-family="Avenir Next" font-size="56" font-weight="600" fill="#7C3AED" xml:space="preserve">My</text>
+<text x="553.0" y="225.0" font-family="Avenir Next" font-size="56" font-weight="600" fill="#7C3AED" xml:space="preserve">whole</text>
+<text x="726.0" y="225.0" font-family="Avenir Next" font-size="56" font-weight="600" fill="#7C3AED" xml:space="preserve">dev</text>
+<text x="837.0" y="225.0" font-family="Avenir Next" font-size="56" font-weight="600" fill="#7C3AED" xml:space="preserve">day.</text>
+<g transform="translate(80.0 276.6) scale(1.3062)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"><path d="M4.04 4.69 a.5.5 0 0 1 .65-.65 l16 6.5 a.5.5 0 0 1-.06.95 l-6.12 1.58 a2 2 0 0 0-1.44 1.44 l-1.58 6.12 a.5.5 0 0 1-.95.06 z"/></g>
+<text x="136.0" y="303.6" xml:space="preserve"><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">Start:</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">Open</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">the</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">desktop</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">app,</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">click</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">the</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">Code</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">tab,</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">open</tspan></text>
+<text x="136.0" y="347.6" xml:space="preserve"><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">your</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">repo</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">folder,</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">type</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">what</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">you</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">want.</tspan></text>
+<defs><clipPath id="win"><rect x="80" y="385.03000000000003" width="920" height="320.24" rx="22"/></clipPath></defs>
+<rect x="80.0" y="385.0" width="920.0" height="320.2" fill="#2E1065" rx="22"/>
+<g clip-path="url(#win)">
+<rect x="80.0" y="435.0" width="920.0" height="2.0" fill="#4A2390"/>
+<circle cx="108" cy="411.03000000000003" r="6.5" fill="#4A2390" stroke="#C4B5FD" stroke-width="1.5"/>
+<circle cx="130" cy="411.03000000000003" r="6.5" fill="#4A2390" stroke="#C4B5FD" stroke-width="1.5"/>
+<circle cx="152" cy="411.03000000000003" r="6.5" fill="#4A2390" stroke="#C4B5FD" stroke-width="1.5"/>
+<rect x="180.0" y="395.0" width="149.7" height="32.0" fill="none" rx="16.0" stroke="#C4B5FD" stroke-width="1.5"/>
+<rect x="251.3" y="395.0" width="78.5" height="32.0" fill="#FFFFFF" rx="16.0"/>
+<text x="194.0" y="418.0" font-family="Avenir Next" font-size="19" font-weight="600" fill="#C4B5FD" xml:space="preserve">Chat</text>
+<text x="265.3" y="418.0" font-family="Avenir Next" font-size="19" font-weight="600" fill="#2E1065" xml:space="preserve">Code</text>
+<text x="355.7" y="419.0" font-family="Avenir Next" font-size="23" font-weight="700" fill="#FFFFFF" xml:space="preserve">shop-api</text>
+<g transform="translate(475.7 402.0) scale(0.7500)" fill="none" stroke="#C4B5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 V15 M18 9 A9 9 0 0 1 9 18"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></g>
+<text x="499.7" y="418.0" font-family="Avenir Next" font-size="21" font-weight="500" fill="#C4B5FD" xml:space="preserve">main</text>
+<circle cx="764.0" cy="411.0" r="20" fill="#FFFFFF"/>
+<g transform="translate(751.0 398.0) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-width="1.2"/><path d="M12 3.5 A8.5 8.5 0 1 1 5.49 17.46" stroke-width="3.2"/></g>
+<text x="794.0" y="418.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#C4B5FD" xml:space="preserve">Context</text>
+<rect x="876.0" y="406.0" width="96.0" height="10.0" fill="#4A2390" rx="5"/>
+<rect x="876.0" y="406.0" width="58.0" height="10.0" fill="#C4B5FD" rx="5"/>
+<rect x="80.0" y="437.0" width="290.0" height="268.2" fill="#3D1A7A"/>
+<rect x="368.0" y="437.0" width="2.0" height="268.2" fill="#4A2390"/>
+<circle cx="114.0" cy="471.0" r="22" fill="#FFFFFF"/>
+<g transform="translate(99.7 456.7) scale(1.1917)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5 V17 M9 8 V2.5 M15 8 V2.5"/><path d="M18 8 V12 A5 5 0 0 1 13 17 H11 A5 5 0 0 1 6 12 V8 Z"/></g>
+<text x="144.0" y="479.0" font-family="Avenir Next" font-size="22" font-weight="600" fill="#FFFFFF" xml:space="preserve">Customize</text>
+<rect x="98.0" y="501.0" width="254.0" height="2.0" fill="#4A2390"/>
+<rect x="92.0" y="513.0" width="266.0" height="40.0" fill="#4A2390" rx="10"/>
+<circle cx="114.0" cy="533.0" r="20" fill="#FFFFFF"/>
+<g transform="translate(101.0 520.0) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 A9 9 0 1 0 12 3 A9.75 9.75 0 0 0 5.26 5.74 L3 8"/><path d="M3 3 V8 H8 M12 7.5 V12 L15.5 14"/></g>
+<text x="144.0" y="541.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#FFFFFF" xml:space="preserve">Fix signup test</text>
+<text x="144.0" y="577.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#C4B5FD" xml:space="preserve">Add rate limiter</text>
+<text x="144.0" y="613.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#C4B5FD" xml:space="preserve">Review open PRs</text>
+<text x="144.0" y="649.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#C4B5FD" xml:space="preserve">Draft release notes</text>
+<text x="144.0" y="685.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#C4B5FD" xml:space="preserve">Migrate config to YAML</text>
+<rect x="404.0" y="455.0" width="256.0" height="78.0" fill="#3D1A7A" rx="14"/>
+<text x="422.0" y="487.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#FFFFFF" xml:space="preserve">find the failing test, fix it,</text>
+<text x="422.0" y="513.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#FFFFFF" xml:space="preserve">run the tests again</text>
+<path d="M392.0 558.8 L397.8 564.8 L408.0 552.4" fill="none" stroke="#C4B5FD" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="416.0" y="567.0" xml:space="preserve"><tspan font-family="Avenir Next" font-size="19" font-weight="500" fill="#C4B5FD">Edited </tspan><tspan font-family="Menlo" font-size="18" font-weight="400" fill="#FFFFFF">src/signup.ts</tspan></text>
+<circle cx="400.0" cy="606.0" r="20" fill="#FFFFFF"/>
+<g transform="translate(387.0 593.0) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 V10 H15"/><path d="M19.2 15 A8 8 0 1 1 17.6 6.6 L21 10"/></g>
+<text x="428.0" y="613.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#FFFFFF" xml:space="preserve">Subagent running</text>
+<circle cx="652" cy="606.03" r="5" fill="#C4B5FD"/>
+<rect x="384.0" y="631.3" width="280.0" height="58.0" fill="#3D1A7A" rx="16" stroke="#4A2390" stroke-width="2"/>
+<circle cx="414.0" cy="660.3" r="20" fill="#FFFFFF"/>
+<g transform="translate(401.0 647.3) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 2 V5 M14.5 2 V5 M9.5 19 V22 M14.5 19 V22 M2 9.5 H5 M2 14.5 H5 M19 9.5 H22 M19 14.5 H22"/></g>
+<text x="440.0" y="667.3" font-family="Avenir Next" font-size="20" font-weight="600" fill="#FFFFFF" xml:space="preserve">Opus</text>
+<g transform="translate(497.6 652.3) scale(0.6667)" fill="none" stroke="#C4B5FD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10 L12 15 L17 10"/></g>
+<circle cx="638" cy="660.27" r="16" fill="#FFFFFF"/>
+<g transform="translate(629.0 651.3) scale(0.7500)" fill="none" stroke="#2E1065" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 V5 M5.5 11.5 L12 5 L18.5 11.5"/></g>
+<rect x="678.0" y="437.0" width="2.0" height="268.2" fill="#4A2390"/>
+<circle cx="708.0" cy="462.0" r="20" fill="#FFFFFF"/>
+<g transform="translate(695.0 449.0) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9 H21.5 M6 6.5 H6.01 M9 6.5 H9.01"/></g>
+<text x="738.0" y="469.0" font-family="Avenir Next" font-size="20" font-weight="500" fill="#FFFFFF" xml:space="preserve">localhost:3000</text>
+<rect x="700.0" y="485.0" width="278.0" height="31.4" fill="#FFFFFF" rx="8"/>
+<rect x="718.0" y="487.7" width="110.0" height="8.0" fill="#EDE7FF" rx="4"/>
+<rect x="718.0" y="501.7" width="128.0" height="12.0" fill="#EDE7FF" rx="4"/>
+<rect x="882.0" y="487.7" width="78.0" height="26.0" fill="#7C3AED" rx="7"/>
+<rect x="678.0" y="526.4" width="322.0" height="2.0" fill="#4A2390"/>
+<circle cx="708.0" cy="551.4" r="20" fill="#FFFFFF"/>
+<g transform="translate(695.0 538.4) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2.5 H6.5 A2 2 0 0 0 4.5 4.5 V19.5 A2 2 0 0 0 6.5 21.5 H17.5 A2 2 0 0 0 19.5 19.5 V7.5 Z"/><path d="M12 7.5 V13.5 M9 10.5 H15 M9 17 H15"/></g>
+<text x="738.0" y="558.4" font-family="Menlo" font-size="19" font-weight="400" fill="#FFFFFF" xml:space="preserve">src/signup.ts</text>
+<rect x="700.0" y="577.4" width="278.0" height="15.0" fill="#4A2390" rx="3"/>
+<text x="706.0" y="590.4" font-family="Menlo" font-size="16" font-weight="700" fill="#FFFFFF" xml:space="preserve">-</text>
+<rect x="726.0" y="582.4" width="150.0" height="5.0" fill="#C4B5FD" rx="2.5"/>
+<rect x="700.0" y="595.4" width="278.0" height="15.0" fill="#5B2BB5" rx="3"/>
+<text x="706.0" y="608.4" font-family="Menlo" font-size="16" font-weight="700" fill="#FFFFFF" xml:space="preserve">+</text>
+<rect x="726.0" y="600.4" width="210.0" height="5.0" fill="#C4B5FD" rx="2.5"/>
+<rect x="678.0" y="615.9" width="322.0" height="2.0" fill="#4A2390"/>
+<circle cx="708.0" cy="640.9" r="20" fill="#FFFFFF"/>
+<g transform="translate(695.0 627.9) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M7 9.5 L10 12.5 L7 15.5 M12.5 16 H17"/></g>
+<text x="738.0" y="647.9" font-family="Menlo" font-size="19" font-weight="400" fill="#FFFFFF" xml:space="preserve">npm test</text>
+<rect x="688.0" y="661.9" width="302.0" height="35.4" fill="#1E0947" rx="8"/>
+<path d="M701.0 680.4 L706.8 686.3 L717.0 674.0" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="726.0" y="687.6" font-family="Menlo" font-size="19" font-weight="700" fill="#FFFFFF" xml:space="preserve">tests passed</text>
+</g>
+<circle cx="100.0" cy="743.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 730.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M7 9.5 L10 12.5 L7 15.5 M12.5 16 H17"/></g>
+<text x="134.0" y="753.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Terminal  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">Run a command without leaving the session.</tspan></text>
+<circle cx="100.0" cy="783.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 770.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9 H21.5 M6 6.5 H6.01 M9 6.5 H9.01"/></g>
+<text x="134.0" y="793.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Browser  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">Your dev server loads right in the pane.</tspan></text>
+<circle cx="100.0" cy="823.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 810.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2.5 H6.5 A2 2 0 0 0 4.5 4.5 V19.5 A2 2 0 0 0 6.5 21.5 H17.5 A2 2 0 0 0 19.5 19.5 V7.5 Z"/><path d="M12 7.5 V13.5 M9 10.5 H15 M9 17 H15"/></g>
+<text x="134.0" y="833.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Diff  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">Review every change, file by file.</tspan></text>
+<circle cx="100.0" cy="863.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 850.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-width="1.2"/><path d="M12 3.5 A8.5 8.5 0 1 1 5.49 17.46" stroke-width="3.2"/></g>
+<text x="134.0" y="873.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Context  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">See how full the session is.</tspan></text>
+<circle cx="100.0" cy="903.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 890.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 2 V5 M14.5 2 V5 M9.5 19 V22 M14.5 19 V22 M2 9.5 H5 M2 14.5 H5 M19 9.5 H22 M19 14.5 H22"/></g>
+<text x="134.0" y="913.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Model  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">Switch the model mid-session.</tspan></text>
+<circle cx="100.0" cy="943.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 930.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 V10 H15"/><path d="M19.2 15 A8 8 0 1 1 17.6 6.6 L21 10"/></g>
+<text x="134.0" y="953.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Background tasks  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">Subagents and long commands keep running.</tspan></text>
+<circle cx="100.0" cy="983.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 970.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5 V17 M9 8 V2.5 M15 8 V2.5"/><path d="M18 8 V12 A5 5 0 0 1 13 17 H11 A5 5 0 0 1 6 12 V8 Z"/></g>
+<text x="134.0" y="993.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Connectors  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">Your tools, managed from Customize.</tspan></text>
+<circle cx="100.0" cy="1023.6" r="20" fill="#FFFFFF"/>
+<g transform="translate(87.0 1010.6) scale(1.0833)" fill="none" stroke="#7C3AED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 A9 9 0 1 0 12 3 A9.75 9.75 0 0 0 5.26 5.74 L3 8"/><path d="M3 3 V8 H8 M12 7.5 V12 L15.5 14"/></g>
+<text x="134.0" y="1033.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="27" font-weight="700" fill="#FFFFFF">Past sessions  </tspan><tspan font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF">Every session in the sidebar. Open one, see what</tspan></text>
+<text x="134.0" y="1068.3" font-family="Avenir Next" font-size="27" font-weight="500" fill="#EDE7FF" xml:space="preserve">happened.</text>
+<rect x="80.0" y="1108.3" width="6.0" height="75.0" fill="#FFFFFF" rx="3"/>
+<text x="110.0" y="1131.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">Arrange</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">the</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">panes</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">side</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">by</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF">side.</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">One</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">window</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">gives</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">you</tspan></text>
+<text x="110.0" y="1175.3" xml:space="preserve"><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">all</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">of</tspan><tspan font-family="Avenir Next" font-size="33" font-weight="500" fill="#FFFFFF"> </tspan><tspan font-family="Avenir Next" font-size="33" font-weight="700" fill="#FFFFFF">it.</tspan></text></svg>

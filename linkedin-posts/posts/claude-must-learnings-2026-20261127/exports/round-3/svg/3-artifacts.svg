@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><title>Artifacts</title><defs><pattern id="g" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0 H0 V54" fill="none" stroke="#8445EF" stroke-width="1.5"/></pattern></defs><rect width="1080" height="1350" fill="#7C3AED"/><rect width="1080" height="1350" fill="url(#g)"/><rect x="80.0" y="44.0" width="122.9" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="212.9" y="44.0" width="122.9" height="8.0" fill="#A27CF3" rx="4"/>
+<rect x="345.7" y="44.0" width="122.9" height="8.0" fill="#FFFFFF" rx="4"/>
+<rect x="478.6" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="611.4" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="744.3" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="877.1" y="44.0" width="122.9" height="8.0" fill="#6527D6" rx="4"/>
+<rect x="80.0" y="1228.0" width="920.0" height="3.0" fill="#FFFFFF"/>
+<text x="80.0" y="1290.0" xml:space="preserve"><tspan font-family="Avenir Next" font-size="32" font-weight="700" fill="#FFFFFF">Altaf Shaikh</tspan><tspan font-family="Avenir Next" font-size="32" font-weight="500" fill="#EDE7FF">  @teachmebro</tspan></text>
+<circle cx="970" cy="1278" r="30" fill="none" stroke="#FFFFFF" stroke-width="4"/><path d="M957.4 1278 H982.0 M972.4 1268.4 L982.6 1278 L972.4 1287.6" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="916.0" y="1294.0" font-family="Futura" font-size="44" font-weight="800" font-stretch="condensed" fill="#FFFFFF" text-anchor="end" letter-spacing="1" xml:space="preserve">3 / 7</text>
+<rect x="80.0" y="92.0" width="265.8" height="52.0" fill="#FFFFFF" rx="26.0"/>
+<text x="106.0" y="127.4" font-family="Avenir Next" font-size="26" font-weight="700" fill="#7C3AED" letter-spacing="5" xml:space="preserve">FEATURE 02</text>
+<text x="76.0" y="276.0" font-family="Futura" font-size="136" font-weight="800" font-stretch="condensed" fill="#FFFFFF" xml:space="preserve">ARTIFACTS</text>
+<rect x="238.0" y="313.9" width="459.0" height="50.4" fill="#FFFFFF" rx="8"/>
+<text x="80.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">Ask</text>
+<text x="165.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">for</text>
+<text x="248.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">a</text>
+<text x="282.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">thing,</text>
+<text x="405.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">not</text>
+<text x="480.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">an</text>
+<text x="538.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#7C3AED" xml:space="preserve">answer.</text>
+<text x="713.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">It</text>
+<text x="750.0" y="350.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">opens</text>
+<text x="80.0" y="412.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">beside</text>
+<text x="223.0" y="412.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">the</text>
+<text x="297.0" y="412.0" font-family="Avenir Next" font-size="42" font-weight="600" fill="#FFFFFF" xml:space="preserve">chat.</text>
+<rect x="80.0" y="470.7" width="920.0" height="484.0" fill="#2E1065" rx="24" stroke="#2E1065" stroke-width="2"/>
+<rect x="80.0" y="534.7" width="920.0" height="2.0" fill="#4A2390"/>
+<text x="114.0" y="513.7" font-family="Menlo" font-size="26" font-weight="400" fill="#C4B5FD" xml:space="preserve">chat</text>
+<text x="966.0" y="513.7" font-family="Menlo" font-size="26" font-weight="700" fill="#C4B5FD" text-anchor="end" xml:space="preserve">artifact</text>
+<rect x="454.0" y="536.7" width="2.0" height="418.0" fill="#4A2390"/>
+<rect x="132.0" y="595.7" width="300.0" height="116.0" fill="#3D1A7A" rx="20"/>
+<text x="156.0" y="643.7" font-family="Avenir Next" font-size="30" font-weight="500" fill="#FFFFFF" xml:space="preserve">Build me a</text>
+<text x="156.0" y="683.7" font-family="Avenir Next" font-size="30" font-weight="500" fill="#FFFFFF" xml:space="preserve">signup dashboard</text>
+<text x="118.0" y="771.7" font-family="Avenir Next" font-size="28" font-weight="500" fill="#C4B5FD" xml:space="preserve">Here it is, open on</text>
+<text x="118.0" y="809.7" font-family="Avenir Next" font-size="28" font-weight="500" fill="#C4B5FD" xml:space="preserve">the right.</text>
+<rect x="482.0" y="560.7" width="484.0" height="370.0" fill="#FFFFFF" rx="18"/>
+<text x="510.0" y="612.7" font-family="Avenir Next" font-size="32" font-weight="700" fill="#2E1065" xml:space="preserve">Signups</text>
+<text x="510.0" y="648.7" font-family="Avenir Next" font-size="26" font-weight="500" fill="#6D5BA8" xml:space="preserve">this week</text>
+<rect x="510.0" y="775.4" width="49.1" height="59.3" fill="#C4B5FD" rx="5"/>
+<rect x="573.1" y="753.6" width="49.1" height="81.1" fill="#C4B5FD" rx="5"/>
+<rect x="636.3" y="764.5" width="49.1" height="70.2" fill="#C4B5FD" rx="5"/>
+<rect x="699.4" y="725.5" width="49.1" height="109.2" fill="#C4B5FD" rx="5"/>
+<rect x="762.6" y="738.0" width="49.1" height="96.7" fill="#C4B5FD" rx="5"/>
+<rect x="825.7" y="700.5" width="49.1" height="134.2" fill="#7C3AED" rx="5"/>
+<rect x="888.9" y="713.0" width="49.1" height="121.7" fill="#C4B5FD" rx="5"/>
+<rect x="510.0" y="836.7" width="428.0" height="2.0" fill="#6D5BA8"/>
+<rect x="510.0" y="860.7" width="132.0" height="48.0" fill="none" rx="24" stroke="#6D5BA8" stroke-width="2.5"/>
+<text x="576.0" y="893.7" font-family="Avenir Next" font-size="24" font-weight="600" fill="#2E1065" text-anchor="middle" xml:space="preserve">Private</text>
+<rect x="818.0" y="860.7" width="120.0" height="48.0" fill="#2E1065" rx="24"/>
+<text x="878.0" y="893.7" font-family="Avenir Next" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">Share</text>
+<rect x="80.0" y="1008.3" width="18.0" height="18.0" fill="#FFFFFF"/>
+<text x="126.0" y="1033.3" font-family="Avenir Next" font-size="36" font-weight="500" fill="#FFFFFF" xml:space="preserve">Docs, diagrams, dashboards, small working tools</text>
+<rect x="80.0" y="1072.3" width="18.0" height="18.0" fill="#FFFFFF"/>
+<text x="126.0" y="1097.3" font-family="Avenir Next" font-size="36" font-weight="500" fill="#FFFFFF" xml:space="preserve">Private until you share it</text>
+<rect x="80.0" y="1136.3" width="18.0" height="18.0" fill="#FFFFFF"/>
+<text x="126.0" y="1161.3" font-family="Avenir Next" font-size="36" font-weight="500" fill="#FFFFFF" xml:space="preserve">Some can call Claude themselves</text></svg>
