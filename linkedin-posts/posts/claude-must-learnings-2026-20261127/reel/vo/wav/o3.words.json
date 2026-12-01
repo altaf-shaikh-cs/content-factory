@@ -1,44 +1,38 @@
 [
   {
-    "text": "and",
-    "start": 0.16,
-    "end": 0.24,
+    "text": "Follow",
+    "start": 0.22,
+    "end": 0.48,
     "id": "w0"
   },
   {
-    "text": "follow",
-    "start": 0.24,
-    "end": 0.73,
+    "text": "TeachMeBro",
+    "start": 0.56,
+    "end": 1.48,
     "id": "w1"
   },
   {
-    "text": "Teach",
-    "start": 0.73,
-    "end": 1.14,
+    "text": "for",
+    "start": 1.48,
+    "end": 1.76,
     "id": "w2"
   },
   {
-    "text": "Me",
-    "start": 1.14,
-    "end": 1.3,
+    "text": "more",
+    "start": 1.76,
+    "end": 2.13,
     "id": "w3"
   },
   {
-    "text": "Bro",
-    "start": 1.3,
-    "end": 1.54,
+    "text": "AI",
+    "start": 2.13,
+    "end": 2.31,
     "id": "w4"
   },
   {
-    "text": "for",
-    "start": 1.54,
-    "end": 1.66,
+    "text": "content.",
+    "start": 2.31,
+    "end": 3.06,
     "id": "w5"
-  },
-  {
-    "text": "more.",
-    "start": 1.78,
-    "end": 2.15,
-    "id": "w6"
   }
 ]

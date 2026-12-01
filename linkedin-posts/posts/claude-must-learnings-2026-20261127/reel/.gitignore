@@ -1,4 +1,6 @@
-renders/
+renders/*
+!renders/render-log.tsv
 assets/
 audio/*.wav
 vo/wav/.t-*/
+wav/

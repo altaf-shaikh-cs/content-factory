@@ -73,7 +73,7 @@ Default N=2. User can override to 3 or 4. When N=3, Strategist picks Angle C ada
 
 ### Carousels
 
-**Every carousel starts from the [carousel playbook](./formats/carousel-playbook.md)**: slide structures by post type, the cover, LEARN and TRY IT patterns, the TeachMeBro visual system, platform specs, and the round-1 checklist to run before Altaf sees anything. The Strategist reads it before the format call, and the Image Designer before the first slide. The rules below are the short form.
+**Every carousel starts from the [carousel playbook](./formats/carousel-playbook.md)**: slide structures by post type, the cover, LEARN and TRY IT patterns, the TeachMeBro visual system, platform specs, and the round-1 checklist to run before Altaf sees anything. The Strategist reads it before the format call, and the Image Designer before the first slide. The rules below are the short form. When a carousel also becomes an Instagram Reel, the playbook's §12 is the whole flow (base v1, 2026-11-30), and it starts with a slide-by-slide coverage audit.
 
 **A collection or "save this" post is a carousel**: a designed cover, then one item per slide. A single text-heavy image of a listicle is a reject, and Altaf's format call is not overridden by the tracker's thin carousel sample. Visual work starts from an inspiration board of carousels that perform (`<post>/inspiration/`). Source: Altaf on claude-must-learnings-2026 round 1, 2026-11-27; full rule in the skill's Format Selection.
 

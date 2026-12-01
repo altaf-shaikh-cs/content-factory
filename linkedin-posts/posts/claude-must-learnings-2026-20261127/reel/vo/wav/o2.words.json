@@ -1,80 +1,74 @@
 [
   {
-    "text": "Send",
+    "text": "send",
     "start": 0.09,
-    "end": 0.36,
+    "end": 0.33,
     "id": "w0"
   },
   {
     "text": "it",
-    "start": 0.36,
-    "end": 0.54,
+    "start": 0.33,
+    "end": 0.49,
     "id": "w1"
   },
   {
     "text": "to",
-    "start": 0.54,
-    "end": 0.7,
+    "start": 0.49,
+    "end": 0.6,
     "id": "w2"
   },
   {
-    "text": "a",
-    "start": 0.75,
-    "end": 0.81,
+    "text": "the",
+    "start": 0.73,
+    "end": 0.9,
     "id": "w3"
   },
   {
-    "text": "dev",
-    "start": 0.81,
-    "end": 1.01,
+    "text": "friend",
+    "start": 0.9,
+    "end": 1.11,
     "id": "w4"
   },
   {
     "text": "who",
-    "start": 1.01,
-    "end": 1.39,
+    "start": 1.53,
+    "end": 1.63,
     "id": "w5"
   },
   {
     "text": "still",
-    "start": 1.39,
-    "end": 1.8,
+    "start": 1.63,
+    "end": 1.95,
     "id": "w6"
   },
   {
-    "text": "uses",
-    "start": 1.8,
-    "end": 2.16,
+    "text": "pastes",
+    "start": 1.95,
+    "end": 2.36,
     "id": "w7"
   },
   {
-    "text": "Claude",
-    "start": 2.16,
-    "end": 2.67,
+    "text": "stack",
+    "start": 2.36,
+    "end": 2.64,
     "id": "w8"
   },
   {
-    "text": "like",
-    "start": 2.71,
-    "end": 3.11,
+    "text": "traces",
+    "start": 2.76,
+    "end": 3.24,
     "id": "w9"
   },
   {
-    "text": "a",
-    "start": 3.11,
-    "end": 3.21,
+    "text": "into",
+    "start": 3.24,
+    "end": 3.54,
     "id": "w10"
   },
   {
-    "text": "chat",
-    "start": 3.21,
-    "end": 3.59,
+    "text": "chat.",
+    "start": 3.54,
+    "end": 3.87,
     "id": "w11"
-  },
-  {
-    "text": "box.",
-    "start": 3.59,
-    "end": 3.98,
-    "id": "w12"
   }
 ]

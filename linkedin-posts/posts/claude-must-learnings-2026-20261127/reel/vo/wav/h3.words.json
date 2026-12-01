@@ -1,74 +1,62 @@
 [
   {
-    "text": "Here",
-    "start": 0.18,
-    "end": 0.32,
+    "text": "five",
+    "start": 0.13,
+    "end": 0.38,
     "id": "w0"
   },
   {
-    "text": "are",
-    "start": 0.32,
-    "end": 0.44,
+    "text": "features",
+    "start": 0.53,
+    "end": 1.32,
     "id": "w1"
   },
   {
-    "text": "five",
-    "start": 0.6,
-    "end": 0.86,
+    "text": "plus",
+    "start": 1.36,
+    "end": 1.77,
     "id": "w2"
   },
   {
-    "text": "features,",
-    "start": 0.89,
-    "end": 1.54,
+    "text": "one",
+    "start": 1.77,
+    "end": 2.09,
     "id": "w3"
   },
   {
-    "text": "plus",
-    "start": 1.85,
-    "end": 2.16,
+    "text": "bonus",
+    "start": 2.1,
+    "end": 2.27,
     "id": "w4"
   },
   {
-    "text": "one",
-    "start": 2.16,
-    "end": 2.52,
+    "text": "to",
+    "start": 2.73,
+    "end": 2.84,
     "id": "w5"
   },
   {
-    "text": "bonus,",
-    "start": 2.52,
-    "end": 3.3,
+    "text": "learn",
+    "start": 2.84,
+    "end": 3.24,
     "id": "w6"
   },
   {
-    "text": "to",
-    "start": 3.31,
-    "end": 3.48,
+    "text": "before",
+    "start": 3.24,
+    "end": 3.54,
     "id": "w7"
   },
   {
-    "text": "learn",
-    "start": 3.48,
-    "end": 3.87,
+    "text": "2026",
+    "start": 3.62,
+    "end": 4.48,
     "id": "w8"
   },
   {
-    "text": "before",
-    "start": 3.98,
-    "end": 4.39,
-    "id": "w9"
-  },
-  {
-    "text": "2026",
-    "start": 4.49,
-    "end": 5.59,
-    "id": "w10"
-  },
-  {
     "text": "ends.",
-    "start": 5.59,
-    "end": 6,
-    "id": "w11"
+    "start": 4.48,
+    "end": 5,
+    "id": "w9"
   }
 ]
