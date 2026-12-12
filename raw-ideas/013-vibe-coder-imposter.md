@@ -1,0 +1,1 @@
+A vibe coder: a person who commands tools to generate tons of code but has never vibed with his own code, and will be an imposter to the engineering system forever. (random thought, not a fact, 2026-12-12)
