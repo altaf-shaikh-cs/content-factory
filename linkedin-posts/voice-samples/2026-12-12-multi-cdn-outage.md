@@ -1,6 +1,6 @@
 # Voice sample: multi-CDN outage post
 
-Altaf's own LinkedIn post, written by him and saved verbatim (typos kept). Publication status unknown.
+Altaf's own LinkedIn post, written by him about a year before it was saved here (around December 2025) and published on LinkedIn; saved verbatim (typos kept) on 2026-12-12.
 This is a reference for his writing voice, not a raw idea and not a draft to rework.
 
 ## Post (verbatim)
