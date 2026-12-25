@@ -1,4 +1,4 @@
-<!-- GENERATED, read-only. Source: ai-cue-graph-studio/platforms/README.md at commit 1ff89e4.
+<!-- GENERATED, read-only. Source: ai-cue-graph-studio/platforms/README.md at commit c0fc06e.
      Change the studio's file, then run: python3 scripts/studio-craft.py
      Links to files outside this folder do not open here. -->
 
@@ -12,8 +12,10 @@ What is true of a **place**, kept apart from how to make things. The owner's rea
 |---|---|
 | [Instagram Reels](instagram-reels.md) | none: two cuts made, neither posted |
 | [YouTube Shorts](youtube-shorts.md) | none |
+| [YouTube long video](youtube-long.md) | none: one video out since 2026-12-21, numbers not yet read |
 | [LinkedIn video](linkedin-video.md) | none |
 | [LinkedIn posts](linkedin.md): text, image, carousel | one account's posts, June to September 2026, from content-factory's tracker |
+| [X](x.md) | none: four drafts, none known to be posted |
 
 ## How it is used
 
@@ -30,7 +32,7 @@ found two to six times fewer views on LinkedIn, with about twice the engagement 
 | Mark | Means |
 |---|---|
 | **[measured]** | read off real posts, by us, on the date given |
-| **[sourced]** | a page says so, and the link is there. The links were read for the owner's audit on 2026-12-24 and not opened again for this file |
+| **[sourced]** | a page says so, and the link is there. The links were read for the owner's audit on 2026-12-24 and not opened again, unless the page gives a later date |
 | **[assumed]** | a working guess, or a claim with no link. Test it before leaning on it |
 
 Craft lessons go in [skills/](../skills/README.md), the shape of the file in [formats/](../formats/README.md).

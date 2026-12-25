@@ -24,6 +24,8 @@ FILES = [
     "platforms/linkedin.md",
     "platforms/linkedin-video.md",
     "platforms/instagram-reels.md",
+    "platforms/x.md",
+    "platforms/youtube-long.md",
     "formats/short-reel.md",
     "formats/post-image.md",
     "formats/image-generation.md",
