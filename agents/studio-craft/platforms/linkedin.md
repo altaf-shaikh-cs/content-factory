@@ -1,4 +1,4 @@
-<!-- GENERATED, read-only. Source: ai-cue-graph-studio/platforms/linkedin.md at commit 1ff89e4.
+<!-- GENERATED, read-only. Source: ai-cue-graph-studio/platforms/linkedin.md at commit 6c0945d.
      Change the studio's file, then run: python3 scripts/studio-craft.py
      Links to files outside this folder do not open here. -->
 
@@ -84,7 +84,7 @@ A carousel is **two pieces with two jobs**, and mixing them is the usual failure
 - Only the one reframe and its two or three numbers appear in both.
 - What people save comes early: the cover lists the collection, or slide 2 holds the map or checklist.
 - An explainer runs: the pain felt, the pain measured, the shift, the options, how it works, what it catches, what it misses, the reader's decision. Show the unflattering number; it is what makes the advice usable.
-- Slide structures, word budget, brand look and build script stay in content-factory: `linkedin-posts/formats/carousel-playbook.md`.
+- Size, slides, type and checks: [the carousel format](../formats/carousel.md). The build script stays in content-factory: `linkedin-posts/formats/carousel-playbook.md`.
 
 ## What we tried
 

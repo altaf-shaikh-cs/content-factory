@@ -1,4 +1,4 @@
-<!-- GENERATED, read-only. Source: ai-cue-graph-studio/formats/short-reel.md at commit 4a9a90b.
+<!-- GENERATED, read-only. Source: ai-cue-graph-studio/formats/short-reel.md at commit fbf74a1.
      Change the studio's file, then run: python3 scripts/studio-craft.py
      Links to files outside this folder do not open here. -->
 
@@ -103,4 +103,4 @@ Nothing is posted by a tool. `post.md` holds what he needs to post it himself.
 - `tools/new-site` does not make a reel folder; the template is copied by hand.
 - No check of motion itself. Frame-to-frame change can point at a passage; it cannot say whether it feels right.
 - No library entries for reels, lettering made of objects, or camera flights.
-- No sound tool and no captions for a spoken reel.
+- The [kits](../kits/README.md) for a spoken reel (captions, probe, mixer) came from a reel made elsewhere; no reel started here has used them yet.

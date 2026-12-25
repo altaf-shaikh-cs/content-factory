@@ -1,4 +1,4 @@
-<!-- GENERATED, read-only. Source: ai-cue-graph-studio/formats/post-image.md at commit b27d3e0.
+<!-- GENERATED, read-only. Source: ai-cue-graph-studio/formats/post-image.md at commit fbf74a1.
      Change the studio's file, then run: python3 scripts/studio-craft.py
      Links to files outside this folder do not open here. -->
 
@@ -10,7 +10,7 @@ its approved carousel and the audit of why post images looked weaker than the si
 
 [The file](#the-file) · [Order of work](#order-of-work) · [1 The idea](#1-the-idea-in-one-line) · [2 Three thumbnails](#2-three-thumbnails) · [3 The picture](#3-the-picture) · [4 The type](#4-the-type) · [5 Checks](#5-checks) · [6 The approval gate](#6-the-approval-gate) · [7 Export and record](#7-export-and-record) · [Open for the owner](#open-for-the-owner)
 
-A carousel is not a post image: see [LinkedIn](../platforms/linkedin.md#carousel).
+A carousel is not a post image: it has [its own page](carousel.md).
 
 ## The file
 
