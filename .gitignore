@@ -18,3 +18,6 @@ snapshots/
 
 # Reel copies staged for posting; the tracked render stays in the post's reel/exports/
 linkedin-posts/posts/**/ready/**/*.mp4
+
+# generated from the private studio repo by scripts/studio-craft.py; this repo is public
+agents/studio-craft/
