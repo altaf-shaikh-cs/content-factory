@@ -6,12 +6,15 @@
 
 Reads the studio's committed text (HEAD), never its working tree, so half-finished edits are not copied.
 Each copy starts with a header naming its source file and the last commit that changed it.
+An index table row whose first cell links to a playbook that is not copied is left out, and the header says so.
 STUDIO=<path> overrides the studio's location. Without a studio to read, both forms exit 2: not checked.
 
 The copy is committed so cloud runs have it. The studio repo is private and this repo is public, so committing a
 regenerated copy publishes it: read the diff first.
 """
 import os
+import posixpath
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,8 +27,6 @@ FILES = [
     "platforms/linkedin.md",
     "platforms/linkedin-video.md",
     "platforms/instagram-reels.md",
-    "platforms/x.md",
-    "platforms/youtube-long.md",
     "formats/short-reel.md",
     "formats/post-image.md",
     "formats/image-generation.md",
@@ -39,13 +40,29 @@ def git(*args):
     return r.stdout
 
 
+def drop_uncopied_rows(name, text):
+    """Leave out table rows whose first cell links to a platforms/ or formats/ page that is not in FILES."""
+    kept = []
+    for line in text.splitlines(keepends=True):
+        m = re.match(r"\|\s*\[[^\]]*\]\(([^)#:]+\.md)(?:#[^)]*)?\)", line)
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), m[1])) if m else ""
+        if target.startswith(("platforms/", "formats/")) and target not in FILES:
+            continue
+        kept.append(line)
+    return "".join(kept)
+
+
 def expected(name):
     commit = git("log", "-1", "--format=%h", "HEAD", "--", name).strip()
+    source = git("show", f"HEAD:{name}")
+    text = drop_uncopied_rows(name, source)
+    note = "     Table rows for pages that are not in this copy are left out.\n" if text != source else ""
     return (
         f"<!-- GENERATED, read-only. Source: ai-cue-graph-studio/{name} at commit {commit}.\n"
         "     Change the studio's file, then run: python3 scripts/studio-craft.py\n"
+        f"{note}"
         "     Links to files outside this folder do not open here. -->\n\n"
-    ) + git("show", f"HEAD:{name}")
+    ) + text
 
 
 def main():

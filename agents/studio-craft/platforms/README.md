@@ -1,5 +1,6 @@
 <!-- GENERATED, read-only. Source: ai-cue-graph-studio/platforms/README.md at commit c0fc06e.
      Change the studio's file, then run: python3 scripts/studio-craft.py
+     Table rows for pages that are not in this copy are left out.
      Links to files outside this folder do not open here. -->
 
 # Platforms
@@ -11,11 +12,8 @@ What is true of a **place**, kept apart from how to make things. The owner's rea
 | Playbook | Results so far |
 |---|---|
 | [Instagram Reels](instagram-reels.md) | none: two cuts made, neither posted |
-| [YouTube Shorts](youtube-shorts.md) | none |
-| [YouTube long video](youtube-long.md) | none: one video out since 2026-12-21, numbers not yet read |
 | [LinkedIn video](linkedin-video.md) | none |
 | [LinkedIn posts](linkedin.md): text, image, carousel | one account's posts, June to September 2026, from content-factory's tracker |
-| [X](x.md) | none: four drafts, none known to be posted |
 
 ## How it is used
 
