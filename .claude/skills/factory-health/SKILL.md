@@ -21,6 +21,7 @@ Channel agents exit quietly when there is nothing to do, so a healthy no-op and 
 | `./linkedin-posts/TODO.md` → `## Ready to ship` | Finished LinkedIn posts never published |
 | `./linkedin-posts/performance/tracker.md` → `## Unshipped register` | Same, cross-checked |
 | Each channel's `TODO.md` Queue section | Whether the channel is starved of ideas |
+| `python3 scripts/studio-craft.py --check` | Whether `agents/studio-craft/` still matches the studio's playbooks |
 
 Channels to check: `linkedin`, `x`, `instagram`, `blog`.
 
@@ -82,7 +83,19 @@ Report the count and whether it is at or above the ship-gate threshold of **3** 
 
 ---
 
-## Step 4 — Report
+## Step 4 — Craft copy
+
+```bash
+python3 scripts/studio-craft.py --check
+```
+
+- Exit 0: current, leave it out of the report.
+- Exit 1: list the files it names under `CRAFT COPY`. The fix is the command it prints, then a commit; this skill does not run it.
+- Exit 2: print its `NOT CHECKED` line under `CRAFT COPY`. A cloud run always lands here, because it has no studio repo. Never report it as current.
+
+---
+
+## Step 5 — Report
 
 Lead with the verdict. This output usually arrives as a push notification, so the first two lines have to carry it alone.
 
@@ -106,6 +119,9 @@ HEALTHY
 REVIEW GATE
   #36  content: linkedin - claude-code-auto-mode-classifier   4d open
   #35  content: blog — five-rung-ai-automation-ladder         4d open
+
+CRAFT COPY
+  stale: agents/studio-craft/platforms/linkedin.md
 
 NEXT ACTION
   <the single highest-leverage thing, one line>
