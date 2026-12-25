@@ -197,7 +197,7 @@ Audio: <trending | original VO> — <why>
 2. <beat> (~Xs)
 3. <beat>
 ... (3-6 beats; each must hold retention into the next)
-Payoff/CTA — <the close: follow/save/comment reason>
+Payoff/CTA — <the close: the send first, never a comment keyword; PLAYBOOK.md §7>
 
 ## Caption direction
 <first-line hook for the caption + the CTA>
@@ -230,7 +230,7 @@ Run all N at once. Each gets the plan + its angle + the STYLE/FORMAT/LENGTH deci
 - **Hook owns the first 1-2 seconds.** On-screen text + the spoken/VO line + a concrete visual. No "hey guys", no logo intro, no slow build.
 - Structure as **timed beats**. For each beat give: `[t]` timestamp, **On-screen** text overlay, **Spoken/VO** line (or `[to camera]` line if on-camera), **Visual** (what's on screen / B-roll / screen-recording).
 - Every beat must **earn the next second** — open loops, fast cuts, payoff withheld just enough.
-- Land a clear **payoff** and a **CTA** that gives a reason to follow/save/comment. CTA must be **public-shareable** (no "DM me to try the internal tool").
+- Land a clear **payoff** and a **CTA** that gives a reason to send it on (`PLAYBOOK.md` §7; never a comment keyword). CTA must be **public-shareable** (no "DM me to try the internal tool").
 - Write the **caption**: a hook first line (visible before "more"), short body, CTA, then **3-5 relevant hashtags**.
 - Name the **audio** (trending vs original VO) consistent with the plan.
 - Never invent stats, quotes, or claims not in the source idea(s). **Strip company/tool names — keep the lesson.** No emojis unless Altaf asks.

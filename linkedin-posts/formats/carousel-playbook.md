@@ -435,7 +435,8 @@ While the follow card is on screen, the top-band logo fades out (0.3 s as the ca
 hidden, so the logo is never doubled. The Reel ends on the follow card, held to the last frame: the
 close never brings back the hook's visual (Altaf, v3: the loop-back bubble read as a stray frame).
 No arrows, pointers or drawn Instagram buttons. No credit line ("Made with ...") anywhere: the Reel,
-the cover or the caption. No "comment KEYWORD" unless a DM automation exists.
+the cover or the caption. Never "comment KEYWORD": the ask is the send
+(`instagram-reels/PLAYBOOK.md` §7).
 
 **Specs.** 1080x1920, 30 fps, H.264 High yuv420p, AAC 48 kHz, `+faststart`; words inside the frame
 bands above; the cover is a separate still with every word inside y 300-1620 (the 3:4 grid crop).

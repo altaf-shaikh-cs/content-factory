@@ -75,14 +75,15 @@ The Strategist picks per reel. Demos almost always faceless; hot-takes and stori
 ## §6 — Caption & hashtags
 
 - **First line is a second hook** — it's what shows above "...more". Don't waste it restating the title; add a reason to expand.
-- Keep the body short; end with a **CTA** (comment prompt, save reason, follow reason).
+- Keep the body short; end with a **CTA** (send, save or follow reason, or a genuine question; §7).
 - **3-5 relevant hashtags.** Mix niche (#aiengineering, #buildinpublic) over broad (#ai, #tech). Broad tags drown you; niche tags reach the right people. Never spam 15+.
 - No emojis (project rule) unless Altaf asks.
 
 ---
 
-## §7 — CTA: earn the follow/save/comment
+## §7 — CTA: earn the send
 
+- **The send comes first.** Ask the viewer to pass it to one person: the send is the signal, a comment is not. Never ask for a keyword in the comments. This is the one rule on asks for reels, from the studio's `platforms/instagram-reels.md`.
 - **Save-bait:** "Save this before you build your next agent." (works for demos/listicles)
 - **Comment-bait:** a genuine question or a "which side are you on" for hot-takes.
 - **Follow-bait:** "Part 2 tomorrow" / "Following along? I post one of these a day."

@@ -41,7 +41,7 @@ Because one idea can fuel many reels and a reel can use many ideas, **ideas are 
 9. **Name an audio approach** — trending-audio (reach) vs original voiceover (evergreen).
 10. **Never invent statistics, quotes, or claims** not in the source idea(s). Pattern reels must be grounded in real source files.
 11. **Strip company names, internal tool names, private details.** Keep the lesson.
-12. **CTA must be public-shareable.** No "DM me to try the internal tool". Prefer follow/save/comment reasons.
+12. **CTA must be public-shareable.** No "DM me to try the internal tool". Ask for the send first, never for a keyword in the comments (`PLAYBOOK.md` §7).
 13. **One reel scripted per production run.** The map can list many; script exactly one.
 14. **Every handoff is BOTH printed AND saved** to the per-reel folder. Never one without the other.
 15. **No emojis** unless the user explicitly asks. (Hashtags are allowed; emojis are not.)
