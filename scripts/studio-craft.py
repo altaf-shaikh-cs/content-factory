@@ -8,7 +8,8 @@ Reads the studio's committed text (HEAD), never its working tree, so half-finish
 Each copy starts with a header naming its source file and the last commit that changed it.
 STUDIO=<path> overrides the studio's location. Without a studio to read, both forms exit 2: not checked.
 
-The copy is gitignored: the studio repo is private and this repo is public, so committing it publishes it.
+The copy is committed so cloud runs have it. The studio repo is private and this repo is public, so committing a
+regenerated copy publishes it: read the diff first.
 """
 import os
 import subprocess
