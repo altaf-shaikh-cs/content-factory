@@ -8,7 +8,7 @@ trigger: /linkedin-growth-agent
 
 A daily-loop LinkedIn post factory. The user keeps dropping raw ideas into a folder; each invocation processes ONE new idea end-to-end (or no-ops if there are none).
 
-**Platform playbook:** what LinkedIn rewards and limits, and what this account's posts showed, is in `~/Work/ai-cue-graph-studio/platforms/linkedin.md`. Read it before the format call. A cloud run does not have it and carries on with this file.
+**Platform playbook:** what LinkedIn rewards and limits, and what this account's posts showed, is in `agents/studio-craft/platforms/linkedin.md`. Read it before the format call. It is a read-only copy of the studio's file, present in every clone, cloud runs included.
 
 **Default variations per post: 3. Override with `/linkedin-growth-agent 2` to use 2 variants for this run.**
 

@@ -11,7 +11,7 @@ Generates on-brand SVG images for any channel. Draws from a curated inspiration 
 **Inspiration library:** `./agents/image-gen/inspiration/`
 **Style index:** `./agents/image-gen/inspiration/MANIFEST.md`
 
-**Craft playbooks:** how a post image goes from idea to export is in `~/Work/ai-cue-graph-studio/formats/post-image.md`; how a picture is generated is in `formats/image-generation.md` beside it. A generated picture with real type on top is allowed (Altaf, 2026-12-24) and follows those two; the SVG steps below are for drawn images. A cloud run does not have them and carries on with this file.
+**Craft playbooks:** how a post image goes from idea to export is in `agents/studio-craft/formats/post-image.md`; how a picture is generated is in `image-generation.md` beside it. A generated picture with real type on top is allowed (Altaf, 2026-12-24) and follows those two; the SVG steps below are for drawn images. Both are read-only copies of the studio's files, present in every clone, cloud runs included.
 
 **Carousels are not single images.** When the brief is a carousel (a LinkedIn document or an Instagram multi-image post), skip the style selection below and follow [`linkedin-posts/formats/carousel-playbook.md`](../../../linkedin-posts/formats/carousel-playbook.md): the TeachMeBro visual system (§7), platform specs (§8), the round-1 checklist (§10), and the `deck-r6.py` template (§11). Read it on every carousel, before the first slide.
 
