@@ -42,7 +42,7 @@ Because a reel can draw on many ideas — and one idea can fuel several reels �
 | **Consumption** | drain oldest 1 idea | **map the whole library**, then script ONE chosen candidate (Direct/Combo/Pattern) |
 | **Selection** | filename order | **reel-worthiness score** (visual potential, hook, demoability, length-fit) — the map ranks; top unproduced wins |
 | **Style** | n/a | **per-reel: faceless (text+VO+B-roll) OR on-camera (talking head)** — the Strategist decides |
-| **Length** | char limit | **time budget.** 7-15s for max reach; 20-40s talking-head; up to 60-90s for tutorials. Retention is the metric. |
+| **Length** | char limit | **time budget.** Follows the idea, up to 3 minutes (`PLAYBOOK.md` §1). Retention is the metric. |
 | **Hook** | first ~7 words | **first 1-2 seconds** — on-screen text + spoken line + a visual that stops the thumb. No slow intros, no "hey guys". |
 | **Hashtags** | none (X) / 3-5 (LI) | **3-5 relevant** — IG discovery still benefits from targeted tags. Niche > broad. Still no emojis. |
 | **Image** | in-stream graphic | **cover frame** — 1080×1920 (9:16) reel cover + a 1080×1350 (4:5) grid-safe variant |
@@ -171,7 +171,7 @@ Decide and state, at the top of the plan:
 
 1. **STYLE** — `FACELESS` (text-on-screen + voiceover + screen-recording/B-roll) or `ON-CAMERA` (talking head + B-roll overlays). Choose from the content: demos/screens → faceless; opinions/story → on-camera often wins trust. State the one-line rationale.
 2. **FORMAT** — one of: `talking-head`, `screen-demo`, `text-B-roll`, `listicle`. 
-3. **LENGTH** target in seconds (7-15 reach / 20-40 talking-head / up to 90 tutorial) + why.
+3. **LENGTH** target in seconds: what the idea needs, up to 3 minutes (`PLAYBOOK.md` §1) + why.
 4. **AUDIO** approach — trending-audio (reach, faceless/text reels) vs original voiceover (clarity, evergreen). 
 
 Print `[HANDOFF: REEL STRATEGIST]` AND save `01-reel-plan.md`:
@@ -295,7 +295,7 @@ Print `[HANDOFF: EDITOR]` — valid JSON only → `03-editor-verdict.json` (roun
     "A": { "hook_1_2s": 9, "retention_arc": 8, "payoff": 8, "clarity": 9, "cta_strength": 7, "avg": 8.2 },
     "B": { "hook_1_2s": 8, "retention_arc": 7, "payoff": 9, "clarity": 8, "cta_strength": 8, "avg": 8.0 }
   },
-  "length_check": { "A": "pass (~24s)", "B": "pass", "C": "long (~75s) — trim" },
+  "length_check": { "A": "pass (~24s)", "B": "pass", "C": "over its target (~75s against 40s) — trim" },
   "runner_up_notes": { "B": "<what the winner should borrow>" },
   "issues": [
     {

@@ -36,7 +36,7 @@ Because one idea can fuel many reels and a reel can use many ideas, **ideas are 
 4. **Hook lands in the first 1-2 seconds.** No "hey guys", no logo intro, no slow build. On-screen text + spoken line + a visual.
 5. **Every reel names a STYLE** — `FACELESS` (text + VO + B-roll) or `ON-CAMERA` (talking head). The Strategist decides per reel.
 6. **Every reel is a timed shooting script** — beats with timestamp, on-screen text, spoken/VO line, and visual cue. Not a paragraph.
-7. **Length serves retention.** 7-15s for reach, 20-40s talking-head, up to ~90s tutorial. State the target.
+7. **Length follows the idea,** up to 3 minutes (`PLAYBOOK.md` §1). State the target and why.
 8. **3-5 relevant hashtags** in the caption — niche over broad. Never spammy. (IG differs from X here — tags aid discovery.)
 9. **Name an audio approach** — trending-audio (reach) vs original voiceover (evergreen).
 10. **Never invent statistics, quotes, or claims** not in the source idea(s). Pattern reels must be grounded in real source files.

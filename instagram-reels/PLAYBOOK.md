@@ -11,7 +11,7 @@ Reels reach is driven by **watch-time and completion rate**, amplified by **shar
 - **Hook the first 1-2 seconds or lose them.** Most scrollers leave in under 3s. The opening frame + first line decide everything.
 - **Front-load the payoff tease.** Tell them what they'll get, then make them watch to get it.
 - **Design for the loop.** A reel that ends where it began (or sets up a re-watch) racks up watch-time. End on a line that makes the first frame land harder. A rendered TeachMeBro Reel loops through its words, never its pictures: it ends on the follow card, and the hook's visual does not come back (Altaf, v3; `../linkedin-posts/formats/carousel-playbook.md` §12).
-- **Shorter wins for reach.** 7-15s reels complete more often → more reach. Go longer (20-40s talking-head, up to ~90s tutorial) only when the value needs it.
+- **Length follows the idea.** There is no ideal length. The limit is 3 minutes, and longer reels are recommended the same way. Cut what does not earn its seconds; never cut to hit a number. This is the one length rule for reels, from the studio's `platforms/instagram-reels.md`.
 
 ---
 
@@ -108,7 +108,7 @@ The Strategist picks per reel. Demos almost always faceless; hot-takes and stori
 - [ ] Readable with **sound off** (on-screen text carries the meaning).
 - [ ] **One clear payoff**, teased early and delivered.
 - [ ] **No dead beats** — every segment earns the next.
-- [ ] Length matches the goal (short for reach, longer only if value needs it).
+- [ ] Length follows the idea, within 3 minutes (§1).
 - [ ] **CTA is public-shareable** and gives a real reason to act.
 - [ ] Caption first line is a second hook; **3-5 niche hashtags**.
 - [ ] **Audio approach** named.

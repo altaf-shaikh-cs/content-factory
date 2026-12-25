@@ -330,7 +330,8 @@ never copy it.
 - **Glanceable.** Chips, tiles, meters and lanes, not paragraphs. If a line won't fit, it gets shorter;
   the type never gets smaller.
 - **He decides the format.** Past numbers inform the call; they never overrule his.
-- **Longer is fine, rushed is not.** A 178 s Reel was approved. Each beat holds until its line
+- **Length follows the idea, and nothing is rushed.** The limit is 3 minutes
+  (`instagram-reels/PLAYBOOK.md` §1); a 178 s Reel was approved. Each beat holds until its line
   finishes, and a detail on screen for under about 2 s gets moved, not squeezed.
 - **Simpler wins.** If something only adds a thing to read (v3's progress line), it comes out.
 
