@@ -22,6 +22,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "agents" / "studio-craft"
 STUDIO = Path(os.environ.get("STUDIO", Path.home() / "Work" / "ai-cue-graph-studio"))
+# The pages Altaf approved for this public repo: seven, his decision (2026-12-25). Only he widens this list.
+# A page in FILES that is not here stops the script. Never add one here to get past that: ask him first.
+ALLOWED = frozenset({
+    "platforms/README.md",
+    "platforms/linkedin.md",
+    "platforms/linkedin-video.md",
+    "platforms/instagram-reels.md",
+    "formats/short-reel.md",
+    "formats/post-image.md",
+    "formats/image-generation.md",
+})
 FILES = [
     "platforms/README.md",
     "platforms/linkedin.md",
@@ -70,6 +81,11 @@ def main():
     if args not in ([], ["--check"]):
         print(__doc__)
         return 64
+    refused = [n for n in FILES if n not in ALLOWED]
+    if refused:
+        print("\n".join(f"not approved for the public copy: {n}" for n in refused))
+        print("studio-craft: REFUSED, nothing written. Only Altaf adds a page to ALLOWED.")
+        return 1
     if not (STUDIO / ".git").exists():
         print(f"studio-craft: NOT CHECKED, no studio repo at {STUDIO}")
         return 2
