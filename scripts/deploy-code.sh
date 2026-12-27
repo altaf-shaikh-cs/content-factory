@@ -25,6 +25,16 @@ fi
 
 branch="$(git rev-parse --abbrev-ref HEAD)"
 echo "Pushing $branch -> fork/main ..."
-git push fork "$branch:main"
-echo "Done. The routines will pick this up on their next run."
+# --porcelain prints one line per ref; its first character is "=" when the
+# remote already had the commit, so nothing moved.
+result="$(git push --porcelain fork "$branch:main")"
+pushed=$?
+printf '%s\n' "$result"
+if [ "$pushed" -ne 0 ]; then
+  echo "Nothing was shipped: the push failed." >&2
+elif printf '%s\n' "$result" | grep -q '^='; then
+  echo "Nothing was shipped: fork/main already has this commit."
+else
+  echo "Done. The routines will pick this up on their next run."
+fi
 echo "Run 'bash scripts/mirror-personal.sh' to refresh the personal mirror now (or wait for the daily cron)."
