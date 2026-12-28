@@ -1,0 +1,49 @@
+{
+  "title": "One page, 101 queries",
+  "covers": [
+    { "shape": "stack", "headline": "Same page. *One line* changed.",
+      "unit": "queries",
+      "items": [ { "name": "asking in a loop", "n": 101 }, { "name": "asking once", "n": 2 } ] },
+    { "shape": "evidence", "headline": "The code looks fine. *The log does not.*", "label": "Query log, one page load", "sample": true,
+      "ring": "id = ", "ringTo": ";",
+      "lines": [
+        "SELECT * FROM posts LIMIT 100;",
+        "SELECT * FROM authors WHERE id = 7;",
+        "SELECT * FROM authors WHERE id = 12;",
+        "SELECT * FROM authors WHERE id = 3;",
+        "SELECT * FROM authors WHERE id = 7;",
+        "SELECT * FROM authors WHERE id = 41;",
+        "SELECT * FROM authors WHERE id = 9;",
+        "SELECT * FROM authors WHERE id = 12;",
+        "SELECT * FROM authors WHERE id = 28;"
+      ] },
+    { "shape": "count", "headline": "One page. *101 queries.*", "mark": "SELECT", "total": 101, "few": 1,
+      "fewNote": "1 you wrote", "restNote": "100 the loop wrote" },
+    { "shape": "strike", "before": "Your", "cut": "database", "put": "loop", "after": "is slow.", "why": "100 posts, and 100 extra trips to ask who wrote them." }
+  ],
+  "slides": [
+    { "shape": "evidence", "headline": "The same line, *100 times.*", "label": "Query log, one page load", "sample": true,
+      "ring": "id = ", "ringTo": ";",
+      "lines": [
+        "SELECT * FROM posts LIMIT 100;",
+        "SELECT * FROM authors WHERE id = 7;",
+        "SELECT * FROM authors WHERE id = 12;",
+        "SELECT * FROM authors WHERE id = 3;",
+        "SELECT * FROM authors WHERE id = 7;",
+        "SELECT * FROM authors WHERE id = 41;",
+        "SELECT * FROM authors WHERE id = 9;",
+        "SELECT * FROM authors WHERE id = 12;",
+        "SELECT * FROM authors WHERE id = 28;"
+      ] },
+    { "shape": "route", "headline": "Where the 100 come from", "steps": ["Ask for the posts", "Ask who wrote it, once per post", "Send the page"],
+      "turn": { "at": 1, "kind": "loop", "times": 100 } },
+    { "shape": "point", "headline": "Nothing here looks wrong", "body": "There is no query in this loop. But *post.author* is not a value. It is a trip to the database, hidden behind a dot.",
+      "panels": [ { "label": "The template", "tone": "bad", "ring": "post.author", "lines": ["for post in posts:", "    print(post.title)", "    print(post.author.name)"] } ] },
+    { "shape": "point", "headline": "The fix is *one line*", "body": "Load the authors together with the posts. Now it is 2 queries, for 100 posts or for 10,000.",
+      "panels": [
+        { "label": "Before: 101 queries", "tone": "bad", "lines": ["posts = Post.objects.all()"] },
+        { "label": "After: 2 queries", "tone": "good", "ring": ".prefetch_related", "lines": ["posts = Post.objects", "    .prefetch_related(\"author\")"] } ] },
+    { "shape": "strike", "before": "Fetch", "cut": "everything", "put": "what you", "after": "show.", "why": "If the page never shows the author, loading it up front is waste too." },
+    { "shape": "close", "headline": "Open your slowest page. How many queries did you expect?", "save": "Save this for the next page that takes four seconds." }
+  ]
+}

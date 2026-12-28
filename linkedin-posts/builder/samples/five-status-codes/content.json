@@ -1,0 +1,22 @@
+{
+  "title": "Five status codes people mix up",
+  "covers": [
+    { "shape": "index", "headline": "Five codes people *mix up*", "items": [
+      { "key": "401", "name": "Who are you?" }, { "key": "403", "name": "I know you. Still no." }, { "key": "404", "name": "Nothing here." },
+      { "key": "409", "name": "Someone got here first." }, { "key": "429", "name": "Slow down." } ] },
+    { "shape": "strike", "before": "403 means", "cut": "who are you?", "put": "you may not.", "why": "401 asks who you are. A new token fixes that one, never this one." }
+  ],
+  "slides": [
+    { "shape": "point", "key": "401", "headline": "I do not know who you are", "body": "No login came with the request, or the token is too old. *Send a fresh one.*",
+      "panels": [ { "label": "Fix it by adding", "tone": "good", "ring": "Bearer", "lines": ["Authorization: Bearer <token>"] } ] },
+    { "shape": "point", "key": "403", "headline": "I know you. Still no.", "body": "A new token will not help. *A new permission will.*",
+      "panels": [ { "label": "A login that may only read", "tone": "bad", "ring": "DELETE", "lines": ["GET    /reports/7   200", "DELETE /reports/7   403"] } ] },
+    { "shape": "point", "key": "404", "headline": "Nothing here", "body": "Or the API is *hiding it on purpose*, so you cannot tell that a private thing exists.",
+      "panels": [ { "label": "Someone else's private file", "tone": "bad", "ring": "404", "lines": ["GET /files/private-1  404"] } ] },
+    { "shape": "point", "key": "409", "headline": "Someone got here first", "body": "Your change clashes with what is there now. *Fetch the latest, then try again.*",
+      "panels": [ { "label": "Two people edit one page", "tone": "bad", "ring": "409", "lines": ["Asha saves   200", "Ravi saves   409"] } ] },
+    { "shape": "point", "key": "429", "headline": "Slow down", "body": "Too many requests. The answer often says *how long to wait.*",
+      "panels": [ { "label": "Read this header first", "tone": "good", "ring": "Retry-After", "lines": ["429 Too Many Requests", "Retry-After: 30"] } ] },
+    { "shape": "close", "headline": "Which one did you send when you meant another?", "save": "Save this for your next API review." }
+  ]
+}

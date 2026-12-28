@@ -1,0 +1,7 @@
+{
+  "title": "Refused on purpose",
+  "covers": [
+    { "shape": "route", "headline": "Eleven important things I learned about caching while building many different systems — a thread",
+      "steps": ["The browser asks the network edge for a page it may or may not already hold", "The edge asks the server", "The server asks the database, which is 87% of the time"], "turn": { "at": 1, "kind": "break" } }
+  ]
+}

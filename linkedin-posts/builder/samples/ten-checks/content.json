@@ -1,0 +1,9 @@
+{
+  "title": "Ten checks for 1,000 commits",
+  "covers": [
+    { "shape": "count", "headline": "1,000 commits. *10 checks.*", "total": 1000, "few": 10, "restTone": "quiet",
+      "at": [499, 749, 624, 686, 717, 702, 694, 698, 700, 701], "fewNote": "10 you test", "restNote": "the rest you never open" },
+    { "shape": "stack", "headline": "Stop *reading* diffs.", "unit": "checks", "items": [ { "name": "one by one", "n": 1000 }, { "name": "halving", "n": 10 } ] },
+    { "shape": "strike", "before": "Find bugs by", "cut": "reading.", "put": "halving.", "why": "10 checks cover 1,000 commits." }
+  ]
+}
