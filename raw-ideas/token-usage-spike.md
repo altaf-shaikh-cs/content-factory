@@ -42,7 +42,7 @@ Worst sessions:
 4. ~/.claude/settings.json has "modelSettings": {"claude-opus-5":
    {"effortLevel": "high"}} overriding the global "effortLevel": "medium".
    Consider dropping the override; raise per-session when needed.
-5. Cosmetic: 497MB of transcripts on disk, 305MB in cda-api-automation alone.
+5. Cosmetic: 497MB of transcripts on disk, 305MB in one work repository alone.
 
 Items 1 and 3 alone should cut usage by more than half.
 
@@ -115,6 +115,6 @@ Fixes, in order of impact
 2. Stop reading whole files. Use grep/rg to locate, then sed -n 'X,Yp' or Read with offset/limit. A 138k-token Read is never justified. Your CLAUDE.md is good about routing — add a line about read discipline.
 3. /clear between tasks. A 28-hour session isn't continuity, it's a tax. New topic → new session. Your work is naturally task-shaped (one PR review, one deploy verification) — one session per task.
 4. "effortLevel": "high" on claude-opus-5 in your settings overrides your global medium. High effort means more thinking tokens per turn, multiplied across 400–950 calls per session. high is the right default for hard work, but it's currently applied to every trivial turn too. Consider dropping the model-specific override and keeping the global medium, raising it per-session when you need it.
-5. Minor: 305MB of transcripts in cda-api-automation alone (497MB total). Doesn't cost tokens, but it's a signal of how long those sessions ran.
+5. Minor: 305MB of transcripts in one work repository alone (497MB total). Doesn't cost tokens, but it's a signal of how long those sessions ran.
 
 Items 1 and 3 alone should cut you by more than half without changing a thing about the work you do.

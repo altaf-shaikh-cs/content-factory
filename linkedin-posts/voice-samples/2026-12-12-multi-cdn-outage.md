@@ -7,7 +7,7 @@ This is a reference for his writing voice, not a raw idea and not a draft to rew
 
 When a global CDN fails, why do some brands keep running smoothly while major of them crashed?
 
-Like many of you, I watched yesterday as the internet struggled through the global CDN outage. But here at Contentstack, we didn't just survive; we stayed operational.
+Like many of you, I watched yesterday as the internet struggled through the global CDN outage. But here at [my employer], we didn't just survive; we stayed operational.
 
 As part of the Content Delivery team, this isn't just theory—it's my daily engineering reality. While much of the world was down, our engineers were living in peace because we had one crucial piece of architecture in place: a Multi-CDN Strategy.
 
@@ -30,7 +30,7 @@ Cons:
 * Maintenance 
 * Not for everyone 
 
-#MultiCDN #ResilienceEngineering #Contentstack #ContentDelivery #TechInfrastructure #Engineering #CloudflareOutage #GlobalOutage
+#MultiCDN #ResilienceEngineering #[my employer] #ContentDelivery #TechInfrastructure #Engineering #CloudflareOutage #GlobalOutage
 
 ## Voice notes
 

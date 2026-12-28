@@ -96,7 +96,7 @@ Content demographics (who saw the posts) vs audience demographics (who follows):
 
 | Slice | Content | Audience | Read |
 |---|---:|---:|---|
-| Contentstack | 13% | 9% | over-served to colleagues |
+| My employer | 13% | 9% | over-served to colleagues |
 | Mumbai Metropolitan | 45% | 43% | hyper-local |
 | Entry seniority | 36% | 36% | — |
 | Senior seniority | 29% | 37% | content skews junior vs the follower base |
@@ -170,7 +170,7 @@ Four finished posts idle. This is the same 17-day gap seen from the supply side:
 
 **Geography:** Mumbai Metropolitan Region 44% · Greater Bengaluru 8% · Greater Delhi 5% · Greater Hyderabad 3%
 **Seniority:** Senior 37% · Entry 36% · Manager 3%
-**Companies:** Contentstack 9% · TCS 2% · Accenture 1% · Infosys 1%
+**Companies:** My employer 9% · TCS 2% · Accenture 1% · Infosys 1%
 **Company size:** 10,001+ 23% · 501–1,000 13% · 51–200 11%
 **Job titles:** Software Engineer 24% · Founder 2% · Data Engineer 2%
 **Industries:** IT Services & Consulting 34% · Software Development 30% · Tech/Internet 7%
@@ -224,7 +224,7 @@ The account's most important data point. Recorded in full because the aggregate 
 | Profile viewers | 11 | Profile view rate **0.17%** |
 | **Followers gained** | **0** | **Capture rate 0.00%** |
 
-**Viewer demographics (this post alone):** Entry 32% / Senior 24% (inverted vs the follower base), Greater Allahabad 4%, Noida 1%, Higher Education 3%, student orgs (MNNIT Allahabad mentorship, PICT ACM Student Chapter). Contentstack only 3% against 9% of the follower base — meaning distribution went overwhelmingly to **non-followers**.
+**Viewer demographics (this post alone):** Entry 32% / Senior 24% (inverted vs the follower base), Greater Allahabad 4%, Noida 1%, Higher Education 3%, student orgs (MNNIT Allahabad mentorship, PICT ACM Student Chapter). My employer only 3% against 9% of the follower base — meaning distribution went overwhelmingly to **non-followers**.
 
 **Verdict.** The reach is real and repeatable: humour buys distribution this account cannot otherwise buy, at near-zero production cost. The conversion is the failure, and the cause is specific — **the meme carried no bridge back to the author.** Nothing in it signals what Altaf builds, so a stranger who laughs has no reason to follow. 4,113 strangers arrived and left.
 

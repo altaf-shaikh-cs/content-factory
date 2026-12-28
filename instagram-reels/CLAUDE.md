@@ -57,7 +57,7 @@ Because one idea can fuel many reels and a reel can use many ideas, **ideas are 
 |-------------------------------------------------------|-------------------------------------------------------------------------|
 | "suggest reels" / "what reels can I make"             | Trigger `instagram-reels-agent` in **map-only** mode (refresh `reel-map.md`, print it). |
 | "process my reels" / "/instagram-reels-agent"         | Trigger the skill in **map + script** mode (refresh map, script top pick). |
-| "script a reel about X" / "/instagram-reels-agent X"  | Trigger the skill in **Mode C** (script that candidate / topic).        |
+| "script a reel about X" / "/instagram-reels-agent <topic>"  | Trigger the skill in **Mode C** (script that candidate / topic).        |
 | "run the loop" inside this folder                     | Use `../instagram.agent.md` prompt.                                      |
 | Drops a new file in `../raw-ideas/`                   | "Queued for the next map refresh — or run `/instagram-reels-agent` now." |
 | Edit a shipped reel script                            | Edit `reels/<reel-slug>-<date>/reel-script.md` directly. Don't re-run the pipeline unless asked. |

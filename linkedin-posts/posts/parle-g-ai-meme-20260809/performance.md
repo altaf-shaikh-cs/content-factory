@@ -43,9 +43,9 @@ The 9-unit gap between the aggregate figure (45) and the post-level social engag
 | Location | Mumbai Metro 39% · Bengaluru 7% · Pune 6% · Delhi 4% · **Greater Allahabad 4%** · Noida 1% |
 | Industry | IT Services 27% · Software Dev 25% · Tech/Internet 14% · **Higher Education 3%** |
 | Job title | Software Engineer 17% · Full Stack 1% · Founder 1% |
-| Company | Contentstack 3% · Deloitte 1% · **MNNIT Allahabad mentorship, PICT ACM Student Chapter** |
+| Company | My employer 3% · Deloitte 1% · **MNNIT Allahabad mentorship, PICT ACM Student Chapter** |
 
-Follower base for comparison: Senior 37% / Entry 36%, Contentstack 9%. This post inverted the seniority split and hit one-third the Contentstack concentration — distribution went overwhelmingly to **non-followers**, skewed young and student-heavy.
+Follower base for comparison: Senior 37% / Entry 36%, my employer 9%. This post inverted the seniority split and hit one-third the employer concentration — distribution went overwhelmingly to **non-followers**, skewed young and student-heavy.
 
 ## Agent Verdict
 
