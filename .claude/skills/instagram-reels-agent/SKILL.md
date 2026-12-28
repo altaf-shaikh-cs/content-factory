@@ -346,10 +346,11 @@ The image-gen-agent emits `[IMAGE REASONING]`, then writes `cover-1.svg`, `cover
 **Mandatory every production run.**
 
 1. Write `reel-script.md` (template below) — the deliverable.
-2. **DO NOT touch `../raw-ideas/`.**
-3. Update `./instagram-reels/TODO.md`: remove from **In Progress**; prepend a **Produced** line listing the reel folder, its **type**, and **all source idea filenames**.
-4. Refresh `reel-map.md` so the produced candidate is marked ✅ (and coverage updated).
-5. Print the final summary block.
+2. **Private check:** run `bash scripts/private-check.sh instagram-reels/reels/<reel-slug>-<YYYYMMDD>` from the repo root. STOP or COULD NOT CHECK means the script is not final: rewrite each line it names and run it again, and do not go to the next step until it passes. If it says NOT RUN, go on and repeat that line in the closing output and the PR body. Rules: `CLAUDE.md` § The private check.
+3. **DO NOT touch `../raw-ideas/`.**
+4. Update `./instagram-reels/TODO.md`: remove from **In Progress**; prepend a **Produced** line listing the reel folder, its **type**, and **all source idea filenames**.
+5. Refresh `reel-map.md` so the produced candidate is marked ✅ (and coverage updated).
+6. Print the final summary block.
 
 ---
 

@@ -327,6 +327,8 @@ DO NOT include: code on screens, company logos, text or titles, photorealism
 
 Print `[HANDOFF: FINAL ASSEMBLY]` AND save to `final-post.md`.
 
+**Private check:** run `bash scripts/private-check.sh blog-post/posts/<slug>` from the repo root. STOP or COULD NOT CHECK means the post is not final: rewrite each line it names and run it again, and do not go to the next step until it passes. If it says NOT RUN, go on and repeat that line in the closing output and the PR body. Rules: `CLAUDE.md` § The private check.
+
 ---
 
 ## Install Block (for any post introducing a skill)

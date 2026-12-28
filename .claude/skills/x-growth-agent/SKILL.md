@@ -375,9 +375,10 @@ The image-gen-agent emits an `[IMAGE REASONING]` block, then generates `impact-1
 **Mandatory every run. Never skip.**
 
 1. **Write `final-post.md`** (template below).
-2. **DO NOT touch `../raw-ideas/`.** Immutable, shared.
-3. **Update `./x-posts/TODO.md`:** remove from In Progress; prepend a Done line with source filename, post-folder link, date.
-4. **Print the final output block.**
+2. **Private check:** run `bash scripts/private-check.sh x-posts/posts/<slug>-<YYYYMMDD>` from the repo root. STOP or COULD NOT CHECK means the post is not final: rewrite each line it names and run it again, and do not go to the next step until it passes. If it says NOT RUN, go on and repeat that line in the closing output and the PR body. Rules: `CLAUDE.md` § The private check.
+3. **DO NOT touch `../raw-ideas/`.** Immutable, shared.
+4. **Update `./x-posts/TODO.md`:** remove from In Progress; prepend a Done line with source filename, post-folder link, date.
+5. **Print the final output block.**
 
 ---
 

@@ -39,7 +39,7 @@ The daily channel runs are **cloud routines** (scheduled Claude Code agents), no
 
 - **Content (routine → fork PR):** each routine picks the next item, derives a STABLE idea slug (not a date), and — if no open PR already covers that idea and there's something new worth producing — pushes a `claude/<channel>-<slug>` branch to the fork and opens a **within-fork PR** into the fork's own `main`. If the idea already has an open PR, or nothing new is worth producing, it stops without creating a PR. The run then merges its own PR into the fork's `main` (hard rule 10); no PR is left open for review. (Idempotent: re-running the next day won't duplicate an in-flight idea.)
 - **Code (you → fork):** commit locally, then `bash scripts/deploy-code.sh` pushes to the fork's `main` (via the `fork` remote / work SSH key). Routines pick it up on their next run. **Never `git push origin main`** — that puts commits on personal the fork lacks and breaks the mirror's fast-forward.
-- **Mirror (fork → personal):** `bash scripts/mirror-personal.sh` fast-forwards personal `main` from the fork's `main`. Runs daily at 11:00 AM via a launchd agent, and safe to run by hand. Non-destructive (only fetches the fork + pushes `origin/main`). Mac-awake only; if asleep, run it by hand — nothing is lost since the fork is the source of truth. See [`scripts/launchd/README.md`](./scripts/launchd/README.md).
+- **Mirror (fork → personal):** `bash scripts/mirror-personal.sh` fast-forwards personal `main` from the fork's `main`. Runs daily at 11:00 AM via a launchd agent, and safe to run by hand. Non-destructive (only fetches the fork + pushes `origin/main`). It holds the copy when new draft lines fail the private check (see **The private check**). Mac-awake only; if asleep, run it by hand — nothing is lost since the fork is the source of truth. See [`scripts/launchd/README.md`](./scripts/launchd/README.md).
 
 **Deploy path for any repo change a routine depends on:**
 1. Commit locally on `main`.
@@ -143,6 +143,17 @@ A machine may keep private notes on how the owner writes, thinks and decides. Th
 - **Nothing printed** (no config file, as in every cloud run): work from the skill's own rules, exactly as without this section.
 - **A pack printed:** it shapes wording and choices. The skill's own rules, the hard rules above and the ship gate win over it.
 - **It is private and this repo is public.** Never quote it, name it or save any of it: not in a plan, a draft, an editor note, a run row or a commit message. It is not a source of facts for a post, and hard rule 5 still applies to the draft.
+
+---
+
+## The private check
+
+`bash scripts/private-check.sh <post folder>` runs after the deliverable is written and before `TODO.md` marks it Done, in all four writing skills. It enforces hard rule 5 with the checker this machine names in `.private-check.local`, which git ignores; the script's header has the format.
+
+- **STOP (exit 1):** the draft is not final. Rewrite each line it names, wherever it is in the folder, and run it again until it is clean. Describe the thing generically; never write the matched text in a plan, an editor note, a run row or a commit message.
+- **COULD NOT CHECK (exit 2):** not a pass. Leave the idea in In Progress and say so in the run's closing output.
+- **NOT RUN** (no config file, as in every cloud run): go on, and repeat that line in the closing output and the PR body, so nobody reads the draft as checked.
+- **Cloud drafts are checked later on the Mac:** `scripts/mirror-personal.sh` checks the lines the fork added to the four channel folders before it copies them, and holds the copy on anything but a pass. The fork is public too, so this catches a draft before posting and before the mirror, not before the fork.
 
 ---
 

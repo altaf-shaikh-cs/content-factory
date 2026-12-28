@@ -480,9 +480,10 @@ The image-gen-agent will emit a `[IMAGE REASONING]` block (showing its dimension
 **This step is mandatory. Run it immediately after the Image Designer, every time — never skip it.**
 
 1. **Write `final-post.md`** in the per-post folder using the template below. Include the image dimensions and styles surfaced by the image-gen-agent in the `## Images` table.
-2. **DO NOT touch `../raw-ideas/`.** It's immutable and shared across channels. The source file stays where it is.
-3. **Update `./linkedin-posts/TODO.md`:** remove the entry from "In Progress"; prepend a line to "Done" with the source filename, a link to the post folder, and the date.
-4. **Print the final output block** (template below) in the conversation.
+2. **Private check:** run `bash scripts/private-check.sh linkedin-posts/posts/<slug>-<YYYYMMDD>` from the repo root. STOP or COULD NOT CHECK means the post is not final: rewrite each line it names and run it again, and do not go to the next step until it passes. If it says NOT RUN, go on and repeat that line in the closing output and the PR body. Rules: `CLAUDE.md` § The private check.
+3. **DO NOT touch `../raw-ideas/`.** It's immutable and shared across channels. The source file stays where it is.
+4. **Update `./linkedin-posts/TODO.md`:** remove the entry from "In Progress"; prepend a line to "Done" with the source filename, a link to the post folder, and the date.
+5. **Print the final output block** (template below) in the conversation.
 
 ---
 
