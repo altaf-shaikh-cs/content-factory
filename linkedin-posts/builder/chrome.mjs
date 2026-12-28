@@ -4,12 +4,14 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+// This machine cannot make the picture at all. Different from a picture that was refused.
+export class NotBuilt extends Error {}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function findChrome() {
-  if (process.env.CHROME) return process.env.CHROME;
-  const found = [];
-  for (const base of [join(homedir(), 'Library/Caches/ms-playwright'), join(homedir(), '.cache/ms-playwright')]) {
+  const found = process.env.CHROME ? [process.env.CHROME] : [];
+  if (!found.length) for (const base of [join(homedir(), 'Library/Caches/ms-playwright'), join(homedir(), '.cache/ms-playwright')]) {
     if (!existsSync(base)) continue;
     for (const d of readdirSync(base).filter((n) => n.startsWith('chromium_headless_shell')).sort().reverse()) {
       for (const sub of readdirSync(join(base, d))) {
@@ -17,15 +19,16 @@ function findChrome() {
       }
     }
   }
-  found.push('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium');
+  if (!process.env.CHROME) found.push('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium');
   const hit = found.find((p) => existsSync(p));
-  if (!hit) throw new Error('No Chrome found. Set CHROME to a Chrome or Chromium binary.');
+  if (!hit) throw new NotBuilt('no Chrome found (CHROME can name one)');
   return hit;
 }
 
 export async function openChrome() {
+  const binary = findChrome();
   const profile = mkdtempSync(join(tmpdir(), 'post-builder-'));
-  const proc = spawn(findChrome(), ['--headless', '--mute-audio', '--hide-scrollbars', '--no-first-run',
+  const proc = spawn(binary, ['--headless', '--mute-audio', '--hide-scrollbars', '--no-first-run',
     '--allow-file-access-from-files', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
   const close = async () => {
     const gone = new Promise((r) => proc.once('exit', r));

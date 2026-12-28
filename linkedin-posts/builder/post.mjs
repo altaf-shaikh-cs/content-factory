@@ -4,13 +4,14 @@
 //   node linkedin-posts/builder/post.mjs covers <folder>                          every candidate first slide, side by side at phone size
 //   node linkedin-posts/builder/post.mjs build <folder> [--as image|carousel] [--cover <shape>]
 // Writes to <folder>/exports/build-N/, never over an older build. Upload files appear only when the check passes.
+// Exit: 0 passed, 1 refused, 2 wrong command or content, 3 NOT BUILT because this machine lacks Chrome or a font.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { openChrome } from './chrome.mjs';
+import { NotBuilt, openChrome } from './chrome.mjs';
 import { ONLY_YOU, PHONE, judge, readBack, readable } from './check.mjs';
 import { recommend } from './recommend.mjs';
 import { H, INSIDE_ONLY, W, page } from './shapes.mjs';
@@ -22,7 +23,10 @@ export function readFolder(folder) {
   const file = ['final-post.md', 'post.md'].map((f) => join(dir, f)).find((p) => existsSync(p));
   if (!file) throw new Error(`No final-post.md or post.md in ${dir}`);
   const raw = readFileSync(file, 'utf8');
-  const post = (raw.split(/^## Final Post\s*$/m)[1] ?? raw).split(/^## /m)[0].trim();
+  // a finished post keeps its text under one of these two headings; post.md is the text itself
+  const section = raw.split(/^## (?:Final Post|Caption \(carousel\))\s*$/m)[1];
+  if (section === undefined && file.endsWith('final-post.md')) throw new Error(`${file} has no "## Final Post" or "## Caption (carousel)" section`);
+  const post = (section ?? raw).split(/^## /m)[0].trim();
   const c = join(dir, 'content.json');
   return { dir, post, content: existsSync(c) ? JSON.parse(readFileSync(c, 'utf8')) : {} };
 }
@@ -54,11 +58,13 @@ function nextBuild(dir) {
 
 const clip = (i) => ({ x: 0, y: i * H, width: W, height: H });
 
-async function render(chrome, slides, mode, post, out, name) {
+async function render(chrome, slides, mode, { post, content }, out, name) {
   const html = join(out, `${name}.html`);
   writeFileSync(html, page(slides, mode));
   await chrome.load(pathToFileURL(html).href, W, H * slides.length);
   const built = await chrome.run('window.built');
+  // a stand-in font changes every width, so nothing measured or drawn here would be the real slide
+  if (built.fonts.length) throw new NotBuilt(`fonts not installed: ${built.fonts.join(', ')}`);
   const files = [];
   for (let i = 0; i < slides.length; i++) {
     const f = join(out, mode === 'carousel' ? `${name}-${String(i + 1).padStart(2, '0')}.png` : `${name}.png`);
@@ -67,7 +73,7 @@ async function render(chrome, slides, mode, post, out, name) {
   }
   const phone = join(out, `${name}-phone.png`);
   writeFileSync(phone, await chrome.png(clip(0), PHONE / W));
-  const verdict = judge(built, { mode, post, phoneText: readPhone(phone, built.slides[0].headline), slides });
+  const verdict = judge(built, { mode, post, facts: content.facts, phoneText: readPhone(phone, built.slides[0].headline), slides });
   const pdf = mode === 'carousel' && !verdict.stop.length ? await chrome.pdf() : null;
   rmSync(html); rmSync(phone);
   return { verdict, files, pdf };
@@ -102,7 +108,8 @@ async function main([command, folder, ...rest]) {
   const usage = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 6).map((l) => l.slice(3)).join('\n');
   if (!['recommend', 'covers', 'build'].includes(command) || !folder) { console.log(usage); return 2; }
   const opt = (name) => { const i = rest.indexOf(`--${name}`); return i < 0 ? null : rest[i + 1]; };
-  const { dir, post, content } = readFolder(folder);
+  const source = readFolder(folder);
+  const { dir, post, content } = source;
   const advice = recommend(post, content);
   printRecommendation(advice);
   if (command === 'recommend') return 0;
@@ -119,13 +126,13 @@ async function main([command, folder, ...rest]) {
   if (mode === 'carousel' && !content.slides?.length) throw new Error('a carousel needs "slides" in content.json');
 
   const chrome = await openChrome();
+  const out = nextBuild(dir);
   try {
-    const out = nextBuild(dir);
     if (command === 'covers') {
       const files = [];
       let bad = 0;
       for (const [i, c] of covers.entries()) {
-        const r = await render(chrome, [c], 'image', post, out, `cover-${i + 1}-${c.shape}`);
+        const r = await render(chrome, [c], 'image', source, out, `cover-${i + 1}-${c.shape}`);
         printVerdict(`cover-${i + 1}-${c.shape}`, r.verdict);
         files.push(r.files[0]); bad += r.verdict.stop.length ? 1 : 0;
       }
@@ -134,7 +141,7 @@ async function main([command, folder, ...rest]) {
       return bad ? 1 : 0;
     }
     const slides = mode === 'image' ? [cover] : [cover, ...content.slides];
-    const r = await render(chrome, slides, mode, post, out, 'draft');
+    const r = await render(chrome, slides, mode, source, out, 'draft');
     printVerdict(mode === 'image' ? 'image' : `carousel, ${slides.length} slides`, r.verdict);
     console.log(`\nLook at it at phone size: ${await sheet(chrome, r.files, out, Math.min(4, slides.length))}`);
     if (!r.verdict.stop.length) {
@@ -146,9 +153,16 @@ async function main([command, folder, ...rest]) {
     } else console.log('No upload file was made. Fix the lines above and build again.');
     console.log(list('\nOnly you can judge:', ONLY_YOU));
     return r.verdict.stop.length ? 1 : 0;
+  } catch (e) {
+    if (e instanceof NotBuilt) rmSync(out, { recursive: true, force: true });
+    throw e;
   } finally { await chrome.close(); }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main(process.argv.slice(2)).then((c) => { process.exitCode = c; }, (e) => { console.error(`Error: ${e.message}`); process.exitCode = 2; });
+  main(process.argv.slice(2)).then((c) => { process.exitCode = c; }, (e) => {
+    if (e instanceof NotBuilt) console.error(`NOT BUILT  ${e.message}\nKeep the text and content.json. Build on a machine that has them.`);
+    else console.error(`Error: ${e.message}`);
+    process.exitCode = e instanceof NotBuilt ? 3 : 2;
+  });
 }

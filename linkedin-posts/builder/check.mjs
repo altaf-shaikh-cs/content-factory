@@ -29,12 +29,11 @@ export function readBack(want, got) {
 
 export const readable = (headline, got) => readBack(headline, got) >= 0.85 && readBack('teachmebro', got) >= 0.7;
 
-export function judge(built, { mode, post, phoneText, slides }) {
+export function judge(built, { mode, post, facts = [], phoneText, slides }) {
   const stop = [];
   const look = [];
   const L = LIMITS;
-  if (built.fonts.length) stop.push(`fonts not installed here: ${built.fonts.join(', ')} (the look would silently change)`);
-  const postNumbers = new Set(numbers(post));
+  const known = new Set(numbers([post, ...facts.map((f) => (f.source ? f.fact : ''))].join('\n')));
 
   built.slides.forEach((s, i) => {
     const at = `slide ${i + 1}`;
@@ -77,7 +76,7 @@ export function judge(built, { mode, post, phoneText, slides }) {
     }
     const lines = new Set(s.texts.filter((t) => t.role === 'artefact').map((t) => Math.round(t.t / 8))).size;
     if (lines > L.artefactLines) stop.push(`${at}: ${lines} lines of code or log; ${L.artefactLines} is the most`);
-    for (const n of numbers(said)) if (!postNumbers.has(n)) stop.push(`${at}: the number ${n} is not in the post text`);
+    for (const n of numbers(said)) if (!known.has(n)) stop.push(`${at}: the number ${n} is not in the post text or in "facts" with a source`);
     if (/\u2014/.test(said)) stop.push(`${at}: em dash`);
     if (/\p{Extended_Pictographic}/u.test(said)) stop.push(`${at}: emoji`);
 
