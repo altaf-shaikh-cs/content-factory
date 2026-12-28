@@ -83,7 +83,8 @@ The Strategist picks per reel. Demos almost always faceless; hot-takes and stori
 
 ## §7 — CTA: earn the send
 
-- **The send comes first.** Ask the viewer to pass it to one person: the send is the signal, a comment is not. Never ask for a keyword in the comments. This is the one rule on asks for reels, from the studio's `platforms/instagram-reels.md`.
+- **The send comes first.** Ask the viewer to pass it to one person: the send is the signal, a comment is not.
+- **A keyword comment only when there is something real to send.** The file, list or guide exists before posting, adds to the reel, and there is a way to send it; the caption says exactly what they get. Nothing to send: ask for the send, a save or a genuine question. This is the one rule on asks for reels (the owner's decision, 2026-12-28).
 - **Save-bait:** "Save this before you build your next agent." (works for demos/listicles)
 - **Comment-bait:** a genuine question or a "which side are you on" for hot-takes.
 - **Follow-bait:** "Part 2 tomorrow" / "Following along? I post one of these a day."
