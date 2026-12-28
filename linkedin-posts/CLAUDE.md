@@ -59,9 +59,9 @@ Full skill definition: `.claude/skills/linkedin-growth-agent/SKILL.md`.
   → Copywriters × N parallel          → 02a-..., 02b-..., 02c-... (if N≥3)
   → Editor                            → 03-editor-verdict.json
   → [revision loop, max 2 rounds]
-  → Image Designer (/image-gen-agent) → impact-1.svg + impact-2.svg (dimensions reasoned from content)
-                                       → exports/impact-1.png + exports/impact-2.png (auto-converted)
   → final-post.md
+  → Image Designer (builder/)         → content.json + exports/build-N/ (upload file only if its check passes)
+  → private check
   → TODO.md: move entry to Done section (DO NOT move source file)
 ```
 
@@ -93,15 +93,14 @@ A carousel is **two deliverables with different jobs**, and mixing them up is th
 - **Deck** carries the proof and the mechanism. Detail, transcripts, charts, lists.
 - Only the load-bearing numbers and the one core reframe appear in both. Anything *shown* rather than *stated* stays deck-only.
 
-Build slides from a **`deck.py`** in the post folder, never hand-authored SVGs, reusing the palette and helpers of the most recent deck so every carousel on the account reads as one system. Render every slide to PNG and **look at it** before finishing; collisions are invisible in source. Export a multipage PDF as the upload artifact. Full contract: **Carousel track** in `.claude/skills/linkedin-growth-agent/SKILL.md`.
+Build slides with the shared builder, [`builder/`](./builder/README.md): write `content.json`, run `covers`, then `build`. Never a new per-post script or hand-authored SVGs. `deck-r6.py` (playbook §11) is still the right tool for one case: a collection with a LEARN and a TRY IT slide for every item. **Look at every slide** before finishing: the check catches collisions, not a dull picture. A refused build is never handed over. The PDF it writes is the upload artifact. Full contract: **Image Designer** and **Carousel track** in `.claude/skills/linkedin-growth-agent/SKILL.md`.
 
 ### Single images (text and image posts)
 
-- **Variations:** 2 per post — different dimension AND style, reasoned from post content and winning angle
-- **Formats available:** Portrait 1080×1350 · Square 1080×1080 · Landscape 1200×627 — agent picks based on content
-- **SVGs:** saved in the post folder (`impact-1.svg`, `impact-2.svg`)
-- **PNGs:** auto-converted into `exports/` subfolder (`exports/impact-1.png`, `exports/impact-2.png`)
-- **No emojis, no logos, no company names** unless explicitly requested
+- **Built by [`builder/`](./builder/README.md)**, 1080×1350: 2 to 3 candidate first slides of different shapes, and Altaf picks one
+- **`/image-gen-agent`** is for a meme or a picture that has to be generated
+- **No emojis, no company names, no other logos**; the TeachMeBro mark and @teachmebro are placed by the builder
+- **No Chrome or fonts (a cloud run):** the post ships with `content.json` and an "Image: NOT BUILT" line; build it on the Mac
 - Keep exported PNG under 5 MB
 
 ---

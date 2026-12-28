@@ -181,7 +181,7 @@ Contrast is 4.5:1 or better on every text pair (lowest locked: 4.67, green on it
 |---|---|---|
 | Upload | one PDF document (Start a post > Add a document) | separate images, in order |
 | Size | 1080x1350 pages, 4:5 | 1080x1350 PNG, 4:5. The first image sets the ratio for all of them, so tap expand in the picker |
-| Build | `DECK_OUT=exports/round-N python3 deck.py` | `DECK_THEME=classic DECK_OUT=exports/round-N-classic`, copied as is into `ready/instagram/` |
+| Build | `builder/post.mjs build <post folder> --as carousel`; for LEARN / TRY IT pairs, `DECK_OUT=exports/round-N python3 deck.py` | `DECK_THEME=classic DECK_OUT=exports/round-N-classic`, copied as is into `ready/instagram/` |
 | Title | name the PDF with the post title in plain words (`Claude is not a chat box - 6 features to learn before 2026 ends.pdf`) and type the same title when LinkedIn asks for it. It shows on the post | none |
 | Safe zone | the whole page | the profile grid crops a 4:5 post to 3:4, so the cover's critical content stays inside the centre 1012 px (x 34 to 1046) |
 | Alt text | slide 1, in POSTING.md | slide 1 at least, per image under Advanced settings > Accessibility |
@@ -235,7 +235,14 @@ Every line here is something he caught in rounds 1 to 6.
 - [ ] The caption is written for the carousel (not reused from a text draft), and any real-moment line is marked optional
 - [ ] Both packs are built: LinkedIn PDF with its title, Instagram PNGs in `classic` with the centre-1012 cover check
 
-## 11. Reusing deck-r6.py
+## 11. The build tool: the shared builder, or deck-r6.py
+
+**The shared builder is the default** ([`../builder/README.md`](../builder/README.md)). It draws each slide from the
+argument, runs the first-glance check and writes the PDF. It has no LEARN / TRY IT furniture (the split pill, the grouped
+progress bar) and no `classic` Instagram theme.
+
+**Use `deck-r6.py` when every item needs a LEARN and a TRY IT slide**, or the same deck also goes to Instagram as
+images. The steps below are for that case only.
 
 1. Copy `deck-r6.py` from the worked example into the new post folder as `deck.py`. Keep
    `TEACHMEBRO`, `TEACHMEBRO_TINT` and `CLASSIC` unchanged: they are the account's palette.

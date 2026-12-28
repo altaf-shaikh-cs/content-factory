@@ -24,8 +24,8 @@ linkedin-posts/
         ├── 03-editor-verdict.json   ← Editor round 1
         ├── 02-revised-draft.md      ← (only if revision round triggered)
         ├── 03-editor-verdict-final.json ← (only if revision round)
-        ├── impact-1.svg             ← Image concept 1 (format selected by content type)
-        ├── impact-2.svg             ← Image concept 2 (different format from concept 1)
+        ├── content.json             ← what the pictures say
+        ├── exports/build-N/         ← the picture: phone-size.png to look at, <title>.png or .pdf to upload
         └── final-post.md            ← 👈 PUBLISH THIS
 ```
 
@@ -46,23 +46,14 @@ Strategist (reads tracker.md for performance context → 01-post-plan.md)
         ↓
 Editor (scores all 3, picks winner, may request 1 revision — max 2 rounds)
         ↓
-Image Designer — invokes /image-gen-agent TWICE:
-  impact-1.svg  (style: stat-card-dark,      format: content-driven)
-  impact-2.svg  (style: real-image-inspired, format: different from concept 1)
-  Both carry @teachmebro handle in accent color
+Image Designer — the shared builder (builder/README.md):
+  2 to 3 first slides of different shapes, checked at phone size, then the image or the carousel PDF
         ↓
 posts/<slug>-<YYYYMMDD>/final-post.md   ← publish-ready
 ```
 
-**LinkedIn image formats used (selected automatically by content type):**
-
-| Format | Dimensions | When chosen |
-|--------|------------|-------------|
-| Square | 1080×1080 | Qualitative posts, opinion, minimal data — most versatile |
-| Portrait | 1080×1350 | Stat-heavy posts (≥3 data points) |
-| Landscape | 1200×627 | Post includes a URL/link |
-
-The two concepts always use **different formats** to give real publishing options.
+The upload file appears only when the builder's check passes. A cloud run has no fonts, so its posts arrive marked
+"Image: NOT BUILT", with the command to build them on the Mac.
 
 ---
 
@@ -88,14 +79,8 @@ ls ../raw-ideas/  MINUS  filenames in TODO.md "Done" + "In Progress" sections
 **You publish:**
 1. Open `posts/<slug>-<date>/final-post.md`
 2. Copy the "Final Post" section → paste into LinkedIn
-3. Pick your image — `impact-1.svg` (Square) or `impact-2.svg` (Portrait) — based on where you're posting and device context
-4. Export to PNG:
-   ```bash
-   brew install librsvg   # once
-   rsvg-convert -w 1080 -h 1080 impact-1.svg -o impact-1.png   # square
-   rsvg-convert -w 1080 -h 1350 impact-2.svg -o impact-2.png   # portrait
-   ```
-5. Attach PNG, ship.
+3. Get the picture named under `## Images`. If it says NOT BUILT, run the command written there first
+4. Attach it, ship.
 
 ---
 
