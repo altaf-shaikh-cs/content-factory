@@ -11,6 +11,10 @@
 # Non-destructive: only updates FETCH_HEAD and pushes to origin/main. It never
 # touches your working tree or current branch.
 #
+# Drafts made in the cloud were never checked for private details, because the checker
+# lives on this Mac. So the lines they add are checked here before the copy; a find, or
+# a check that could not run, holds the whole copy and exits 1 until the fork is fixed.
+#
 # Run by launchd daily (11:00 AM IST); safe to run by hand anytime:
 #   bash scripts/mirror-personal.sh
 #
@@ -33,6 +37,15 @@ if ! git fetch "$FORK_URL" "$BRANCH"; then
 fi
 FORK_HEAD="$(git rev-parse FETCH_HEAD)"
 echo "fork main @ $FORK_HEAD"
+
+if ! bash scripts/private-check.sh --new "refs/remotes/origin/$BRANCH" "$FORK_HEAD" \
+    blog-post linkedin-posts x-posts instagram-reels 2>&1; then
+  echo "HELD: nothing was copied to the personal repo. Fix the lines named above on the" >&2
+  echo "fork's main, then re-run this script." >&2
+  osascript -e 'display notification "A draft did not pass the private check. Nothing was copied to the public repo." with title "Content factory mirror held"' >/dev/null 2>&1
+  echo "[$(date '+%Y-%m-%d %H:%M:%S %Z')] mirror-personal DONE"
+  exit 1
+fi
 
 # Fast-forward personal main to the fork's main. Plain push (no --force): if it
 # is NOT a fast-forward it FAILS LOUDLY instead of silently rewriting history —
