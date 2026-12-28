@@ -165,6 +165,8 @@ Max revision rounds: **2**.
 
 ## Reel Strategist (runs once)
 
+**Owner's voice first (optional):** run `bash scripts/voice-pack.sh write think decide` from the repo root. If it prints nothing, go on exactly as below. If it prints a pack, use `decide` for the style, the format and the angles, `think` where the piece takes a side, and give `write` to every Scriptwriter and to the Editor; the rules are in `CLAUDE.md` § The owner's voice pack.
+
 **Job:** turn the chosen candidate into a production plan. **Read `./instagram-reels/PLAYBOOK.md` + `00-reel-brief.md` first.**
 
 Decide and state, at the top of the plan:

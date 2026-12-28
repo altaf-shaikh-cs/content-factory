@@ -203,6 +203,8 @@ Print `[HANDOFF: LINKEDIN PERFORMANCE AGENT]` with a one-line summary: posts pro
 
 ## Strategist (runs once)
 
+**Owner's voice first (optional):** run `bash scripts/voice-pack.sh write think decide` from the repo root. If it prints nothing, go on exactly as below. If it prints a pack, use `decide` for the format and the angles, `think` where the piece takes a side, and give `write` to every Copywriter and to the Editor; the rules are in `CLAUDE.md` § The owner's voice pack.
+
 **Job:** Analyze the raw idea → produce a single master plan AND define N distinct angles for the Copywriters.
 
 **Before planning, read `./linkedin-posts/performance/tracker.md`.** If the Pattern Summary section has content (≥3 posts logged), extract the key signals and add a `## Performance Context` block to the plan (template below). If tracker has <3 rows or no Pattern Summary, omit the block silently.

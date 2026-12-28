@@ -136,6 +136,16 @@ exact animated text. Never let an image model render a statistic.
 
 ---
 
+## The owner's voice pack (optional)
+
+A machine may keep private notes on how the owner writes, thinks and decides. The four writing skills (blog, LinkedIn, X, Instagram) ask for them with `bash scripts/voice-pack.sh` before they plan. Where the notes live is in `.voice-pack.local`, which git ignores; the script's header has the format.
+
+- **Nothing printed** (no config file, as in every cloud run): work from the skill's own rules, exactly as without this section.
+- **A pack printed:** it shapes wording and choices. The skill's own rules, the hard rules above and the ship gate win over it.
+- **It is private and this repo is public.** Never quote it, name it or save any of it: not in a plan, a draft, an editor note, a run row or a commit message. It is not a source of facts for a post, and hard rule 5 still applies to the draft.
+
+---
+
 ## Quick idea capture
 
 For low-friction capture, drop rough notes into any file in `./inspiration-inbox/` (separate multiple ideas within a file with a `---` line). `inbox.md` is the default scratch file; you can also drop in any `.md` file (e.g. a screenshot-to-text paste, a dedicated topic file). Run `/sync-inspiration` to process every file in the folder: it fetches any URLs, synthesizes context, promotes each idea into `./raw-ideas/<NNN>-<slug>.md`, clears `inbox.md`, and deletes other processed files. `inspiration-inbox/` is a mutable scratch folder — only the promoted files in `raw-ideas/` are immutable.

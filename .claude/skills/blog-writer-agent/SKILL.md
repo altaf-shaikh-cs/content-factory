@@ -93,6 +93,8 @@ All phases run sequentially, end-to-end, without interactive pauses. The skill i
 
 ## Phase 1 — Content Writer
 
+**Owner's voice first (optional):** run `bash scripts/voice-pack.sh write think decide` from the repo root. If it prints nothing, go on exactly as below. If it prints a pack, use `write` for the body, `think` where the post takes a side, and `decide` to recommend a title in Phase 2; the rules are in `CLAUDE.md` § The owner's voice pack.
+
 **Job:** Transform the raw idea into a complete blog body using the narrative arc: **problem → reframe → solution → real example → call to action**
 
 ### Section order (every post follows this)

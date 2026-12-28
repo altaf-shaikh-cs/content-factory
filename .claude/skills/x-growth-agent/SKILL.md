@@ -191,6 +191,8 @@ Max revision rounds: **2**.
 
 ## Strategist (runs once)
 
+**Owner's voice first (optional):** run `bash scripts/voice-pack.sh write think decide` from the repo root. If it prints nothing, go on exactly as below. If it prints a pack, use `decide` for the format and the angles, `think` where the piece takes a side, and give `write` to every Copywriter and to the Editor; the rules are in `CLAUDE.md` § The owner's voice pack.
+
 **Job:** Analyze the raw idea → decide the FORMAT → produce a master plan AND define N distinct angles.
 
 **Before planning, read `./x-posts/PLAYBOOK.md` AND `00-x-fit.md`** (the gate's verdict for this idea). The playbook is the craft baseline; `00-x-fit.md` carries the cross-channel signal and the recommended angle lean — let it bias which angle to weight and the candidate hook. There is no analytics tracker to read on X.
