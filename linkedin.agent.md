@@ -45,7 +45,7 @@ Step 2 — Sync TODO.md
 
 Step 3 — Trigger the post pipeline
 - Invoke the /linkedin-growth-agent skill on today's pick. Pass the full file content as the raw idea. Use the skill's default N unless the file's frontmatter specifies otherwise.
-- The skill handles: Strategist → N Copywriters → Editor (max 2 revision rounds) → Image Designer. All handoffs save to ./linkedin-posts/posts/<slug>-YYYYMMDD/.
+- The skill handles: Strategist → N Copywriters → Editor (max 2 revision rounds) → final-post.md → Image Designer (shared builder) → private check. All handoffs save to ./linkedin-posts/posts/<slug>-YYYYMMDD/.
 
 Step 4 — Finalize the queue
 - After the skill writes final-post.md, DO NOT move the source idea. raw-ideas/ is immutable and shared across channels.
@@ -57,7 +57,7 @@ Step 4 — Finalize the queue
     Processed: <filename>
     Post folder: ./linkedin-posts/posts/<slug>-YYYYMMDD/
     Final post: ./linkedin-posts/posts/<slug>-YYYYMMDD/final-post.md
-    Image: ./linkedin-posts/posts/<slug>-YYYYMMDD/impact.svg (1080×1350)
+    Image: ./linkedin-posts/posts/<slug>-YYYYMMDD/exports/build-N/<title>.png or .pdf   (or: NOT BUILT, <reason>)
     Queue remaining (LinkedIn): <N> idea(s)
 
 Rules
